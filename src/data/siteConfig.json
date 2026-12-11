@@ -76,22 +76,17 @@
     {
       "id": "instagram",
       "name": "Instagram",
-      "url": "#"
+      "url": "https://www.instagram.com/schreiber_family_school/"
     },
     {
       "id": "youtube",
       "name": "YouTube",
-      "url": "#"
+      "url": "https://www.youtube.com/@SchreiberFamilySchool"
     },
     {
       "id": "facebook",
       "name": "Facebook",
-      "url": "#"
-    },
-    {
-      "id": "tiktok",
-      "name": "TikTok",
-      "url": "#"
+      "url": "https://www.facebook.com/profile.php?id=61579996169858"
     }
   ]
 }
