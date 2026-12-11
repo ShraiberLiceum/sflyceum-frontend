@@ -1,0 +1,97 @@
+{
+  "siteName": "Білоцерківський корпоративний ліцей родини Шрайбер",
+  "shortName": "Корпоративний ліцей родини Шрайбер",
+  "copyright": "2026 © Білоцерківський корпоративний ліцей родини Шрайбер",
+  "assets": {
+    "logoColor": "https://www.sflyceum.com/wp-content/uploads/2025/06/logo_sflyceum.png",
+    "logoGray": "https://www.sflyceum.com/wp-content/uploads/2025/06/logo_sflyceum_gray.png",
+    "favicon": "https://www.sflyceum.com/wp-content/uploads/2026/07/sfl_favicon_tr-150x150.png",
+    "heroVideo": "https://www.sflyceum.com/wp-content/uploads/2026/08/SFL_main_bg.mp4",
+    "heroFallbackImage": "https://www.sflyceum.com/wp-content/uploads/2025/04/SFL.jpg"
+  },
+  "navigation": [
+    {
+      "id": "about",
+      "label": "Про Ліцей",
+      "path": "/about",
+      "children": [
+        {
+          "id": "license",
+          "label": "Ліцензія",
+          "url": "https://sflyceum.com/wp-content/uploads/pdf/License_SFL.pdf",
+          "external": true
+        },
+        {
+          "id": "charter",
+          "label": "Статут закладу",
+          "url": "https://sflyceum.com/wp-content/uploads/pdf/Charter_SFL.pdf",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "news",
+      "label": "Новини",
+      "path": "/news"
+    },
+    {
+      "id": "education",
+      "label": "Освітній процес",
+      "path": "/education",
+      "children": [
+        {
+          "id": "enrollment-1class",
+          "label": "Наказ про зарахування до 1 класу 2026/2027 н.р.",
+          "url": "https://sflyceum.com/wp-content/uploads/pdf/1class_sflyceum.PDF",
+          "external": true
+        },
+        {
+          "id": "certification-2026",
+          "label": "Атестація педпрацівників 2026 р.",
+          "path": "/certification-2026",
+          "external": false
+        }
+      ]
+    },
+    {
+      "id": "staff",
+      "label": "Педагогічний колектив",
+      "path": "/teaching-staff"
+    },
+    {
+      "id": "contacts",
+      "label": "Контакти",
+      "path": "/contacts"
+    }
+  ],
+  "contacts": {
+    "fullTitle": "Білоцерківський корпоративний ліцей родини Шрайбер",
+    "address": "вул. Павла Скоропадського, 4, м. Біла Церква, Україна, 09107",
+    "mapUrl": "https://maps.app.goo.gl/PtxKRG75ySESwaCa6",
+    "phone": "+38 093 748 88 49",
+    "phoneRaw": "+380937488849",
+    "email": "sf.lyceum@gmail.com"
+  },
+  "socials": [
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "url": "#"
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "url": "#"
+    },
+    {
+      "id": "facebook",
+      "name": "Facebook",
+      "url": "#"
+    },
+    {
+      "id": "tiktok",
+      "name": "TikTok",
+      "url": "#"
+    }
+  ]
+}
