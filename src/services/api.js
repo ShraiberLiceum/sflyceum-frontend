@@ -29,7 +29,7 @@ export const lyceumApi = {
   getCertificationList: () => request('/certification/2026', pagesData.certification2026),
   getPageContent: (slug) => request(`/pages/${slug}`, pagesData.placeholders[slug] || null),
   getNews: () => request('/news', pagesData.placeholders.news.items),
-  getStaff: () => request('/staff', pagesData.placeholders.staff.members),
+  getStaff: () => request('/staff', pagesData.staff),
 
   /**
    * Відправка форми зворотного зв'язку зі сторінки Контакти
@@ -87,7 +87,20 @@ export const lyceumApi = {
       { title: 'Контакти', snippet: `${siteConfig.contacts.address}, ${siteConfig.contacts.phone}`, path: '/contacts' },
       { title: 'Атестація педпрацівників 2026 р.', snippet: pagesData.certification2026.subtitle, path: '/certification-2026' },
     ];
-
+    const allPeople = [pagesData.staff.director, ...pagesData.staff.members];
+    allPeople.forEach((person) => {
+      if (
+        person.fullName.toLowerCase().includes(q) ||
+        person.position.toLowerCase().includes(q) ||
+        person.tags.some((tag) => tag.toLowerCase().includes(q))
+      ) {
+        results.push({
+          title: person.fullName,
+          snippet: `${person.position} — Педагогічний колектив`,
+          path: '/teaching-staff',
+        });
+      }
+    });
     staticPages.forEach((p) => {
       if (p.title.toLowerCase().includes(q) || p.snippet.toLowerCase().includes(q)) {
         results.push(p);
