@@ -7,6 +7,7 @@ import { HomePage } from './pages/HomePage';
 import { ContactsPage } from './pages/ContactsPage';
 import { CertificationPage } from './pages/CertificationPage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
+import { TeachingStaffPage } from './pages/TeachingStaffPage';
 
 function Layout({ config }) {
   const location = useLocation();
@@ -30,6 +31,7 @@ function Layout({ config }) {
           <Route path="/certification-2026" element={<CertificationPage />} />
           <Route path="/contacts" element={<ContactsPage config={config} />} />
           <Route path="*" element={<PlaceholderPage slug="about" />} />
+          <Route path="/teaching-staff" element={<TeachingStaffPage />} />
         </Routes>
       </div>
       {!isHome && <Footer config={config} />}
