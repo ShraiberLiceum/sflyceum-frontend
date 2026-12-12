@@ -84,19 +84,17 @@ export function Header({ config }) {
   return (
     <>
       <header
-        className={`w-full z-40 transition-colors duration-300 ${
-          isHome
-            ? 'fixed top-0 left-0 right-0 bg-[#303640]/85 backdrop-blur-md border-b border-white/10'
-            : 'sticky top-0 bg-[#402872] shadow-md'
+        className={`site-header ${
+          isHome ? 'site-header-fixed' : 'site-header-sticky'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[84px] md:h-[96px] flex items-center justify-between gap-3">
+        <div className="site-header-inner">
           {/* Ліва частина: Бургер + Назва ліцею */}
           <div className="flex items-center gap-3 sm:gap-4 min-w-0">
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="p-2 text-white hover:text-[#FA6B03] focus:outline-none transition-colors shrink-0"
+              className="site-header-burger-btn"
               aria-label="Menu"
             >
               <Menu className="w-7 h-7 sm:w-8 sm:h-8" />
@@ -104,12 +102,12 @@ export function Header({ config }) {
 
             <Link
               to="/"
-              className="text-white hover:text-white/90 transition-opacity leading-snug min-w-0"
+              className="site-header-title"
             >
-              <span className="block text-sm sm:text-lg lg:text-xl font-medium tracking-tight truncate">
+              <span className="site-header-title-line">
                 {t('siteNameLine1')}
               </span>
-              <span className="block text-sm sm:text-lg lg:text-xl font-medium tracking-tight truncate">
+              <span className="site-header-title-line">
                 {t('siteNameLine2')}
               </span>
             </Link>
@@ -119,16 +117,16 @@ export function Header({ config }) {
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             {/* Перемикач мов UA | EN | עב (приховано в адмінці та онбордингу) */}
             {!isAdminOrOnboarding && (
-              <div className="flex items-center bg-white/15 rounded-lg p-0.5 border border-white/25">
+              <div className="site-header-lang-wrapper">
                 {languages.map((item) => (
                   <button
                     key={item.code}
                     type="button"
                     onClick={() => setLang(item.code)}
-                    className={`px-2 py-1 rounded-md text-xs font-semibold transition-all ${
+                    className={`site-header-lang-btn ${
                       lang === item.code
-                        ? 'bg-white text-[#402872] shadow-xs'
-                        : 'text-white/90 hover:text-white'
+                        ? 'site-header-lang-btn-active'
+                        : 'site-header-lang-btn-inactive'
                     }`}
                   >
                     {item.label}
@@ -145,7 +143,7 @@ export function Header({ config }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram"
-                  className="w-9 h-9 rounded-md border border-white/40 flex items-center justify-center text-white hover:bg-white hover:text-[#402872] transition-all"
+                  className="site-header-social-btn"
                 >
                   <Instagram className="w-4 h-4" />
                 </a>
@@ -156,7 +154,7 @@ export function Header({ config }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="YouTube"
-                  className="w-9 h-9 rounded-md border border-white/40 flex items-center justify-center text-white hover:bg-white hover:text-[#402872] transition-all"
+                  className="site-header-social-btn"
                 >
                   <Youtube className="w-4 h-4" />
                 </a>
@@ -167,7 +165,7 @@ export function Header({ config }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Facebook"
-                  className="w-9 h-9 rounded-md border border-white/40 flex items-center justify-center text-white hover:bg-white hover:text-[#402872] transition-all"
+                  className="site-header-social-btn"
                 >
                   <Facebook className="w-4 h-4" />
                 </a>
@@ -178,7 +176,7 @@ export function Header({ config }) {
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="p-2 text-white hover:text-[#FA6B03] transition-colors"
+              className="site-header-search-btn"
               aria-label="Search"
             >
               <Search className="w-5 h-5" />

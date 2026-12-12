@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Award, Quote, Sparkles, X, ArrowUpRight, Users, CheckCircle2 } from 'lucide-react';
+import { Award, Quote, Sparkles, X, ArrowUpRight, Users, CheckCircle2, Mail } from 'lucide-react';
 import { lyceumApi } from '../services/api';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -44,24 +44,21 @@ export function TeachingStaffPage() {
   };
 
   return (
-    <div className="bg-white">
-      <section className="relative overflow-hidden bg-[#F8F9FB] border-b border-slate-200/70 pt-10 pb-14 sm:pt-14 sm:pb-16">
-        <div className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#402872]/5 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 left-10 w-80 h-80 rounded-full bg-[#00828F]/10 blur-3xl" />
-
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="bg-white flex-1">
+      <section className="page-hero-section">
+        <div className="page-hero-container">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#402872]/10 text-[#402872] text-xs font-semibold uppercase tracking-wider mb-4">
+              <div className="page-badge-purple">
                 <Users className="w-3.5 h-3.5" />
                 <span>{t('staff.badge')}</span>
               </div>
 
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-tight">
+              <h1 className="page-heading">
                 {staffData.title}
               </h1>
 
-              <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
+              <p className="page-lead max-w-2xl">
                 {staffData.subtitle}
               </p>
             </div>
@@ -83,7 +80,7 @@ export function TeachingStaffPage() {
           {director && (
             <div
               onClick={() => setSelectedPerson(director)}
-              className="mt-10 sm:mt-12 group cursor-pointer bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 lg:p-10 shadow-sm hover:shadow-md transition-all"
+              className="mt-10 sm:mt-12 group cursor-pointer card-surface p-6 sm:p-8 lg:p-10 shadow-sm hover:shadow-md transition-all"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                 <div className="lg:col-span-4 max-w-sm mx-auto lg:max-w-none w-full">
@@ -160,11 +157,7 @@ export function TeachingStaffPage() {
                 <button
                   key={cat.id}
                   onClick={() => setActiveCategory(cat.id)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                    isActive
-                      ? 'bg-[#402872] text-white shadow-sm'
-                      : 'bg-white text-slate-600 border border-slate-200 hover:border-[#402872]/40 hover:text-[#402872]'
-                  }`}
+                  className={isActive ? 'filter-pill-active' : 'filter-pill'}
                 >
                   {cat.label}
                 </button>
@@ -257,7 +250,7 @@ export function TeachingStaffPage() {
 
             <Link
               to="/certification-2026"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#402872] hover:bg-[#2d1b52] text-white text-sm font-semibold transition-colors shrink-0"
+              className="btn-primary shrink-0"
             >
               <span>{t('staff.viewList')}</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -269,22 +262,22 @@ export function TeachingStaffPage() {
       {/* Модальне вікно з детальною візиткою */}
       {selectedPerson && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 backdrop-blur-xs p-4"
+          className="modal-backdrop"
           onClick={() => setSelectedPerson(null)}
         >
           <div
-            className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-5"
+            className="modal-container max-w-2xl grid grid-cols-1 md:grid-cols-5 overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               onClick={() => setSelectedPerson(null)}
               aria-label={t('staff.close')}
-              className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-slate-700 flex items-center justify-center shadow-sm transition-colors"
+              className="modal-close-btn"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <div className="md:col-span-2 aspect-[4/4] md:aspect-auto bg-slate-100">
+            <div className="md:col-span-2 aspect-[4/3] sm:aspect-[16/10] md:aspect-auto bg-slate-100 min-h-[220px] sm:min-h-[280px] md:min-h-0 relative">
               <img
                 src={selectedPerson.photo}
                 alt={selectedPerson.fullName}
@@ -301,6 +294,15 @@ export function TeachingStaffPage() {
                 <h3 className="text-2xl font-bold text-slate-900">
                   {selectedPerson.fullName}
                 </h3>
+                {selectedPerson.email && (
+                  <a
+                    href={`mailto:${selectedPerson.email}`}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00828F] hover:text-[#402872] mt-1.5 transition-colors"
+                  >
+                    <Mail className="w-3.5 h-3.5" />
+                    <span>{selectedPerson.email}</span>
+                  </a>
+                )}
                 <p className="text-xs font-medium text-slate-500 mt-1">
                   {selectedPerson.qualification}
                 </p>

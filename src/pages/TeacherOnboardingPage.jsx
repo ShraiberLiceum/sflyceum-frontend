@@ -36,6 +36,7 @@ export function TeacherOnboardingPage() {
   // Form state
   const [formData, setFormData] = useState({
     fullName: '',
+    email: '',
     position: '',
     category: 'languages',
     badge: 'Спеціаліст',
@@ -55,9 +56,11 @@ export function TeacherOnboardingPage() {
       const inv = adminStore.getInviteByToken(token);
       if (inv) {
         setInvite(inv);
-        if (inv.fullName && inv.fullName !== 'Новий вчитель') {
-          setFormData(prev => ({ ...prev, fullName: inv.fullName }));
-        }
+        setFormData(prev => ({
+          ...prev,
+          ...(inv.fullName && inv.fullName !== 'Новий вчитель' ? { fullName: inv.fullName } : {}),
+          ...(inv.email ? { email: inv.email } : {})
+        }));
       }
     }
     setLoaded(true);
@@ -99,6 +102,7 @@ export function TeacherOnboardingPage() {
 
     const teacherData = {
       fullName: formData.fullName.trim(),
+      email: formData.email?.trim() || '',
       position: formData.position.trim(),
       category: formData.category,
       badge: formData.badge.trim() || 'Педагог ліцею',
@@ -124,7 +128,7 @@ export function TeacherOnboardingPage() {
   if (isSuccess) {
     return (
       <div className="min-h-screen bg-[#F8F9FB] flex items-center justify-center py-12 px-4 sm:px-6">
-        <div className="max-w-md w-full bg-white rounded-3xl p-8 border border-slate-200/80 shadow-lg text-center space-y-6">
+        <div className="max-w-md w-full admin-card text-center space-y-6 shadow-lg">
           <div className="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
             <CheckCircle2 className="w-9 h-9" />
           </div>
@@ -139,7 +143,7 @@ export function TeacherOnboardingPage() {
           <div className="pt-2 flex flex-col gap-3">
             <Link
               to="/teaching-staff"
-              className="w-full py-3.5 px-4 rounded-xl bg-[#402872] hover:bg-[#2d1b52] text-white font-semibold text-sm transition-colors shadow-sm flex items-center justify-center gap-2"
+              className="btn-primary w-full py-3.5"
             >
               <Eye className="w-4 h-4" />
               <span>Переглянути на сторінці колективу</span>
@@ -147,7 +151,7 @@ export function TeacherOnboardingPage() {
 
             <Link
               to="/"
-              className="w-full py-3 px-4 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-medium text-sm transition-colors"
+              className="btn-outline w-full py-3"
             >
               На головну сторінку
             </Link>
@@ -171,7 +175,7 @@ export function TeacherOnboardingPage() {
         
         {/* Header banner */}
         <div className="mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#402872]/10 text-[#402872] text-xs font-semibold uppercase tracking-wider mb-3">
+          <div className="page-badge-purple mb-3">
             <Sparkles className="w-3.5 h-3.5 text-[#FA6B03]" />
             <span>Онбординг викладача</span>
           </div>
@@ -194,7 +198,7 @@ export function TeacherOnboardingPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* Form column */}
-          <div className="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs">
+          <div className="lg:col-span-7 admin-card">
             <form onSubmit={handleSubmit} className="space-y-6">
               
               {/* Photo section */}
@@ -207,7 +211,7 @@ export function TeacherOnboardingPage() {
                 </p>
 
                 <div className="flex flex-wrap sm:flex-nowrap gap-3 items-center">
-                  <label className="cursor-pointer flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#402872] hover:bg-[#2d1b52] text-white text-sm font-semibold transition-colors shadow-xs">
+                  <label className="cursor-pointer flex-1 btn-primary py-3">
                     <Upload className="w-4 h-4" />
                     <span>Завантажити з файлу</span>
                     <input
@@ -218,7 +222,7 @@ export function TeacherOnboardingPage() {
                     />
                   </label>
 
-                  <label className="cursor-pointer flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#00828F] hover:bg-[#006974] text-white text-sm font-semibold transition-colors shadow-xs">
+                  <label className="cursor-pointer flex-1 btn-teal py-3">
                     <Camera className="w-4 h-4" />
                     <span>Зробити фото камерою</span>
                     <input
@@ -247,9 +251,9 @@ export function TeacherOnboardingPage() {
               </div>
 
               {/* Full Name & Position */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                  <label className="form-label">
                     ПІБ <span className="text-[#FA6B03]">*</span>
                   </label>
                   <input
@@ -258,12 +262,25 @@ export function TeacherOnboardingPage() {
                     placeholder="напр. Іваненко Олена Василівна"
                     value={formData.fullName}
                     onChange={(e) => handleChange('fullName', e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#402872] focus:ring-2 focus:ring-[#402872]/20 outline-hidden text-sm transition-all"
+                    className="form-input"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                  <label className="form-label">
+                    Email
+                  </label>
+                  <input
+                    type="email"
+                    placeholder="teacher@sflyceum.com"
+                    value={formData.email}
+                    onChange={(e) => handleChange('email', e.target.value)}
+                    className="form-input"
+                  />
+                </div>
+
+                <div>
+                  <label className="form-label">
                     Посада / Предмет <span className="text-[#FA6B03]">*</span>
                   </label>
                   <input
@@ -272,7 +289,7 @@ export function TeacherOnboardingPage() {
                     placeholder="напр. Учитель математики та IT"
                     value={formData.position}
                     onChange={(e) => handleChange('position', e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#402872] focus:ring-2 focus:ring-[#402872]/20 outline-hidden text-sm transition-all"
+                    className="form-input"
                   />
                 </div>
               </div>
@@ -280,13 +297,13 @@ export function TeacherOnboardingPage() {
               {/* Category & Badge */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                  <label className="form-label">
                     Напрямок / Категорія
                   </label>
                   <select
                     value={formData.category}
                     onChange={(e) => handleChange('category', e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#402872] focus:ring-2 focus:ring-[#402872]/20 outline-hidden text-sm bg-white transition-all"
+                    className="form-select"
                   >
                     {CATEGORIES.map(c => (
                       <option key={c.id} value={c.id}>{c.label}</option>
@@ -295,7 +312,7 @@ export function TeacherOnboardingPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                  <label className="form-label">
                     Бейдж на фото
                   </label>
                   <input
@@ -303,14 +320,14 @@ export function TeacherOnboardingPage() {
                     placeholder="напр. Старший вчитель, Вчитель-методист"
                     value={formData.badge}
                     onChange={(e) => handleChange('badge', e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#402872] focus:ring-2 focus:ring-[#402872]/20 outline-hidden text-sm transition-all"
+                    className="form-input"
                   />
                 </div>
               </div>
 
               {/* Qualification */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                <label className="form-label">
                   Кваліфікація та освіта
                 </label>
                 <input
@@ -318,13 +335,13 @@ export function TeacherOnboardingPage() {
                   placeholder="напр. Спеціаліст вищої категорії, магістр філології"
                   value={formData.qualification}
                   onChange={(e) => handleChange('qualification', e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#402872] focus:ring-2 focus:ring-[#402872]/20 outline-hidden text-sm transition-all"
+                  className="form-input"
                 />
               </div>
 
               {/* Quote */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                <label className="form-label">
                   Педагогічне кредо / Цитата
                 </label>
                 <textarea
@@ -332,13 +349,13 @@ export function TeacherOnboardingPage() {
                   placeholder="Коротка фраза або девіз, який вас надихає"
                   value={formData.quote}
                   onChange={(e) => handleChange('quote', e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#402872] focus:ring-2 focus:ring-[#402872]/20 outline-hidden text-sm transition-all resize-none"
+                  className="form-textarea resize-none"
                 />
               </div>
 
               {/* Bio */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                <label className="form-label">
                   Про себе / Досвід та підхід до навчання
                 </label>
                 <textarea
@@ -346,13 +363,13 @@ export function TeacherOnboardingPage() {
                   placeholder="2-4 речення про ваш досвід, спеціалізацію, підхід до учнів та методики..."
                   value={formData.bio}
                   onChange={(e) => handleChange('bio', e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#402872] focus:ring-2 focus:ring-[#402872]/20 outline-hidden text-sm transition-all resize-none"
+                  className="form-textarea resize-none"
                 />
               </div>
 
               {/* Tags */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                <label className="form-label">
                   Ключові теми / Теги (через кому)
                 </label>
                 <input
@@ -360,7 +377,7 @@ export function TeacherOnboardingPage() {
                   placeholder="напр. Інтерактивні методи, STEM-проєкти, Підготовка до олімпіад"
                   value={formData.tagsString}
                   onChange={(e) => handleChange('tagsString', e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#402872] focus:ring-2 focus:ring-[#402872]/20 outline-hidden text-sm transition-all"
+                  className="form-input"
                 />
               </div>
 
@@ -380,7 +397,7 @@ export function TeacherOnboardingPage() {
               {/* Submit button */}
               <button
                 type="submit"
-                className="w-full py-4 px-6 rounded-2xl bg-[#402872] hover:bg-[#2d1b52] text-white font-bold text-base transition-colors shadow-md flex items-center justify-center gap-2"
+                className="btn-primary w-full py-4 text-base"
               >
                 <Sparkles className="w-5 h-5 text-[#FA6B03]" />
                 <span>Зберегти та опублікувати профіль</span>

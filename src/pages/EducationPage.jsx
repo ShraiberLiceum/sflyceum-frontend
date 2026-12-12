@@ -35,24 +35,24 @@ export function EducationPage() {
   const sections = eduData.sections || [];
 
   return (
-    <div className="bg-white min-h-screen">
+    <div className="bg-white min-h-screen flex-1 flex flex-col">
       {/* Hero section */}
-      <section className="relative overflow-hidden bg-[#F8F9FB] border-b border-slate-200/70 pt-10 pb-14 sm:pt-14 sm:pb-16">
+      <section className="page-hero-section">
         <div className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#402872]/5 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 left-10 w-80 h-80 rounded-full bg-[#00828F]/10 blur-3xl" />
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="page-hero-container">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00828F]/10 text-[#00828F] text-xs font-semibold uppercase tracking-wider mb-4">
+            <div className="page-badge-teal">
               <BookOpen className="w-3.5 h-3.5" />
               <span>Навчання & Документи</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-tight">
+            <h1 className="page-heading">
               {eduData.title || 'Освітній процес'}
             </h1>
 
-            <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
+            <p className="page-lead max-w-3xl">
               {eduData.subtitle || 'Офіційні матеріали, регламенти, навчальні програми та розклад занять у Білоцерківському ліцеї родини Шрайбер.'}
             </p>
           </div>
@@ -60,13 +60,13 @@ export function EducationPage() {
       </section>
 
       {/* Main Content & Sections */}
-      <section className="py-12 sm:py-16">
+      <section className="py-12 sm:py-16 flex-1">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           
           {sections.map((section, idx) => (
             <div
               key={section.id || idx}
-              className="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 lg:p-10 shadow-xs hover:shadow-sm transition-shadow"
+              className="card-surface p-6 sm:p-8 lg:p-10"
             >
               <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-6 border-b border-slate-100 mb-6">
                 <div className="space-y-1">
@@ -156,7 +156,7 @@ export function EducationPage() {
             </div>
             <Link
               to="/contacts"
-              className="px-6 py-3 rounded-xl bg-[#402872] hover:bg-[#2d1b52] text-white text-sm font-semibold transition-colors shrink-0 shadow-xs"
+              className="btn-primary shrink-0"
             >
               Зв’язатися з ліцеєм
             </Link>

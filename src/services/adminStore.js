@@ -1,5 +1,6 @@
 import siteConfig from '../data/siteConfig.json';
 import pagesData from '../data/pagesData.json';
+import { BASE_NEWS } from '../data/newsData';
 
 const STORAGE_KEYS = {
   NEWS: 'sflyceum_admin_news',
@@ -10,7 +11,7 @@ const STORAGE_KEYS = {
 
 // Default initial data helpers
 function getInitialNews() {
-  return pagesData.uk?.home?.hero?.latestNews || [];
+  return BASE_NEWS.uk || pagesData.uk?.home?.hero?.latestNews || [];
 }
 
 function getInitialStaff() {

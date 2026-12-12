@@ -8,3 +8,282 @@
     scroll-behavior: smooth;
   }
 }
+
+@layer components {
+  /* ==========================================================================
+     1. ШАПКА САЙТУ (HEADER) — ЄДИНИЙ СТИЛЬ ДЛЯ ВСІХ СТОРІНОК
+     ========================================================================== */
+  .site-header {
+    @apply w-full z-40 transition-colors duration-300;
+  }
+
+  .site-header-fixed {
+    @apply fixed top-0 left-0 right-0 bg-[#303640]/85 backdrop-blur-md border-b border-white/10 text-white shadow-sm;
+  }
+
+  .site-header-sticky {
+    @apply sticky top-0 bg-[#303640]/90 backdrop-blur-md border-b border-white/10 text-white shadow-md;
+  }
+
+  .site-header-inner {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[84px] md:h-[96px] flex items-center justify-between gap-3;
+  }
+
+  .site-header-title {
+    @apply text-white hover:text-white/90 transition-opacity leading-snug min-w-0;
+  }
+
+  .site-header-title-line {
+    @apply block text-sm sm:text-lg lg:text-xl font-medium tracking-tight truncate;
+  }
+
+  .site-header-burger-btn {
+    @apply p-2 text-white hover:text-[#FA6B03] focus:outline-none transition-colors shrink-0 cursor-pointer;
+  }
+
+  .site-header-lang-wrapper {
+    @apply flex items-center bg-white/15 rounded-lg p-0.5 border border-white/25;
+  }
+
+  .site-header-lang-btn {
+    @apply px-2 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer;
+  }
+
+  .site-header-lang-btn-active {
+    @apply bg-white text-[#402872] shadow-sm;
+  }
+
+  .site-header-lang-btn-inactive {
+    @apply text-white/90 hover:text-white;
+  }
+
+  .site-header-social-btn {
+    @apply w-9 h-9 rounded-md border border-white/40 flex items-center justify-center text-white hover:bg-white hover:text-[#402872] transition-all;
+  }
+
+  .site-header-search-btn {
+    @apply p-2 text-white hover:text-[#FA6B03] transition-colors cursor-pointer;
+  }
+
+  /* ==========================================================================
+     2. HERO СЕКЦІЇ СТОРІНОК
+     ========================================================================== */
+  .page-hero-section {
+    @apply relative overflow-hidden bg-[#F8F9FB] border-b border-slate-200/70 pt-10 pb-12 sm:pt-14 sm:pb-14;
+  }
+
+  .page-hero-container {
+    @apply relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .page-badge-purple {
+    @apply inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#402872]/10 text-[#402872] text-xs font-semibold uppercase tracking-wider mb-4;
+  }
+
+  .page-badge-teal {
+    @apply inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00828F]/10 text-[#00828F] text-xs font-semibold uppercase tracking-wider mb-4;
+  }
+
+  .page-badge-orange {
+    @apply inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FA6B03]/10 text-[#FA6B03] text-xs font-semibold uppercase tracking-wider mb-4;
+  }
+
+  .page-heading {
+    @apply text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-tight;
+  }
+
+  .page-lead {
+    @apply mt-3 text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed;
+  }
+
+  /* ==========================================================================
+     3. КНОПКИ (BUTTONS)
+     ========================================================================== */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#402872] hover:bg-[#2d1b52] text-white text-sm font-semibold transition-all shadow-sm cursor-pointer disabled:opacity-60;
+  }
+
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#FA6B03] hover:bg-[#e05e00] text-white text-sm font-semibold transition-all shadow-sm cursor-pointer disabled:opacity-60;
+  }
+
+  .btn-teal {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#00828F] hover:bg-[#006974] text-white text-sm font-semibold transition-all shadow-sm cursor-pointer disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition-all cursor-pointer;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border border-slate-200 hover:border-slate-300 text-slate-700 text-xs sm:text-sm font-semibold transition-all cursor-pointer;
+  }
+
+  .btn-glass {
+    @apply inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/20 hover:bg-white/30 backdrop-blur-md border border-white/35 text-white text-xs sm:text-sm font-semibold transition-all shrink-0 shadow-sm cursor-pointer;
+  }
+
+  /* ==========================================================================
+     4. КАРТКИ (CARDS)
+     ========================================================================== */
+  .card-surface {
+    @apply bg-white rounded-3xl border border-slate-200/80 shadow-sm;
+  }
+
+  .card-surface-interactive {
+    @apply bg-white rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-[#402872]/30 transition-all duration-300 cursor-pointer;
+  }
+
+  .card-subtle {
+    @apply bg-[#F8F9FB] rounded-2xl border border-slate-200/80 p-5;
+  }
+
+  .card-glass {
+    @apply bg-white/15 hover:bg-white/25 backdrop-blur-md rounded-2xl border border-white/30 hover:border-white/50 text-white shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer;
+  }
+
+  /* ==========================================================================
+     5. ФОРМИ (FORMS)
+     ========================================================================== */
+  .form-group {
+    @apply space-y-1.5;
+  }
+
+  .form-label {
+    @apply block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5;
+  }
+
+  .form-input {
+    @apply w-full px-4 py-2.5 sm:py-3 rounded-xl border border-slate-200 focus:border-[#402872] focus:ring-2 focus:ring-[#402872]/15 focus:outline-none text-sm text-slate-800 bg-white transition-all;
+  }
+
+  .form-textarea {
+    @apply w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#402872] focus:ring-2 focus:ring-[#402872]/15 focus:outline-none text-sm text-slate-800 bg-white transition-all resize-y;
+  }
+
+  .form-select {
+    @apply w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-[#402872] focus:ring-2 focus:ring-[#402872]/15 focus:outline-none text-sm text-slate-800 bg-white transition-all;
+  }
+
+  /* ==========================================================================
+     6. МОДАЛЬНІ ВІКНА (MODALS)
+     ========================================================================== */
+  .modal-backdrop {
+    @apply fixed inset-0 z-50 flex items-center justify-center bg-slate-900/75 backdrop-blur-sm p-4;
+  }
+
+  .modal-container {
+    @apply relative w-full max-w-3xl max-h-[90vh] bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col text-slate-800;
+  }
+
+  .modal-close-btn {
+    @apply absolute top-4 end-4 z-10 w-10 h-10 rounded-full bg-white/95 hover:bg-white text-slate-800 flex items-center justify-center shadow-md transition-colors cursor-pointer;
+  }
+
+  /* ==========================================================================
+     7. ФІЛЬТРИ ТА ПІЛЮЛІ (PILLS & FILTERS)
+     ========================================================================== */
+  .filter-pill {
+    @apply px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer bg-white text-slate-600 border border-slate-200 hover:border-[#402872]/40 hover:text-[#402872];
+  }
+
+  .filter-pill-active {
+    @apply px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer bg-[#402872] text-white shadow-sm border border-transparent;
+  }
+
+  /* ==========================================================================
+     8. ТАБЛИЦІ (TABLES)
+     ========================================================================== */
+  .table-container {
+    @apply overflow-x-auto bg-white rounded-2xl shadow-sm border border-slate-200/80;
+  }
+
+  .table-root {
+    @apply w-full text-start border-collapse;
+  }
+
+  .table-th {
+    @apply py-4 px-4 sm:px-6 font-semibold bg-[#402872] text-white text-xs sm:text-sm uppercase tracking-wider text-start;
+  }
+
+  .table-td {
+    @apply py-4 px-4 sm:px-6 align-top text-sm sm:text-base;
+  }
+
+  /* ==========================================================================
+     9. БЕЙДЖІ (BADGES)
+     ========================================================================== */
+  .badge-purple {
+    @apply px-3 py-1 rounded-full text-xs font-semibold bg-[#402872]/10 text-[#402872];
+  }
+
+  .badge-teal {
+    @apply px-3 py-1 rounded-full text-xs font-semibold bg-[#00828F]/10 text-[#00828F];
+  }
+
+  .badge-orange {
+    @apply px-3 py-1 rounded-full text-xs font-semibold bg-[#FA6B03]/10 text-[#FA6B03];
+  }
+
+  .badge-solid-purple {
+    @apply px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#402872] text-white shadow-sm;
+  }
+
+  .badge-solid-teal {
+    @apply px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#00828F] text-white shadow-sm;
+  }
+
+  .badge-solid-orange {
+    @apply px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#FA6B03] text-white shadow-sm;
+  }
+
+  /* ==========================================================================
+     10. ПІДВАЛ (FOOTER)
+     ========================================================================== */
+  .site-footer {
+    @apply bg-[#23272e] text-slate-300 py-10 border-t border-slate-800;
+  }
+
+  .site-footer-social-link {
+    @apply text-slate-300 hover:text-white transition-colors p-2;
+  }
+
+  /* ==========================================================================
+     11. АДМІН-ПАНЕЛЬ ТА ОНБОРДИНГ (ADMIN & ONBOARDING)
+     ========================================================================== */
+  .admin-tab-btn {
+    @apply flex items-center gap-2.5 px-4 sm:px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer;
+  }
+
+  .admin-tab-btn-active {
+    @apply bg-[#402872] text-white shadow-md shadow-[#402872]/20;
+  }
+
+  .admin-tab-btn-inactive {
+    @apply bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-200/80;
+  }
+
+  .admin-card {
+    @apply bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-7 shadow-sm;
+  }
+
+  .admin-card-header {
+    @apply flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-5 border-b border-slate-100;
+  }
+
+  .admin-card-title {
+    @apply text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2.5;
+  }
+
+  .admin-list-item {
+    @apply p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/80 hover:border-[#402872]/30 hover:shadow-md transition-all;
+  }
+
+  .admin-toast {
+    @apply fixed bottom-6 right-6 z-50 flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-slate-900 text-white shadow-2xl border border-slate-700 transition-all duration-300;
+  }
+
+  .onboarding-photo-dropzone {
+    @apply border-2 border-dashed border-slate-300 hover:border-[#402872] rounded-3xl p-6 sm:p-8 text-center transition-all bg-slate-50/70 hover:bg-[#402872]/5 cursor-pointer;
+  }
+}

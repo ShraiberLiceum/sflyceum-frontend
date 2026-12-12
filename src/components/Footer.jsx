@@ -13,7 +13,7 @@ export function Footer({ config }) {
   };
 
   return (
-    <footer className="bg-[#23272e] text-slate-300 py-10 border-t border-slate-800">
+    <footer className="site-footer">
       <div className="max-w-7xl mx-auto px-4 flex flex-col items-center text-center">
         <div className="flex items-center justify-center gap-4 mb-5">
           {socials.instagram && (
@@ -22,7 +22,7 @@ export function Footer({ config }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
-              className="text-slate-300 hover:text-white transition-colors p-2"
+              className="site-footer-social-link"
             >
               <Instagram className="w-6 h-6" />
             </a>
@@ -33,7 +33,7 @@ export function Footer({ config }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="YouTube"
-              className="text-slate-300 hover:text-white transition-colors p-2"
+              className="site-footer-social-link"
             >
               <Youtube className="w-6 h-6" />
             </a>
@@ -44,7 +44,7 @@ export function Footer({ config }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Facebook"
-              className="text-slate-300 hover:text-white transition-colors p-2"
+              className="site-footer-social-link"
             >
               <Facebook className="w-6 h-6" />
             </a>

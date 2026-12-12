@@ -30,6 +30,19 @@ export const translations = {
       staffDesc: 'Познайомтеся з директором та командою вчителів-наставників ліцею.',
       contactsTitle: 'Контакти та локація',
     },
+    news: {
+      badge: 'Стрічка новин ліцею',
+      title: 'Новини та шкільне життя',
+      subtitle:
+        'Актуальні події, спортивні перемоги, міжнародні проєкти та повсякденне життя нашого ліцею.',
+      fbPageBtn: 'Офіційна сторінка у Facebook',
+      allFilter: 'Усі новини',
+      searchPlaceholder: 'Пошук серед новин ліцею...',
+      noResults: 'За вашим запитом новин не знайдено',
+      readFull: 'Читати повністю',
+      loading: 'Завантаження новин...',
+      totalCount: 'Усього публікацій',
+    },
     staff: {
       badge: 'Люди, які творять ліцей',
       title: 'Педагогічний колектив',
@@ -117,6 +130,19 @@ export const translations = {
       staffDesc: 'Meet the Principal and our team of dedicated mentor teachers.',
       contactsTitle: 'Contacts & Location',
     },
+    news: {
+      badge: 'Lyceum News Feed',
+      title: 'News & School Life',
+      subtitle:
+        'Current events, sports victories, international projects, and everyday life of our lyceum.',
+      fbPageBtn: 'Official Facebook Page',
+      allFilter: 'All News',
+      searchPlaceholder: 'Search lyceum news...',
+      noResults: 'No news found matching your query',
+      readFull: 'Read full story',
+      loading: 'Loading news...',
+      totalCount: 'Total stories',
+    },
     staff: {
       badge: 'The people who create the lyceum',
       title: 'Teaching Staff',
@@ -203,6 +229,19 @@ export const translations = {
       staffTitle: 'הצוות החינוכי',
       staffDesc: 'הכירו את מנהלת התיכון ואת צוות המורים והמנטורים שלנו.',
       contactsTitle: 'יצירת קשר ומיקום',
+    },
+    news: {
+      badge: 'פיד חדשות התיכון',
+      title: 'חדשות וחיי בית הספר',
+      subtitle:
+        'אירועים שוטפים, הישגי ספורט, פרויקטים בינלאומיים וחיי היום-יום בתיכון שלנו.',
+      fbPageBtn: 'דף פייסבוק רשמי',
+      allFilter: 'כל החדשות',
+      searchPlaceholder: 'חיפוש בחדשות התיכון...',
+      noResults: 'לא נמצאו חדשות התואמות את החיפוש',
+      readFull: 'קרא הכל',
+      loading: 'טוען חדשות...',
+      totalCount: 'סך הכל פרסומים',
     },
     staff: {
       badge: 'האנשים שיוצרים את התיכון',

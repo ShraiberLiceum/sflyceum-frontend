@@ -1,6 +1,7 @@
 import siteConfig from '../data/siteConfig.json';
 import pagesData from '../data/pagesData.json';
 import { adminStore } from './adminStore';
+import { BASE_NEWS } from '../data/newsData';
 
 const DATA_SOURCE = import.meta.env.VITE_DATA_SOURCE || 'mock';
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
@@ -53,29 +54,50 @@ export const lyceumApi = {
   },
 
   getNews: (lang = 'uk') => {
-    const news = adminStore.getNews();
-    return request(`/news?lang=${lang}`, news.length > 0 ? news : getLangData(lang).home?.hero?.latestNews || []);
+    const defaultNews = BASE_NEWS[lang] || BASE_NEWS.uk;
+    const storedNews = adminStore.getNews();
+    const newsToReturn = (storedNews && storedNews.length > 0 && lang === 'uk')
+      ? storedNews
+      : (storedNews && storedNews.length > 0 && lang !== 'uk')
+      ? storedNews
+      : defaultNews;
+    return request(`/news?lang=${lang}`, newsToReturn);
   },
 
   getStaff: (lang = 'uk') => {
-    const staff = adminStore.getStaffData();
-    return request(`/staff?lang=${lang}`, staff || getLangData(lang).staff);
+    const baseStaff = getLangData(lang).staff;
+    const storedStaff = adminStore.getStaffData();
+
+    if (lang === 'uk' && storedStaff) {
+      return request(`/staff?lang=${lang}`, storedStaff);
+    }
+
+    if (storedStaff && Array.isArray(storedStaff.members)) {
+      const baseMemberIds = new Set((baseStaff?.members || []).map((m) => m.id));
+      const customMembers = storedStaff.members.filter((m) => !baseMemberIds.has(m.id));
+      const combined = {
+        ...baseStaff,
+        members: [...(baseStaff?.members || []), ...customMembers],
+      };
+      return request(`/staff?lang=${lang}`, combined);
+    }
+
+    return request(`/staff?lang=${lang}`, baseStaff);
   },
 
   getLatestFacebookPosts: async (lang = 'uk') => {
-    const adminNews = adminStore.getNews();
-    if (adminNews && adminNews.length > 0) {
-      return adminNews;
+    const storedNews = adminStore.getNews();
+    if (storedNews && storedNews.length > 0) {
+      return storedNews;
     }
-    const langData = getLangData(lang);
-    const fallbackPosts = langData.home?.hero?.latestNews || [];
+    const defaultPosts = BASE_NEWS[lang] || BASE_NEWS.uk;
 
     if (FACEBOOK_FEED_URL) {
       try {
         const res = await fetch(FACEBOOK_FEED_URL);
         if (res.ok) {
           const feed = await res.json();
-          const items = Array.isArray(feed.items) ? feed.items.slice(0, 3) : [];
+          const items = Array.isArray(feed.items) ? feed.items : [];
           if (items.length > 0) {
             return items.map((item, idx) => {
               const rawText = item.content_text || item.title || '';
@@ -87,6 +109,7 @@ export const lyceumApi = {
                 id: item.id || idx + 1,
                 tag: 'Facebook',
                 tagClass: idx === 0 ? 'bg-[#FA6B03] text-white' : 'bg-[#00828F] text-white',
+                tagColor: idx === 0 ? 'bg-[#FA6B03] text-white' : 'bg-[#00828F] text-white',
                 date: item.date_published
                   ? new Date(item.date_published).toLocaleDateString(
                       lang === 'he' ? 'he-IL' : lang === 'en' ? 'en-US' : 'uk-UA'
@@ -100,7 +123,7 @@ export const lyceumApi = {
                   'https://placehold.co/800x520/402872/FFFFFF?text=Schreiber+Family+Lyceum',
                 fallbackImage:
                   'https://placehold.co/800x520/402872/FFFFFF?text=Schreiber+Family+Lyceum',
-                url: item.url || langData.home?.hero?.facebookUrl,
+                url: item.url || getLangData(lang).home?.hero?.facebookUrl,
               };
             });
           }
@@ -110,7 +133,7 @@ export const lyceumApi = {
       }
     }
 
-    return fallbackPosts;
+    return defaultPosts;
   },
 
   sendContactForm: async (payload) => {

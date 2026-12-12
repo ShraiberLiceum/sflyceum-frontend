@@ -68,6 +68,7 @@ export function AdminPage() {
   const [teacherForm, setTeacherForm] = useState({
     id: null,
     fullName: '',
+    email: '',
     position: '',
     category: 'languages',
     badge: 'Спеціаліст',
@@ -255,19 +256,60 @@ export function AdminPage() {
 
     const tags = teacherForm.tagsString
       ? teacherForm.tagsString.split(',').map(t => t.trim()).filter(Boolean)
-      : [teacherForm.position];
+      : [teacherForm.position.trim()];
+
+    const isEdit = !!teacherForm.id;
 
     adminStore.saveTeacher({
       ...teacherForm,
+      fullName: teacherForm.fullName.trim(),
+      email: teacherForm.email?.trim() || '',
+      position: teacherForm.position.trim(),
+      category: teacherForm.category || 'languages',
+      badge: teacherForm.badge?.trim() || 'Педагог ліцею',
+      qualification: teacherForm.qualification?.trim() || '',
+      quote: teacherForm.quote?.trim() || '',
+      bio: teacherForm.bio?.trim() || '',
       tags,
-      photo: teacherForm.photo || `https://placehold.co/600x750/402872/FFFFFF?text=${encodeURIComponent(teacherForm.fullName.split(' ')[0])}`
+      attestation2026: !!teacherForm.attestation2026,
+      photo: teacherForm.photo?.trim() || `https://placehold.co/600x750/402872/FFFFFF?text=${encodeURIComponent(teacherForm.fullName.split(' ')[0] || 'Teacher')}`
     });
 
     refreshAll();
+    handleCancelTeacherForm();
+    showToast(isEdit ? 'Дані викладача успішно оновлено!' : 'Викладача додано до колективу!');
+  };
+
+  const handleEditTeacher = (teacher) => {
+    setTeacherForm({
+      id: teacher.id,
+      fullName: teacher.fullName || '',
+      email: teacher.email || '',
+      position: teacher.position || '',
+      category: teacher.category || 'languages',
+      badge: teacher.badge || '',
+      qualification: teacher.qualification || '',
+      quote: teacher.quote || '',
+      bio: teacher.bio || '',
+      tagsString: Array.isArray(teacher.tags) ? teacher.tags.join(', ') : (teacher.tags || ''),
+      photo: teacher.photo || '',
+      attestation2026: !!teacher.attestation2026
+    });
+    setShowManualTeacherForm(true);
+    setTimeout(() => {
+      const formElement = document.getElementById('manual-teacher-form');
+      if (formElement) {
+        formElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }, 50);
+  };
+
+  const handleCancelTeacherForm = () => {
     setShowManualTeacherForm(false);
     setTeacherForm({
       id: null,
       fullName: '',
+      email: '',
       position: '',
       category: 'languages',
       badge: 'Спеціаліст',
@@ -278,11 +320,13 @@ export function AdminPage() {
       photo: '',
       attestation2026: false
     });
-    showToast('Викладача додано до колективу!');
   };
 
   const handleDeleteTeacher = (id) => {
     if (confirm('Видалити цього вчителя з колективу?')) {
+      if (teacherForm.id === id) {
+        handleCancelTeacherForm();
+      }
       adminStore.deleteTeacher(id);
       refreshAll();
       showToast('Вчителя видалено.');
@@ -341,16 +385,16 @@ export function AdminPage() {
         
         {/* Toast notification */}
         {notification && (
-          <div className="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 border border-slate-700 animate-in fade-in slide-in-from-bottom-5">
+          <div className="admin-toast">
             <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
             <span className="text-sm font-medium">{notification}</span>
           </div>
         )}
 
         {/* Top Header */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs mb-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="admin-card mb-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#402872]/10 text-[#402872] text-xs font-semibold uppercase tracking-wider mb-2">
+            <div className="page-badge-purple mb-2">
               <ShieldCheck className="w-3.5 h-3.5 text-[#FA6B03]" />
               <span>Панель керування контентом ліцею</span>
             </div>
@@ -365,7 +409,7 @@ export function AdminPage() {
           <div className="flex items-center gap-3 shrink-0">
             <button
               onClick={handleResetDefaults}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 text-xs font-medium transition-colors"
+              className="btn-outline text-xs"
               title="Відновити початкові демонстраційні дані"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -378,10 +422,10 @@ export function AdminPage() {
         <div className="flex flex-wrap gap-2 mb-8 bg-white/70 backdrop-blur-md p-1.5 rounded-2xl border border-slate-200/80 w-fit">
           <button
             onClick={() => setActiveTab('news')}
-            className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+            className={`admin-tab-btn ${
               activeTab === 'news'
-                ? 'bg-[#402872] text-white shadow-xs'
-                : 'text-slate-600 hover:text-[#402872] hover:bg-slate-100/60'
+                ? 'admin-tab-btn-active'
+                : 'admin-tab-btn-inactive'
             }`}
           >
             <Newspaper className="w-4 h-4" />
@@ -390,10 +434,10 @@ export function AdminPage() {
 
           <button
             onClick={() => setActiveTab('staff')}
-            className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+            className={`admin-tab-btn ${
               activeTab === 'staff'
-                ? 'bg-[#402872] text-white shadow-xs'
-                : 'text-slate-600 hover:text-[#402872] hover:bg-slate-100/60'
+                ? 'admin-tab-btn-active'
+                : 'admin-tab-btn-inactive'
             }`}
           >
             <Users className="w-4 h-4" />
@@ -402,10 +446,10 @@ export function AdminPage() {
 
           <button
             onClick={() => setActiveTab('education')}
-            className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+            className={`admin-tab-btn ${
               activeTab === 'education'
-                ? 'bg-[#402872] text-white shadow-xs'
-                : 'text-slate-600 hover:text-[#402872] hover:bg-slate-100/60'
+                ? 'admin-tab-btn-active'
+                : 'admin-tab-btn-inactive'
             }`}
           >
             <BookOpen className="w-4 h-4" />
@@ -417,13 +461,13 @@ export function AdminPage() {
         {activeTab === 'news' && (
           <div className="space-y-8">
             {/* News editor card */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs">
-              <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-100">
+            <div className="admin-card">
+              <div className="admin-card-header">
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-lg bg-[#402872]/10 text-[#402872] flex items-center justify-center">
                     <Edit3 className="w-4 h-4" />
                   </div>
-                  <h2 className="text-lg font-bold text-slate-900">
+                  <h2 className="admin-card-title">
                     {isEditingNews ? 'Редагування новини' : 'Додати нову публікацію / новину'}
                   </h2>
                 </div>
@@ -455,7 +499,7 @@ export function AdminPage() {
               <form onSubmit={handleSaveNews} className="space-y-5">
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
                   <div className="md:col-span-8">
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    <label className="form-label">
                       Заголовок новини <span className="text-[#FA6B03]">*</span>
                     </label>
                     <input
@@ -464,12 +508,12 @@ export function AdminPage() {
                       placeholder="напр. Відкриття нового STEM-простору ліцею..."
                       value={newsForm.title}
                       onChange={(e) => setNewsForm({ ...newsForm, title: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#402872] focus:ring-2 focus:ring-[#402872]/20 outline-hidden text-sm"
+                      className="form-input"
                     />
                   </div>
 
                   <div className="md:col-span-4">
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    <label className="form-label">
                       Тег / Рубрика
                     </label>
                     <input
@@ -477,14 +521,14 @@ export function AdminPage() {
                       placeholder="Спорт, eTwinning, Події..."
                       value={newsForm.tag}
                       onChange={(e) => setNewsForm({ ...newsForm, tag: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#402872] focus:ring-2 focus:ring-[#402872]/20 outline-hidden text-sm"
+                      className="form-input"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    <label className="form-label">
                       URL зображення
                     </label>
                     <input
@@ -492,12 +536,12 @@ export function AdminPage() {
                       placeholder="https://images.unsplash.com/... або посилання на фото"
                       value={newsForm.image}
                       onChange={(e) => setNewsForm({ ...newsForm, image: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#402872] focus:ring-2 focus:ring-[#402872]/20 outline-hidden text-sm"
+                      className="form-input"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    <label className="form-label">
                       Посилання на першоджерело / Facebook
                     </label>
                     <input
@@ -505,13 +549,13 @@ export function AdminPage() {
                       placeholder="https://www.facebook.com/..."
                       value={newsForm.url}
                       onChange={(e) => setNewsForm({ ...newsForm, url: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#402872] focus:ring-2 focus:ring-[#402872]/20 outline-hidden text-sm"
+                      className="form-input"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                  <label className="form-label">
                     Короткий опис (для картки на головній)
                   </label>
                   <textarea
@@ -519,12 +563,12 @@ export function AdminPage() {
                     placeholder="1-2 речення для попереднього перегляду..."
                     value={newsForm.excerpt}
                     onChange={(e) => setNewsForm({ ...newsForm, excerpt: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#402872] focus:ring-2 focus:ring-[#402872]/20 outline-hidden text-sm resize-none"
+                    className="form-textarea resize-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                  <label className="form-label">
                     Повний текст публікації (кожен абзац з нового рядка)
                   </label>
                   <textarea
@@ -532,14 +576,14 @@ export function AdminPage() {
                     placeholder="Повний зміст новини для модального вікна..."
                     value={newsForm.paragraphsText}
                     onChange={(e) => setNewsForm({ ...newsForm, paragraphsText: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#402872] focus:ring-2 focus:ring-[#402872]/20 outline-hidden text-sm"
+                    className="form-textarea"
                   />
                 </div>
 
                 <div className="flex justify-end gap-3 pt-2">
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#402872] hover:bg-[#2d1b52] text-white font-semibold text-sm transition-colors shadow-xs"
+                    className="btn-primary"
                   >
                     <Plus className="w-4 h-4" />
                     <span>{isEditingNews ? 'Оновити новину' : 'Опублікувати новину'}</span>
@@ -549,8 +593,8 @@ export function AdminPage() {
             </div>
 
             {/* News list */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs">
-              <h2 className="text-lg font-bold text-slate-900 mb-6 pb-4 border-b border-slate-100">
+            <div className="admin-card">
+              <h2 className="admin-card-title mb-6 pb-4 border-b border-slate-100">
                 Опубліковані новини ({newsList.length})
               </h2>
 
@@ -766,144 +810,259 @@ export function AdminPage() {
                 </div>
 
                 <button
-                  onClick={() => setShowManualTeacherForm(!showManualTeacherForm)}
+                  onClick={() => {
+                    if (showManualTeacherForm && teacherForm.id) {
+                      handleCancelTeacherForm();
+                      setShowManualTeacherForm(true);
+                    } else {
+                      if (showManualTeacherForm) {
+                        handleCancelTeacherForm();
+                      } else {
+                        setShowManualTeacherForm(true);
+                      }
+                    }
+                  }}
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#00828F] hover:bg-[#006974] text-white text-xs font-semibold transition-colors shadow-xs"
                 >
                   <Plus className="w-4 h-4" />
-                  <span>{showManualTeacherForm ? 'Закрити форму' : 'Додати вчителя вручну'}</span>
+                  <span>{showManualTeacherForm && !teacherForm.id ? 'Закрити форму' : 'Додати вчителя вручну'}</span>
                 </button>
               </div>
 
               {/* Manual teacher form */}
               {showManualTeacherForm && (
-                <form onSubmit={handleSaveManualTeacher} className="mb-8 p-6 bg-slate-50 rounded-2xl border border-slate-200 space-y-4">
-                  <h3 className="font-bold text-sm text-slate-900 mb-2">Швидке додавання педагога</h3>
+                <form id="manual-teacher-form" onSubmit={handleSaveManualTeacher} className="mb-8 p-6 bg-slate-50 rounded-2xl border border-slate-200 space-y-4">
+                  <div className="flex items-center justify-between border-b border-slate-200/80 pb-3">
+                    <div className="flex items-center gap-2">
+                      {teacherForm.id ? (
+                        <span className="p-1 rounded-md bg-[#402872]/10 text-[#402872]">
+                          <Edit3 className="w-4 h-4" />
+                        </span>
+                      ) : (
+                        <span className="p-1 rounded-md bg-[#00828F]/10 text-[#00828F]">
+                          <Plus className="w-4 h-4" />
+                        </span>
+                      )}
+                      <h3 className="font-bold text-sm text-slate-900">
+                        {teacherForm.id ? `Редагування педагога: ${teacherForm.fullName || ''}` : 'Швидке додавання педагога'}
+                      </h3>
+                    </div>
+                    {teacherForm.id && (
+                      <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-[#402872]/10 text-[#402872] font-semibold">
+                        Режим редагування
+                      </span>
+                    )}
+                  </div>
                   
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">ПІБ *</label>
+                      <label className="form-label">ПІБ *</label>
                       <input
                         type="text"
                         required
                         placeholder="Шевченко Оксана Іванівна"
                         value={teacherForm.fullName}
                         onChange={(e) => setTeacherForm({ ...teacherForm, fullName: e.target.value })}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
+                        className="form-input text-xs"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">Посада *</label>
+                      <label className="form-label">Email</label>
+                      <input
+                        type="email"
+                        placeholder="teacher@sflyceum.com"
+                        value={teacherForm.email}
+                        onChange={(e) => setTeacherForm({ ...teacherForm, email: e.target.value })}
+                        className="form-input text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="form-label">Посада *</label>
                       <input
                         type="text"
                         required
                         placeholder="Учитель англійської мови"
                         value={teacherForm.position}
                         onChange={(e) => setTeacherForm({ ...teacherForm, position: e.target.value })}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
+                        className="form-input text-xs"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">Категорія</label>
+                      <label className="form-label">Категорія</label>
                       <select
                         value={teacherForm.category}
                         onChange={(e) => setTeacherForm({ ...teacherForm, category: e.target.value })}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
+                        className="form-select text-xs"
                       >
                         {CATEGORIES.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
                       </select>
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">Бейдж</label>
+                      <label className="form-label">Бейдж / Звання</label>
                       <input
                         type="text"
                         placeholder="Старший вчитель"
                         value={teacherForm.badge}
                         onChange={(e) => setTeacherForm({ ...teacherForm, badge: e.target.value })}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
+                        className="form-input text-xs"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">URL Фото</label>
+                      <label className="form-label">Кваліфікація / Освіта</label>
+                      <input
+                        type="text"
+                        placeholder="Вища педагогічна освіта"
+                        value={teacherForm.qualification}
+                        onChange={(e) => setTeacherForm({ ...teacherForm, qualification: e.target.value })}
+                        className="form-input text-xs"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="form-label">URL Фото</label>
                       <input
                         type="text"
                         placeholder="https://..."
                         value={teacherForm.photo}
                         onChange={(e) => setTeacherForm({ ...teacherForm, photo: e.target.value })}
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
+                        className="form-input text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="form-label">Ключові предмети / Теги (через кому)</label>
+                      <input
+                        type="text"
+                        placeholder="Англійська мова, Зарубіжна література"
+                        value={teacherForm.tagsString}
+                        onChange={(e) => setTeacherForm({ ...teacherForm, tagsString: e.target.value })}
+                        className="form-input text-xs"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">Педагогічне кредо / Цитата</label>
+                    <label className="form-label">Педагогічне кредо / Цитата</label>
                     <input
                       type="text"
                       placeholder="Цитата вчителя"
                       value={teacherForm.quote}
                       onChange={(e) => setTeacherForm({ ...teacherForm, quote: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
+                      className="form-input text-xs"
                     />
                   </div>
 
-                  <div className="flex justify-end gap-2 pt-2">
+                  <div>
+                    <label className="form-label">Про вчителя / Біографія</label>
+                    <textarea
+                      rows={2}
+                      placeholder="Короткий опис досвіду, досягнень або підходу до викладання..."
+                      value={teacherForm.bio}
+                      onChange={(e) => setTeacherForm({ ...teacherForm, bio: e.target.value })}
+                      className="form-textarea text-xs resize-none"
+                    />
+                  </div>
+
+                  <div className="flex items-center gap-2 pt-1">
+                    <input
+                      type="checkbox"
+                      id="attestation2026_checkbox"
+                      checked={teacherForm.attestation2026}
+                      onChange={(e) => setTeacherForm({ ...teacherForm, attestation2026: e.target.checked })}
+                      className="w-4 h-4 rounded text-[#402872] focus:ring-[#402872] border-slate-300 cursor-pointer"
+                    />
+                    <label htmlFor="attestation2026_checkbox" className="text-xs font-medium text-slate-700 cursor-pointer">
+                      Атестація 2026 (викладач проходить атестацію у 2026 році)
+                    </label>
+                  </div>
+
+                  <div className="flex justify-end gap-2 pt-2 border-t border-slate-200/80">
                     <button
                       type="button"
-                      onClick={() => setShowManualTeacherForm(false)}
-                      className="px-4 py-2 rounded-xl border border-slate-200 text-xs text-slate-600"
+                      onClick={handleCancelTeacherForm}
+                      className="btn-outline text-xs"
                     >
                       Скасувати
                     </button>
                     <button
                       type="submit"
-                      className="px-5 py-2 rounded-xl bg-[#402872] text-white text-xs font-semibold"
+                      className="btn-primary text-xs"
                     >
-                      Зберегти викладача
+                      {teacherForm.id ? 'Зберегти зміни' : 'Зберегти викладача'}
                     </button>
                   </div>
                 </form>
               )}
 
               {/* Staff grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {(staffData?.members || []).map((teacher) => (
-                  <div
-                    key={teacher.id}
-                    className="p-4 rounded-2xl border border-slate-200/80 bg-slate-50/50 flex items-start gap-4"
-                  >
-                    <img
-                      src={teacher.photo}
-                      alt={teacher.fullName}
-                      onError={(e) => {
-                        e.currentTarget.src = `https://placehold.co/100x120/402872/FFFFFF?text=${encodeURIComponent(teacher.fullName?.split(' ')[0] || 'Teacher')}`;
-                      }}
-                      className="w-16 h-20 rounded-xl object-cover object-top shrink-0 bg-slate-200"
-                    />
-                    <div className="flex-1 min-w-0">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#00828F] block truncate">
-                        {teacher.position}
-                      </span>
-                      <h4 className="font-bold text-slate-900 text-sm truncate">{teacher.fullName}</h4>
-                      <p className="text-[11px] text-slate-500 truncate mt-0.5">{teacher.badge || teacher.qualification}</p>
-
-                      <div className="mt-3 flex items-center justify-between">
-                        <span className="text-[10px] px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600">
-                          {teacher.category}
+              {(!staffData?.members || staffData.members.length === 0) ? (
+                <div className="text-center py-12 border-2 border-dashed border-slate-200 rounded-2xl p-6">
+                  <Users className="w-10 h-10 text-slate-300 mx-auto mb-3" />
+                  <p className="text-sm font-semibold text-slate-600">Список педагогів порожній</p>
+                  <p className="text-xs text-slate-400 mt-1">Додайте першого викладача вручну або надішліть запрошення на онбординг.</p>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {staffData.members.map((teacher) => (
+                    <div
+                      key={teacher.id}
+                      className={`p-4 rounded-2xl border transition-all flex items-start gap-4 ${
+                        teacherForm.id === teacher.id
+                          ? 'border-[#402872] bg-[#402872]/5 ring-2 ring-[#402872]/20'
+                          : 'border-slate-200/80 bg-slate-50/50 hover:bg-white hover:border-slate-300 hover:shadow-xs'
+                      }`}
+                    >
+                      <img
+                        src={teacher.photo}
+                        alt={teacher.fullName}
+                        onError={(e) => {
+                          e.currentTarget.src = `https://placehold.co/100x120/402872/FFFFFF?text=${encodeURIComponent(teacher.fullName?.split(' ')[0] || 'Teacher')}`;
+                        }}
+                        className="w-16 h-20 rounded-xl object-cover object-top shrink-0 bg-slate-200"
+                      />
+                      <div className="flex-1 min-w-0">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#00828F] block truncate">
+                          {teacher.position}
                         </span>
-                        <button
-                          onClick={() => handleDeleteTeacher(teacher.id)}
-                          className="text-slate-400 hover:text-rose-600 p-1"
-                          title="Видалити"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
+                        <h4 className="font-bold text-slate-900 text-sm truncate">{teacher.fullName}</h4>
+                        {teacher.email && (
+                          <div className="flex items-center gap-1 text-[11px] text-slate-500 truncate mt-0.5" title={teacher.email}>
+                            <Mail className="w-3 h-3 text-slate-400 shrink-0" />
+                            <span className="truncate">{teacher.email}</span>
+                          </div>
+                        )}
+                        <p className="text-[11px] text-slate-500 truncate mt-0.5">{teacher.badge || teacher.qualification}</p>
+
+                        <div className="mt-3 flex items-center justify-between gap-2">
+                          <span className="text-[10px] px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600 truncate max-w-[120px]">
+                            {CATEGORIES.find(c => c.id === teacher.category)?.label || teacher.category}
+                          </span>
+                          <div className="flex items-center gap-1 shrink-0">
+                            <button
+                              onClick={() => handleEditTeacher(teacher)}
+                              className="text-slate-400 hover:text-[#402872] p-1.5 rounded-lg hover:bg-white transition-colors cursor-pointer"
+                              title="Редагувати дані викладача"
+                            >
+                              <Edit3 className="w-3.5 h-3.5" />
+                            </button>
+                            <button
+                              onClick={() => handleDeleteTeacher(teacher.id)}
+                              className="text-slate-400 hover:text-rose-600 p-1.5 rounded-lg hover:bg-rose-50 transition-colors cursor-pointer"
+                              title="Видалити"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
+              )}
             </div>
 
           </div>
@@ -913,7 +1072,7 @@ export function AdminPage() {
         {activeTab === 'education' && (
           <div className="space-y-8">
             
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="admin-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <h2 className="text-xl font-bold text-slate-900">
                   Управління вкладкою «Освітній процес»
@@ -927,7 +1086,7 @@ export function AdminPage() {
                 <Link
                   to="/education"
                   target="_blank"
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors"
+                  className="btn-outline text-xs"
                 >
                   <Eye className="w-3.5 h-3.5" />
                   <span>Переглянути сторінку</span>
@@ -935,7 +1094,7 @@ export function AdminPage() {
 
                 <button
                   onClick={() => setShowAddSection(!showAddSection)}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#402872] hover:bg-[#2d1b52] text-white text-xs font-semibold transition-colors shadow-xs"
+                  className="btn-primary text-xs"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Додати новий розділ</span>
@@ -945,40 +1104,40 @@ export function AdminPage() {
 
             {/* Add Section Form */}
             {showAddSection && (
-              <form onSubmit={handleAddSection} className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs space-y-4">
+              <form onSubmit={handleAddSection} className="admin-card space-y-4">
                 <h3 className="font-bold text-slate-900 text-base">Створити новий розділ освітнього процесу</h3>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Назва розділу *</label>
+                  <label className="form-label">Назва розділу *</label>
                   <input
                     type="text"
                     required
                     placeholder="напр. Дистанційне навчання та цифрові платформи"
                     value={sectionForm.title}
                     onChange={(e) => setSectionForm({ ...sectionForm, title: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                    className="form-input"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Опис розділу</label>
+                  <label className="form-label">Опис розділу</label>
                   <textarea
                     rows={2}
                     placeholder="Коротке роз'яснення змісту розділу..."
                     value={sectionForm.description}
                     onChange={(e) => setSectionForm({ ...sectionForm, description: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm resize-none"
+                    className="form-textarea resize-none"
                   />
                 </div>
                 <div className="flex justify-end gap-2">
                   <button
                     type="button"
                     onClick={() => setShowAddSection(false)}
-                    className="px-4 py-2 rounded-xl border border-slate-200 text-xs"
+                    className="btn-outline text-xs"
                   >
                     Скасувати
                   </button>
                   <button
                     type="submit"
-                    className="px-5 py-2 rounded-xl bg-[#402872] text-white text-xs font-semibold"
+                    className="btn-primary text-xs"
                   >
                     Створити розділ
                   </button>
@@ -991,7 +1150,7 @@ export function AdminPage() {
               {(educationData?.sections || []).map((section) => (
                 <div
                   key={section.id}
-                  className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs space-y-6"
+                  className="admin-card space-y-6"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-slate-100">
                     <div>
@@ -1036,23 +1195,23 @@ export function AdminPage() {
 
                       <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
                         <div className="sm:col-span-6">
-                          <label className="block text-[11px] font-bold text-slate-700 mb-1">Назва документу/матеріалу *</label>
+                          <label className="form-label">Назва документу/матеріалу *</label>
                           <input
                             type="text"
                             required
                             placeholder="напр. Навчальний план на 2026/2027 н.р."
                             value={attachmentForm.title}
                             onChange={(e) => setAttachmentForm({ ...attachmentForm, title: e.target.value })}
-                            className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
+                            className="form-input text-xs"
                           />
                         </div>
 
                         <div className="sm:col-span-3">
-                          <label className="block text-[11px] font-bold text-slate-700 mb-1">Тип матеріалу</label>
+                          <label className="form-label">Тип матеріалу</label>
                           <select
                             value={attachmentForm.type}
                             onChange={(e) => setAttachmentForm({ ...attachmentForm, type: e.target.value })}
-                            className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
+                            className="form-select text-xs"
                           >
                             <option value="pdf">PDF Документ</option>
                             <option value="doc">Word / Excel (DOC)</option>
@@ -1062,25 +1221,25 @@ export function AdminPage() {
                         </div>
 
                         <div className="sm:col-span-3">
-                          <label className="block text-[11px] font-bold text-slate-700 mb-1">Розмір або мітка</label>
+                          <label className="form-label">Розмір або мітка</label>
                           <input
                             type="text"
                             placeholder="1.4 MB"
                             value={attachmentForm.size}
                             onChange={(e) => setAttachmentForm({ ...attachmentForm, size: e.target.value })}
-                            className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
+                            className="form-input text-xs"
                           />
                         </div>
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-bold text-slate-700 mb-1">URL файлу або посилання</label>
+                        <label className="form-label">URL файлу або посилання</label>
                         <input
                           type="text"
                           placeholder="https://sflyceum.com/uploads/... або https://..."
                           value={attachmentForm.url}
                           onChange={(e) => setAttachmentForm({ ...attachmentForm, url: e.target.value })}
-                          className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
+                          className="form-input text-xs"
                         />
                       </div>
 
@@ -1088,13 +1247,13 @@ export function AdminPage() {
                         <button
                           type="button"
                           onClick={() => setSelectedSectionForAttachment(null)}
-                          className="px-3.5 py-1.5 rounded-xl border border-slate-200 text-xs"
+                          className="btn-outline text-xs"
                         >
                           Скасувати
                         </button>
                         <button
                           type="submit"
-                          className="px-4 py-1.5 rounded-xl bg-[#00828F] text-white text-xs font-semibold"
+                          className="btn-teal text-xs"
                         >
                           Додати вкладення
                         </button>

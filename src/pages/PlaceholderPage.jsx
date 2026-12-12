@@ -21,17 +21,17 @@ export function PlaceholderPage({ slug }) {
   }
 
   return (
-    <div className="bg-white">
-      <section className="bg-[#F8F9FB] border-b border-slate-200/70 py-10 sm:py-14">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight">
+    <div className="bg-white flex-1">
+      <section className="page-hero-section">
+        <div className="page-hero-container">
+          <h1 className="page-heading">
             {pageData.title}
           </h1>
         </div>
       </section>
 
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">
-        <div className="p-6 rounded-2xl bg-[#F8F9FB] border border-slate-200/80 flex items-start gap-4">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">
+        <div className="card-subtle flex items-start gap-4 p-6">
           <div className="w-10 h-10 rounded-xl bg-[#402872]/10 text-[#402872] flex items-center justify-center shrink-0">
             <Info className="w-5 h-5" />
           </div>
