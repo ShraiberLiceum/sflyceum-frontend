@@ -8,6 +8,8 @@ import {
   MapPin,
   X,
   ExternalLink,
+  ShieldCheck,
+  Sparkles,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -367,8 +369,55 @@ export function HomePage({ config }) {
                 <ArrowUpRight className="w-5 h-5 text-slate-400 group-hover:text-[#FA6B03] shrink-0" />
               </Link>
             </div>
+
+            {/* Тимчасовий блок для демонстрації */}
+            <div className="mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
+              <div className="flex items-center gap-2 text-slate-400 font-medium">
+                <span className="w-2 h-2 rounded-full bg-[#FA6B03] animate-pulse" />
+                <span>Швидкий доступ для демонстрації (тимчасово):</span>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <Link
+                  to="/admin"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-[#402872] hover:text-white text-slate-700 font-semibold transition-colors border border-slate-200"
+                >
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#FA6B03]" />
+                  <span>Адмін-панель</span>
+                </Link>
+                <Link
+                  to="/teacher-onboarding"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-[#00828F] hover:text-white text-slate-700 font-semibold transition-colors border border-slate-200"
+                >
+                  <Users className="w-3.5 h-3.5 text-[#00828F]" />
+                  <span>Онбординг вчителя</span>
+                </Link>
+                <Link
+                  to="/education"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-[#FA6B03] hover:text-white text-slate-700 font-semibold transition-colors border border-slate-200"
+                >
+                  <BookOpen className="w-3.5 h-3.5 text-[#FA6B03]" />
+                  <span>Освітній процес</span>
+                </Link>
+              </div>
+            </div>
           </div>
         </section>
+
+        {/* Плаваючий віджет швидкого доступу до адмінки для демо */}
+        <div className="fixed bottom-4 right-4 z-40 hidden sm:flex items-center gap-2.5 bg-slate-900/90 hover:bg-slate-900 backdrop-blur-md text-white text-xs px-3.5 py-2 rounded-2xl shadow-xl border border-white/10 transition-all">
+          <span className="inline-flex items-center gap-1 text-[#FA6B03] font-bold">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Демо:</span>
+          </span>
+          <Link to="/admin" className="hover:text-amber-300 font-semibold underline underline-offset-2 flex items-center gap-1">
+            <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
+            <span>Адмінка</span>
+          </Link>
+          <span className="text-slate-600">•</span>
+          <Link to="/teacher-onboarding" className="hover:text-cyan-300 font-semibold underline underline-offset-2">
+            Онбординг
+          </Link>
+        </div>
 
         {/* Модальне вікно повного тексту посту */}
         {selectedPost && (
