@@ -1,20 +1,25 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { Award, Quote, Sparkles, X, ArrowUpRight, Users, CheckCircle2 } from 'lucide-react';
 import { lyceumApi } from '../services/api';
 
 export function TeachingStaffPage() {
   const [staffData, setStaffData] = useState(null);
+  const [certData, setCertData] = useState(null);
   const [activeCategory, setActiveCategory] = useState('all');
   const [selectedPerson, setSelectedPerson] = useState(null);
+  const [isCertModalOpen, setIsCertModalOpen] = useState(false);
 
   useEffect(() => {
     lyceumApi.getStaff().then(setStaffData);
+    lyceumApi.getCertificationList().then(setCertData);
   }, []);
 
   useEffect(() => {
     const handleEsc = (e) => {
-      if (e.key === 'Escape') setSelectedPerson(null);
+      if (e.key === 'Escape') {
+        setSelectedPerson(null);
+        setIsCertModalOpen(false);
+      }
     };
     window.addEventListener('keydown', handleEsc);
     return () => window.removeEventListener('keydown', handleEsc);
@@ -234,6 +239,7 @@ export function TeachingStaffPage() {
             ))}
           </div>
 
+          {/* Плашка відкриття попапу атестації 2026 */}
           <div className="mt-16 p-6 sm:p-8 rounded-2xl bg-[#F8F9FB] border border-slate-200/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div className="flex items-start gap-4">
               <div className="w-12 h-12 rounded-xl bg-[#00828F]/10 text-[#00828F] flex items-center justify-center shrink-0">
@@ -249,17 +255,19 @@ export function TeachingStaffPage() {
               </div>
             </div>
 
-            <Link
-              to="/certification-2026"
+            <button
+              type="button"
+              onClick={() => setIsCertModalOpen(true)}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#402872] hover:bg-[#2d1b52] text-white text-sm font-semibold transition-colors shrink-0"
             >
               <span>Переглянути список</span>
               <ArrowUpRight className="w-4 h-4" />
-            </Link>
+            </button>
           </div>
         </div>
       </section>
 
+      {/* Попап візитки педагога / директора */}
       {selectedPerson && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 backdrop-blur-xs p-4"
@@ -321,16 +329,82 @@ export function TeachingStaffPage() {
                 </div>
 
                 {selectedPerson.attestation2026 && (
-                  <Link
-                    to="/certification-2026"
-                    onClick={() => setSelectedPerson(null)}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedPerson(null);
+                      setIsCertModalOpen(true);
+                    }}
                     className="inline-flex items-center gap-1 text-xs font-semibold text-[#402872] hover:text-[#FA6B03] transition-colors"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#00828F]" />
                     <span>Атестація 2026 →</span>
-                  </Link>
+                  </button>
                 )}
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Попап офіційного списку атестації 2026 */}
+      {isCertModalOpen && certData && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 backdrop-blur-xs p-4"
+          onClick={() => setIsCertModalOpen(false)}
+        >
+          <div
+            className="relative w-full max-w-2xl max-h-[85vh] bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between gap-4">
+              <div>
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#00828F]">
+                  Офіційна інформація
+                </span>
+                <h3 className="text-xl font-bold text-slate-900">{certData.title}</h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsCertModalOpen(false)}
+                className="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-xl transition-colors"
+                aria-label="Закрити"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="p-6 overflow-y-auto space-y-3 text-sm">
+              <p className="text-xs sm:text-sm text-slate-500 mb-4">{certData.subtitle}</p>
+              {certData.teachers.map((t, index) => (
+                <div key={t.id} className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <div className="font-bold text-slate-900">
+                    <span className="text-[#402872] mr-1.5">{index + 1}.</span>
+                    {t.fullName}
+                  </div>
+                  <div className="text-xs font-semibold text-[#00828F] mt-0.5 mb-2">
+                    {t.position}
+                  </div>
+                  <ul className="space-y-1 text-slate-700 text-xs sm:text-sm">
+                    {t.goals.map((goal, idx) => (
+                      <li key={idx} className="flex items-start gap-2">
+                        <span className="text-[#FA6B03] font-bold">•</span>
+                        <span>{goal}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+
+            <div className="px-6 py-4 border-t border-slate-100 bg-slate-50 flex justify-end">
+              <button
+                type="button"
+                onClick={() => setIsCertModalOpen(false)}
+                className="px-5 py-2 rounded-xl bg-[#402872] hover:bg-[#2d1b52] text-white text-sm font-semibold transition-colors"
+              >
+                Закрити
+              </button>
             </div>
           </div>
         </div>
