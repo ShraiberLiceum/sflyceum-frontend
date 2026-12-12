@@ -370,7 +370,7 @@ export function HomePage({ config }) {
               </Link>
             </div>
 
-            {/* Тимчасовий блок для демонстрації */}
+            {/* Тимчасовий блок для демонстрації
             <div className="mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
               <div className="flex items-center gap-2 text-slate-400 font-medium">
                 <span className="w-2 h-2 rounded-full bg-[#FA6B03] animate-pulse" />
@@ -399,7 +399,7 @@ export function HomePage({ config }) {
                   <span>Освітній процес</span>
                 </Link>
               </div>
-            </div>
+            </div> */}
           </div>
         </section>
 

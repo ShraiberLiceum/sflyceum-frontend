@@ -22,6 +22,14 @@ function Layout({ config }) {
     window.scrollTo(0, 0);
   }, [location.pathname]);
 
+  // Якщо ми на сторінках адмінки або онбордингу, гарантуємо напрямок ltr та мову uk для документу
+  useEffect(() => {
+    if (isAdminOrOnboarding) {
+      document.documentElement.dir = 'ltr';
+      document.documentElement.lang = 'uk';
+    }
+  }, [isAdminOrOnboarding]);
+
   return (
     <div className="min-h-screen flex flex-col">
       <Header config={config} />

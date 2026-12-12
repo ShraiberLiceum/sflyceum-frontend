@@ -15,6 +15,10 @@ export function Header({ config }) {
   const { lang, setLang, t } = useLanguage();
 
   const isHome = location.pathname === '/';
+  const isAdminOrOnboarding = location.pathname.startsWith('/admin') || location.pathname.startsWith('/teacher-onboarding');
+
+  // Ефективна мова для шапки на адмінці/онбордингу завжди українська
+  const effectiveLang = isAdminOrOnboarding ? 'uk' : lang;
 
   // Безпечне отримання соцмереж із фоллбеком
   const socials = config?.socials || config?.socialLinks || {
@@ -113,23 +117,25 @@ export function Header({ config }) {
 
           {/* Права частина: Мови + Соцмережі + Пошук */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            {/* Перемикач мов UA | EN | עב */}
-            <div className="flex items-center bg-white/15 rounded-lg p-0.5 border border-white/25">
-              {languages.map((item) => (
-                <button
-                  key={item.code}
-                  type="button"
-                  onClick={() => setLang(item.code)}
-                  className={`px-2 py-1 rounded-md text-xs font-semibold transition-all ${
-                    lang === item.code
-                      ? 'bg-white text-[#402872] shadow-xs'
-                      : 'text-white/90 hover:text-white'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
+            {/* Перемикач мов UA | EN | עב (приховано в адмінці та онбордингу) */}
+            {!isAdminOrOnboarding && (
+              <div className="flex items-center bg-white/15 rounded-lg p-0.5 border border-white/25">
+                {languages.map((item) => (
+                  <button
+                    key={item.code}
+                    type="button"
+                    onClick={() => setLang(item.code)}
+                    className={`px-2 py-1 rounded-md text-xs font-semibold transition-all ${
+                      lang === item.code
+                        ? 'bg-white text-[#402872] shadow-xs'
+                        : 'text-white/90 hover:text-white'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            )}
 
             {/* Іконки соцмереж */}
             <div className="hidden md:flex items-center gap-2">
@@ -231,29 +237,31 @@ export function Header({ config }) {
                   ))}
                 </ul>
 
-                {/* Перемикач мов у боковому меню */}
-                <div className="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between px-2">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
-                    <Globe className="w-4 h-4 text-[#402872]" />
-                    <span>Language / Мова</span>
-                  </span>
-                  <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-lg">
-                    {languages.map((item) => (
-                      <button
-                        key={item.code}
-                        type="button"
-                        onClick={() => setLang(item.code)}
-                        className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-all ${
-                          lang === item.code
-                            ? 'bg-[#402872] text-white shadow-xs'
-                            : 'text-slate-600 hover:text-slate-900'
-                        }`}
-                      >
-                        {item.label}
-                      </button>
-                    ))}
+                {/* Перемикач мов у боковому меню (приховано в адмінці та онбордингу) */}
+                {!isAdminOrOnboarding && (
+                  <div className="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between px-2">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                      <Globe className="w-4 h-4 text-[#402872]" />
+                      <span>Language / Мова</span>
+                    </span>
+                    <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-lg">
+                      {languages.map((item) => (
+                        <button
+                          key={item.code}
+                          type="button"
+                          onClick={() => setLang(item.code)}
+                          className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-all ${
+                            lang === item.code
+                              ? 'bg-[#402872] text-white shadow-xs'
+                              : 'text-slate-600 hover:text-slate-900'
+                          }`}
+                        >
+                          {item.label}
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                </div>
+                )}
               </nav>
             </div>
 
