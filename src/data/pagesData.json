@@ -81,8 +81,11 @@
       "categories": [
         { "id": "all", "label": "Усі педагоги" },
         { "id": "languages", "label": "Мови та література" },
+        { "id": "exact", "label": "Точні науки та інформатика" },
         { "id": "stem", "label": "STEM та природничі науки" },
-        { "id": "primary", "label": "Дошкілля та розвиток" },
+        { "id": "humanities", "label": "Суспільні науки" },
+        { "id": "primary", "label": "Дошкілля та початкова школа" },
+        { "id": "arts", "label": "Мистецтво" },
         { "id": "sport", "label": "Спорт та здоров'я" }
       ],
       "members": [
@@ -325,8 +328,11 @@
       "categories": [
         { "id": "all", "label": "All Educators" },
         { "id": "languages", "label": "Languages & Literature" },
+        { "id": "exact", "label": "Exact Sciences & IT" },
         { "id": "stem", "label": "STEM & Sciences" },
-        { "id": "primary", "label": "Preschool & Development" },
+        { "id": "humanities", "label": "Social Sciences" },
+        { "id": "primary", "label": "Preschool & Primary" },
+        { "id": "arts", "label": "Arts & Music" },
         { "id": "sport", "label": "Sports & Health" }
       ],
       "members": [
@@ -569,8 +575,11 @@
       "categories": [
         { "id": "all", "label": "כל המורים" },
         { "id": "languages", "label": "שפות וספרות" },
+        { "id": "exact", "label": "מדעים מדויקים ומדעי המחשב" },
         { "id": "stem", "label": "STEM ומדעים" },
-        { "id": "primary", "label": "גיל הרך והתפתחות" },
+        { "id": "humanities", "label": "מדעי החברה" },
+        { "id": "primary", "label": "גיל הרך ויסודי" },
+        { "id": "arts", "label": "אמנות ומוזיקה" },
         { "id": "sport", "label": "ספורט ובריאות" }
       ],
       "members": [

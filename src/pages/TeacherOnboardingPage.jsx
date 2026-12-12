@@ -13,14 +13,17 @@ import {
   Tag, 
   RefreshCw,
   Eye,
-  AlertCircle
+  AlertCircle,
+  Mail
 } from 'lucide-react';
-import { adminStore } from '../services/adminStore';
 
 const CATEGORIES = [
   { id: 'languages', label: 'Мови та література' },
+  { id: 'exact', label: 'Точні науки, математика та інформатика' },
   { id: 'stem', label: 'STEM та природничі науки' },
-  { id: 'primary', label: 'Дошкілля та розвиток' },
+  { id: 'humanities', label: 'Суспільні та гуманітарні науки' },
+  { id: 'primary', label: 'Початкова школа та дошкілля' },
+  { id: 'arts', label: 'Мистецтво та естетика' },
   { id: 'sport', label: "Спорт та здоров'я" }
 ];
 
@@ -443,6 +446,12 @@ export function TeacherOnboardingPage() {
                   <h3 className="text-lg font-bold text-slate-900">
                     {previewName}
                   </h3>
+                  {formData.email && (
+                    <div className="flex items-center gap-1.5 text-xs text-[#00828F] mt-1 font-medium">
+                      <Mail className="w-3.5 h-3.5" />
+                      <span>{formData.email}</span>
+                    </div>
+                  )}
                   <p className="mt-1 text-xs text-slate-500 font-medium">
                     {formData.qualification || 'Кваліфікаційна категорія'}
                   </p>

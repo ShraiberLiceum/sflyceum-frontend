@@ -9,24 +9,33 @@ const STORAGE_KEYS = {
   EDUCATION: 'sflyceum_admin_education',
 };
 
+export const DEFAULT_STAFF_CATEGORIES = [
+  { id: 'all', label: 'Усі педагоги' },
+  { id: 'languages', label: 'Мови та література' },
+  { id: 'exact', label: 'Точні науки, математика та інформатика' },
+  { id: 'stem', label: 'STEM та природничі науки' },
+  { id: 'humanities', label: 'Суспільні та гуманітарні науки' },
+  { id: 'primary', label: 'Початкова школа та дошкілля' },
+  { id: 'arts', label: 'Мистецтво та естетика' },
+  { id: 'sport', label: "Спорт та здоров'я" }
+];
+
 // Default initial data helpers
 function getInitialNews() {
   return BASE_NEWS.uk || pagesData.uk?.home?.hero?.latestNews || [];
 }
 
 function getInitialStaff() {
-  return pagesData.uk?.staff || {
+  const staff = pagesData.uk?.staff || {
     title: 'Педагогічний колектив',
     subtitle: 'Команда наставників, які поєднують академічну глибину, сучасні технології та повагу до особистості кожної дитини.',
     director: null,
-    categories: [
-      { id: 'all', label: 'Усі педагоги' },
-      { id: 'languages', label: 'Мови та література' },
-      { id: 'stem', label: 'STEM та природничі науки' },
-      { id: 'primary', label: 'Дошкілля та розвиток' },
-      { id: 'sport', label: "Спорт та здоров'я" }
-    ],
+    categories: DEFAULT_STAFF_CATEGORIES,
     members: []
+  };
+  return {
+    ...staff,
+    categories: DEFAULT_STAFF_CATEGORIES
   };
 }
 
@@ -138,7 +147,12 @@ export const adminStore = {
   // === STAFF ===
   getStaffData: () => {
     const stored = loadFromStorage(STORAGE_KEYS.STAFF, null);
-    if (stored) return stored;
+    if (stored) {
+      return {
+        ...stored,
+        categories: DEFAULT_STAFF_CATEGORIES
+      };
+    }
     return getInitialStaff();
   },
   saveTeacher: (teacher) => {

@@ -26,8 +26,11 @@ import { adminStore } from '../services/adminStore';
 
 const CATEGORIES = [
   { id: 'languages', label: 'Мови та література' },
+  { id: 'exact', label: 'Точні науки, математика та інформатика' },
   { id: 'stem', label: 'STEM та природничі науки' },
-  { id: 'primary', label: 'Дошкілля та розвиток' },
+  { id: 'humanities', label: 'Суспільні та гуманітарні науки' },
+  { id: 'primary', label: 'Початкова школа та дошкілля' },
+  { id: 'arts', label: 'Мистецтво та естетика' },
   { id: 'sport', label: "Спорт та здоров'я" }
 ];
 
