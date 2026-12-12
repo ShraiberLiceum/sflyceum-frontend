@@ -1,5 +1,6 @@
 import siteConfig from '../data/siteConfig.json';
 import pagesData from '../data/pagesData.json';
+import { adminStore } from './adminStore';
 
 const DATA_SOURCE = import.meta.env.VITE_DATA_SOURCE || 'mock';
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
@@ -25,22 +26,47 @@ async function request(endpoint, fallbackData) {
 export const lyceumApi = {
   getSiteConfig: () => request('/site-config', siteConfig),
 
-  getHomeData: (lang = 'uk') =>
-    request(`/pages/home?lang=${lang}`, getLangData(lang).home),
+  getHomeData: (lang = 'uk') => {
+    const base = getLangData(lang).home;
+    const adminNews = adminStore.getNews();
+    if (adminNews && adminNews.length > 0) {
+      return Promise.resolve({
+        ...base,
+        hero: {
+          ...(base?.hero || {}),
+          latestNews: adminNews
+        }
+      });
+    }
+    return request(`/pages/home?lang=${lang}`, base);
+  },
 
   getCertificationList: (lang = 'uk') =>
     request(`/certification/2026?lang=${lang}`, getLangData(lang).certification2026),
 
-  getPageContent: (slug, lang = 'uk') =>
-    request(`/pages/${slug}?lang=${lang}`, getLangData(lang).placeholders?.[slug] || null),
+  getPageContent: (slug, lang = 'uk') => {
+    if (slug === 'education') {
+      const edu = adminStore.getEducationData();
+      return Promise.resolve(edu);
+    }
+    return request(`/pages/${slug}?lang=${lang}`, getLangData(lang).placeholders?.[slug] || null);
+  },
 
-  getNews: (lang = 'uk') =>
-    request(`/news?lang=${lang}`, getLangData(lang).home?.hero?.latestNews || []),
+  getNews: (lang = 'uk') => {
+    const news = adminStore.getNews();
+    return request(`/news?lang=${lang}`, news.length > 0 ? news : getLangData(lang).home?.hero?.latestNews || []);
+  },
 
-  getStaff: (lang = 'uk') =>
-    request(`/staff?lang=${lang}`, getLangData(lang).staff),
+  getStaff: (lang = 'uk') => {
+    const staff = adminStore.getStaffData();
+    return request(`/staff?lang=${lang}`, staff || getLangData(lang).staff);
+  },
 
   getLatestFacebookPosts: async (lang = 'uk') => {
+    const adminNews = adminStore.getNews();
+    if (adminNews && adminNews.length > 0) {
+      return adminNews;
+    }
     const langData = getLangData(lang);
     const fallbackPosts = langData.home?.hero?.latestNews || [];
 
@@ -123,11 +149,12 @@ export const lyceumApi = {
     const q = query.toLowerCase().trim();
     const results = [];
     const data = getLangData(lang);
+    const customNews = adminStore.getNews();
 
-    data.home?.hero?.latestNews?.forEach((post) => {
+    (customNews.length > 0 ? customNews : data.home?.hero?.latestNews || []).forEach((post) => {
       if (
         post.title.toLowerCase().includes(q) ||
-        post.excerpt.toLowerCase().includes(q)
+        post.excerpt?.toLowerCase().includes(q)
       ) {
         results.push({
           title: post.title,
@@ -137,17 +164,18 @@ export const lyceumApi = {
       }
     });
 
-    if (data.staff) {
-      const people = [data.staff.director, ...(data.staff.members || [])].filter(Boolean);
+    const staffData = adminStore.getStaffData() || data.staff;
+    if (staffData) {
+      const people = [staffData.director, ...(staffData.members || [])].filter(Boolean);
       people.forEach((person) => {
         if (
-          person.fullName.toLowerCase().includes(q) ||
-          person.position.toLowerCase().includes(q) ||
+          person.fullName?.toLowerCase().includes(q) ||
+          person.position?.toLowerCase().includes(q) ||
           (person.tags && person.tags.some((tag) => tag.toLowerCase().includes(q)))
         ) {
           results.push({
             title: person.fullName,
-            snippet: `${person.position} — ${data.staff.title}`,
+            snippet: `${person.position} — ${staffData.title}`,
             path: '/teaching-staff',
           });
         }

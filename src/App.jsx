@@ -8,11 +8,15 @@ import { HomePage } from './pages/HomePage';
 import { ContactsPage } from './pages/ContactsPage';
 import { CertificationPage } from './pages/CertificationPage';
 import { TeachingStaffPage } from './pages/TeachingStaffPage';
+import { EducationPage } from './pages/EducationPage';
+import { AdminPage } from './pages/AdminPage';
+import { TeacherOnboardingPage } from './pages/TeacherOnboardingPage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
 
 function Layout({ config }) {
   const location = useLocation();
   const isHome = location.pathname === '/';
+  const isAdminOrOnboarding = location.pathname.startsWith('/admin') || location.pathname.startsWith('/teacher-onboarding');
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -26,10 +30,12 @@ function Layout({ config }) {
           <Route path="/" element={<HomePage config={config} />} />
           <Route path="/about" element={<PlaceholderPage slug="about" />} />
           <Route path="/news" element={<PlaceholderPage slug="news" />} />
-          <Route path="/education" element={<PlaceholderPage slug="education" />} />
+          <Route path="/education" element={<EducationPage />} />
           <Route path="/teaching-staff" element={<TeachingStaffPage />} />
           <Route path="/certification-2026" element={<CertificationPage />} />
           <Route path="/contacts" element={<ContactsPage config={config} />} />
+          <Route path="/admin" element={<AdminPage />} />
+          <Route path="/teacher-onboarding" element={<TeacherOnboardingPage />} />
           <Route path="*" element={<PlaceholderPage slug="about" />} />
         </Routes>
       </main>
