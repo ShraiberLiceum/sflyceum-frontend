@@ -5,13 +5,12 @@ import { lyceumApi } from '../services/api';
 import { useLanguage } from '../context/LanguageContext';
 
 export function TeachingStaffPage() {
+  const { lang, t } = useLanguage();
   const [staffData, setStaffData] = useState(null);
   const [activeCategory, setActiveCategory] = useState('all');
   const [selectedPerson, setSelectedPerson] = useState(null);
-  const { lang, t } = useLanguage();
 
   useEffect(() => {
-    setActiveCategory('all');
     lyceumApi.getStaff(lang).then(setStaffData);
   }, [lang]);
 
@@ -80,6 +79,7 @@ export function TeachingStaffPage() {
             </div>
           </div>
 
+          {/* Виділений блок директора ліцею */}
           {director && (
             <div
               onClick={() => setSelectedPerson(director)}
@@ -97,7 +97,7 @@ export function TeachingStaffPage() {
                         className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out"
                       />
                       <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-slate-900/70 via-slate-900/20 to-transparent" />
-                      <div className="absolute bottom-3.5 start-3.5">
+                      <div className="absolute bottom-3.5 left-3.5">
                         <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/95 backdrop-blur-xs text-xs font-semibold text-[#402872] shadow-xs">
                           <Award className="w-3.5 h-3.5 text-[#FA6B03]" />
                           {director.badge}
@@ -143,7 +143,7 @@ export function TeachingStaffPage() {
                     </div>
 
                     <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#402872] group-hover:text-[#FA6B03] transition-colors">
-                      <span>{t('staff.moreDirector')}</span>
+                      <span>{t('staff.moreAboutDirector')}</span>
                       <ArrowUpRight className="w-4 h-4" />
                     </span>
                   </div>
@@ -152,6 +152,7 @@ export function TeachingStaffPage() {
             </div>
           )}
 
+          {/* Фільтри за напрямками */}
           <div className="mt-8 sm:mt-10 flex flex-wrap items-center gap-2">
             {categories.map((cat) => {
               const isActive = activeCategory === cat.id;
@@ -173,6 +174,7 @@ export function TeachingStaffPage() {
         </div>
       </section>
 
+      {/* Сітка карток педагогів */}
       <section className="py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
@@ -196,7 +198,7 @@ export function TeachingStaffPage() {
 
                     <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-slate-900/75 via-slate-900/25 to-transparent" />
 
-                    <div className="absolute bottom-3.5 start-3.5 end-3.5 flex items-center justify-between gap-2">
+                    <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/95 backdrop-blur-xs text-xs font-semibold text-[#402872] shadow-xs">
                         <Sparkles className="w-3.5 h-3.5 text-[#FA6B03]" />
                         {teacher.badge}
@@ -237,6 +239,7 @@ export function TeachingStaffPage() {
             ))}
           </div>
 
+          {/* Плашка переходу на офіційний розділ атестації 2026 */}
           <div className="mt-16 p-6 sm:p-8 rounded-2xl bg-[#F8F9FB] border border-slate-200/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div className="flex items-start gap-4">
               <div className="w-12 h-12 rounded-xl bg-[#00828F]/10 text-[#00828F] flex items-center justify-center shrink-0">
@@ -263,6 +266,7 @@ export function TeachingStaffPage() {
         </div>
       </section>
 
+      {/* Модальне вікно з детальною візиткою */}
       {selectedPerson && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 backdrop-blur-xs p-4"
@@ -274,8 +278,8 @@ export function TeachingStaffPage() {
           >
             <button
               onClick={() => setSelectedPerson(null)}
-              aria-label={t('home.close')}
-              className="absolute top-4 end-4 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-slate-700 flex items-center justify-center shadow-sm transition-colors"
+              aria-label={t('staff.close')}
+              className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-slate-700 flex items-center justify-center shadow-sm transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -330,7 +334,7 @@ export function TeachingStaffPage() {
                     className="inline-flex items-center gap-1 text-xs font-semibold text-[#402872] hover:text-[#FA6B03] transition-colors"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#00828F]" />
-                    <span>{t('staff.attBadge')}</span>
+                    <span>{t('staff.attLink')}</span>
                   </Link>
                 )}
               </div>
