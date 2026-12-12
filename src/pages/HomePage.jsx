@@ -10,16 +10,18 @@ import {
   Facebook,
 } from 'lucide-react';
 import { lyceumApi } from '../services/api';
+import { useLanguage } from '../context/LanguageContext';
 
 export function HomePage({ config }) {
   const [homeData, setHomeData] = useState(null);
   const [posts, setPosts] = useState([]);
   const [selectedPost, setSelectedPost] = useState(null);
+  const { lang, t } = useLanguage();
 
   useEffect(() => {
-    lyceumApi.getHomeData().then(setHomeData);
-    lyceumApi.getLatestFacebookPosts().then(setPosts);
-  }, []);
+    lyceumApi.getHomeData(lang).then(setHomeData);
+    lyceumApi.getLatestFacebookPosts(lang).then(setPosts);
+  }, [lang]);
 
   useEffect(() => {
     const handleEsc = (e) => {
@@ -55,7 +57,7 @@ export function HomePage({ config }) {
 
   return (
     <div className="flex-1 flex flex-col">
-      {/* 1. Повноекранний Hero-блок з видимим фоновим відео та Топ-3 новин поверх напівпрозорого фону */}
+      {/* 1. Повноекранний Hero-блок з фоновим відео та Топ-3 новин поверх прозорого фону */}
       <section
         className="relative w-full min-h-screen flex flex-col justify-between overflow-hidden text-white pt-28 md:pt-32 pb-10 px-4 sm:px-6 lg:px-8"
         style={{
@@ -64,7 +66,6 @@ export function HomePage({ config }) {
           backgroundPosition: 'center',
         }}
       >
-        {/* Фонове відео з резервним джерелом без www */}
         <video
           autoPlay
           loop
@@ -84,22 +85,17 @@ export function HomePage({ config }) {
           />
         </video>
 
-        {/* Легке напівпрозоре затемнення, крізь яке чітко просвічується відео */}
         <div className="absolute inset-0 bg-slate-900/30 z-10 pointer-events-none" />
 
-        {/* Центральний контейнер: заголовок + сітка 3 напівпрозорих скляних карток поверх відео */}
         <div className="relative z-20 flex-1 flex flex-col justify-center w-full max-w-7xl mx-auto my-auto py-4">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8">
             <div>
-             {/* <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-xs font-medium text-white mb-2.5 shadow-xs">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-xs font-medium text-white mb-2.5 shadow-xs">
                 <span className="w-2 h-2 rounded-full bg-[#FA6B03] animate-pulse" />
-                 <span>
-                  {homeData.hero?.badge ||
-                    'Приватний заклад загальної середньої освіти • Біла Церква'}
-                </span>
-              </div>*/}
+                <span>{homeData.hero?.badge}</span>
+              </div>
               <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
-                {homeData.hero?.title || 'Останні новини та події ліцею'}
+                {homeData.hero?.title}
               </h1>
             </div>
 
@@ -110,12 +106,11 @@ export function HomePage({ config }) {
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/20 hover:bg-white/30 backdrop-blur-md border border-white/35 text-white text-xs sm:text-sm font-semibold transition-all self-start md:self-auto shrink-0 shadow-xs"
             >
               <Facebook className="w-4 h-4 text-white" />
-              <span>Усі дописи у Facebook</span>
+              <span>{t('home.allFbPosts')}</span>
               <ArrowUpRight className="w-4 h-4" />
             </a>
           </div>
 
-          {/* Сітка 3 напівпрозорих скляних карток поверх відео */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {posts.map((post) => (
               <article
@@ -143,7 +138,7 @@ export function HomePage({ config }) {
                     </span>
                     <span
                       className="w-7 h-7 rounded-full bg-white/90 text-[#1877F2] flex items-center justify-center shadow-xs"
-                      title="Допис з Facebook"
+                      title="Facebook"
                     >
                       <Facebook className="w-3.5 h-3.5" />
                     </span>
@@ -162,7 +157,7 @@ export function HomePage({ config }) {
 
                   <div className="mt-4 pt-3 border-t border-white/20 flex items-center justify-between">
                     <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-white group-hover:text-[#FA6B03] transition-colors">
-                      <span>Читати повністю</span>
+                      <span>{t('home.readMore')}</span>
                       <ArrowUpRight className="w-4 h-4" />
                     </span>
                   </div>
@@ -186,11 +181,9 @@ export function HomePage({ config }) {
                   <BookOpen className="w-5 h-5" />
                 </div>
                 <h3 className="text-lg font-bold text-slate-900 group-hover:text-[#402872] transition-colors">
-                  Освітній процес
+                  {t('home.eduTitle')}
                 </h3>
-                <p className="text-sm text-slate-600 mt-1">
-                  Навчальні програми, накази про зарахування та документи ліцею.
-                </p>
+                <p className="text-sm text-slate-600 mt-1">{t('home.eduDesc')}</p>
               </div>
               <ArrowUpRight className="w-5 h-5 text-slate-400 group-hover:text-[#FA6B03] shrink-0" />
             </Link>
@@ -204,11 +197,9 @@ export function HomePage({ config }) {
                   <Users className="w-5 h-5" />
                 </div>
                 <h3 className="text-lg font-bold text-slate-900 group-hover:text-[#00828F] transition-colors">
-                  Педагогічний колектив
+                  {t('home.staffTitle')}
                 </h3>
-                <p className="text-sm text-slate-600 mt-1">
-                  Познайомтеся з директором та командою вчителів-наставників ліцею.
-                </p>
+                <p className="text-sm text-slate-600 mt-1">{t('home.staffDesc')}</p>
               </div>
               <ArrowUpRight className="w-5 h-5 text-slate-400 group-hover:text-[#FA6B03] shrink-0" />
             </Link>
@@ -222,7 +213,7 @@ export function HomePage({ config }) {
                   <MapPin className="w-5 h-5" />
                 </div>
                 <h3 className="text-lg font-bold text-slate-900 group-hover:text-[#FA6B03] transition-colors">
-                  Контакти та локація
+                  {t('home.contactsTitle')}
                 </h3>
                 <p className="text-sm text-slate-600 mt-1">
                   {config.contacts.address} • {config.contacts.phone}
@@ -247,8 +238,8 @@ export function HomePage({ config }) {
             <button
               type="button"
               onClick={() => setSelectedPost(null)}
-              aria-label="Закрити"
-              className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/95 hover:bg-white text-slate-800 flex items-center justify-center shadow-md transition-colors"
+              aria-label={t('home.close')}
+              className="absolute top-4 end-4 z-10 w-10 h-10 rounded-full bg-white/95 hover:bg-white text-slate-800 flex items-center justify-center shadow-md transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -293,7 +284,7 @@ export function HomePage({ config }) {
                     className="inline-flex items-center gap-2 text-sm font-semibold text-[#1877F2] hover:underline"
                   >
                     <Facebook className="w-4 h-4" />
-                    <span>Переглянути оригінал у Facebook</span>
+                    <span>{t('home.viewOriginalFb')}</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
 
@@ -302,7 +293,7 @@ export function HomePage({ config }) {
                     onClick={() => setSelectedPost(null)}
                     className="px-5 py-2.5 rounded-xl bg-[#402872] hover:bg-[#2d1b52] text-white text-sm font-semibold transition-colors"
                   >
-                    Закрити
+                    {t('home.close')}
                   </button>
                 </div>
               </div>
