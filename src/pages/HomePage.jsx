@@ -30,7 +30,7 @@ export function HomePage({ config }) {
   }, []);
 
   if (!homeData) {
-    return <div className="min-h-screen bg-slate-900" />;
+    return <div className="min-h-screen bg-slate-800" />;
   }
 
   const facebookUrl =
@@ -47,34 +47,47 @@ export function HomePage({ config }) {
 
   return (
     <div className="flex-1 flex flex-col">
-      {/* 1. Повноекранний Hero-блок з фоновим відео та Топ-3 новин поверх прозорого фону */}
-      <section className="relative w-full min-h-screen flex flex-col justify-between overflow-hidden bg-slate-900 text-white pt-28 md:pt-32 pb-10 px-4 sm:px-6 lg:px-8">
+      {/* 1. Повноекранний Hero-блок з видимим фоновим відео та напівпрозорими картками новин */}
+      <section className="relative w-full min-h-screen flex flex-col justify-between overflow-hidden bg-slate-800 text-white pt-28 md:pt-32 pb-10 px-4 sm:px-6 lg:px-8">
+        {/* Надійна фото-підкладка (працює миттєво навіть якщо відео ще буферизується) */}
+        <img
+          src={config.assets.heroPosterUrl}
+          onError={(e) => {
+            e.currentTarget.onerror = null;
+            e.currentTarget.src =
+              'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1920&q=80';
+          }}
+          alt="Білоцерківський корпоративний ліцей родини Шрайбер"
+          className="absolute inset-0 w-full h-full object-cover z-0"
+        />
+
+        {/* Фонове відео */}
         <video
           autoPlay
           loop
           muted
           playsInline
           poster={config.assets.heroPosterUrl}
-          className="absolute inset-0 w-full h-full object-cover z-0"
+          className="absolute inset-0 w-full h-full object-cover z-[1]"
         >
           <source src={config.assets.heroVideoUrl} type="video/mp4" />
         </video>
 
-        {/* Затемнення поверх відео для читабельності карток */}
-        <div className="absolute inset-0 bg-gradient-to-b from-slate-900/70 via-slate-900/55 to-slate-900/85 z-10" />
+        {/* Легкий напівпрозорий градієнт, щоб фонове відео залишалось чітко видимим */}
+        <div className="absolute inset-0 bg-gradient-to-b from-slate-900/45 via-slate-900/25 to-slate-900/50 z-10 pointer-events-none" />
 
-        {/* Центральний контейнер: заголовок + сітка 3 новин поверх відео */}
+        {/* Центральний контейнер: заголовок + сітка 3 напівпрозорих карток поверх відео */}
         <div className="relative z-20 flex-1 flex flex-col justify-center w-full max-w-7xl mx-auto my-auto py-4">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8">
             <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs font-medium text-white/95 mb-2.5">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-xs font-medium text-white mb-2.5 shadow-xs">
                 <span className="w-2 h-2 rounded-full bg-[#FA6B03] animate-pulse" />
                 <span>
                   {homeData.hero?.badge ||
                     'Приватний заклад загальної середньої освіти • Біла Церква'}
                 </span>
               </div>
-              <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-white drop-shadow-md">
+              <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
                 {homeData.hero?.title || 'Останні новини та події ліцею'}
               </h1>
             </div>
@@ -83,7 +96,7 @@ export function HomePage({ config }) {
               href={facebookUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white text-xs sm:text-sm font-semibold transition-all self-start md:self-auto shrink-0"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/20 hover:bg-white/30 backdrop-blur-md border border-white/35 text-white text-xs sm:text-sm font-semibold transition-all self-start md:self-auto shrink-0 shadow-xs"
             >
               <Facebook className="w-4 h-4 text-white" />
               <span>Усі дописи у Facebook</span>
@@ -91,15 +104,15 @@ export function HomePage({ config }) {
             </a>
           </div>
 
-          {/* Сітка 3 напівпрозорих скляних карток новин поверх відео */}
+          {/* Сітка 3 напівпрозорих скляних карток (bg-white/15 + backdrop-blur-md) поверх відео */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {posts.map((post) => (
               <article
                 key={post.id}
                 onClick={() => setSelectedPost(post)}
-                className="group cursor-pointer bg-slate-900/45 hover:bg-slate-900/65 backdrop-blur-md rounded-2xl border border-white/20 hover:border-white/40 overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col text-white"
+                className="group cursor-pointer bg-white/15 hover:bg-white/25 backdrop-blur-md rounded-2xl border border-white/30 hover:border-white/50 overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col text-white"
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-800/60">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900/20">
                   <img
                     src={post.image}
                     alt={post.title}
@@ -107,7 +120,7 @@ export function HomePage({ config }) {
                     onError={(e) => handleImageFallback(e, post.fallbackImage)}
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
                   />
-                  <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-slate-900/50 to-transparent" />
+                  <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-slate-900/45 to-transparent" />
 
                   <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
                     <span
@@ -126,17 +139,17 @@ export function HomePage({ config }) {
                   </div>
                 </div>
 
-                <div className="p-5 flex-1 flex flex-col justify-between">
+                <div className="p-5 flex-1 flex flex-col justify-between bg-slate-900/25">
                   <div>
-                    <h2 className="text-base sm:text-lg font-bold text-white group-hover:text-[#FA6B03] transition-colors leading-snug">
+                    <h2 className="text-base sm:text-lg font-bold text-white group-hover:text-[#FA6B03] transition-colors leading-snug drop-shadow-xs">
                       {post.title}
                     </h2>
-                    <p className="mt-2.5 text-xs sm:text-sm text-white/80 leading-relaxed line-clamp-3">
+                    <p className="mt-2.5 text-xs sm:text-sm text-white/90 leading-relaxed line-clamp-3">
                       {post.excerpt}
                     </p>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-white/15 flex items-center justify-between">
+                  <div className="mt-4 pt-3 border-t border-white/20 flex items-center justify-between">
                     <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-white group-hover:text-[#FA6B03] transition-colors">
                       <span>Читати повністю</span>
                       <ArrowUpRight className="w-4 h-4" />
