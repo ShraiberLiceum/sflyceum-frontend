@@ -1,289 +1,736 @@
 {
-  "home": {
-    "hero": {
-      "badge": "Приватний заклад загальної середньої освіти • Біла Церква",
-      "title": "Останні новини та події ліцею",
-      "facebookUrl": "https://www.facebook.com/profile.php?id=61579996169858",
-      "latestNews": [
+  "uk": {
+    "home": {
+      "hero": {
+        "badge": "Приватний заклад загальної середньої освіти • Біла Церква",
+        "title": "Останні новини та події ліцею",
+        "facebookUrl": "https://www.facebook.com/profile.php?id=61579996169858",
+        "latestNews": [
+          {
+            "id": 1,
+            "tag": "Спорт • Пліч-о-пліч",
+            "tagClass": "bg-[#FA6B03] text-white",
+            "date": "Нещодавно у Facebook",
+            "title": "🏆 ІІ місце у Всеукраїнській шкільній лізі «Пліч-о-пліч» з регбі-5!",
+            "excerpt": "Учні Білоцерківського корпоративного ліцею родини Шрайбер вибороли ІІ місце у територіальному етапі Всеукраїнської шкільної ліги «Пліч-о-пліч» з регбі-5! Це результат командної роботи, наполегливості та спортивного характеру.",
+            "paragraphs": [
+              "🏆 Вітаємо наших спортсменів із чудовим результатом!",
+              "Учні Білоцерківського корпоративного ліцею родини Шрайбер вибороли ІІ місце у територіальному етапі Всеукраїнської шкільної ліги «Пліч-о-пліч» з регбі-5! 🏉",
+              "Це результат командної роботи, наполегливості, спортивного характеру та справжнього командного духу!",
+              "Пишаємося нашими учнями та бажаємо нових перемог, яскравих емоцій і впевненого руху вперед! 💙🧡",
+              "Разом до перемог! Пліч-о-пліч!"
+            ],
+            "image": "https://scontent.fiev16-1.fna.fbcdn.net/v/t39.30808-6/936994832_122150454626999872_2179081473735184889_n.jpg?stp=dst-jpg_tt6&cstp=mx1920x1080&ctp=s960x960&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=ysL6gkZ0BDgQ7kNvwG1Oc8v&_nc_oc=Ado2j6EfGucRw_Bei-ywzd9Fot-0zDbJ7ifAXV27VjkfQ0HnV4x6MZszEWgcEw9K3vI&_nc_zt=23&_nc_ht=scontent.fiev16-1.fna&_nc_gid=yMXri_2JlzA1nOpWPFarqA&_nc_ss=7b3a8&oh=00_AQXng0XO0wR-_ZT4pkltHZFGHPlNAtLzbnv0rcDmAlSxzQ&oe=6B22DA0B",
+            "fallbackImage": "https://placehold.co/800x520/402872/FFFFFF?text=%D0%9F%D0%BB%D1%96%D1%87-%D0%BE-%D0%BF%D0%BB%D1%96%D1%87+%E2%80%A2+%D0%A0%D0%B5%D0%B3%D0%B1%D1%96-5",
+            "url": "https://www.facebook.com/profile.php?id=61579996169858"
+          },
+          {
+            "id": 2,
+            "tag": "Міжнародний проєкт eTwinning",
+            "tagClass": "bg-[#00828F] text-white",
+            "date": "Нещодавно у Facebook",
+            "title": "Little Hearts, Happy Minds: A European Journey to Well-being",
+            "excerpt": "Учні 3-Б класу (класовод Людмила Бараненко) розпочали участь у новому міжнародному освітньому проєкті eTwinning (керівник Ірина Вахник), який об’єднав школярів та педагогів із різних європейських країн.",
+            "paragraphs": [
+              "Little Hearts, Happy Minds: A European Journey to Well-being — подорож до добробуту разом із європейськими друзями!",
+              "У цьому навчальному році учні 3-Б класу (класовод Людмила Бараненко) розпочали участь у новому міжнародному освітньому проєкті eTwinning «Little Hearts, Happy Minds: A European Journey to Well-being» (керівник Ірина Вахник), який об’єднав школярів та педагогів із різних європейських країн.",
+              "Головна мета проєкту — привернути увагу дітей до емоційного благополучя, психологічного здоров’я, доброзичливості, взаємоповаги та турботи одне про одного.",
+              "Від самого початку наші учні активно долучаються до запропонованих щомісячних завдань, беруть участь у творчих, інтерактивних і пізнавальних заходах, створюють спільні роботи та обмінюються ідеями з однолітками з інших країн.",
+              "Участь у міжнародному проєкті — це чудова можливість не лише навчатися та розвиватися, а й відкривати для себе нові культури."
+            ],
+            "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=85",
+            "fallbackImage": "https://placehold.co/800x520/00828F/FFFFFF?text=eTwinning+%E2%80%A2+Little+Hearts%2C+Happy+Minds",
+            "url": "https://www.facebook.com/profile.php?id=61579996169858"
+          },
+          {
+            "id": 3,
+            "tag": "Шкільна ініціатива",
+            "tagClass": "bg-[#402872] text-white",
+            "date": "Нещодавно у Facebook",
+            "title": "💙 16 днів проти насильства — акція «Синя стрічка»",
+            "excerpt": "У нашому ліцеї стартувала Всесвітня акція «16 днів проти насильства». Учні ліцею долучилися до акції «Синя стрічка» — символу пам’яті, небайдужості та рішучого заклику: STOP насильству!",
+            "paragraphs": [
+              "💙 16 днів проти насильства — розпочинаємо!",
+              "У нашому ліцеї стартувала Всесвітня акція «16 днів проти насильства». І ми не залишаємося осторонь. Учні ліцею долучилися до акції «Синя стрічка» — символу пам’яті про постраждалих від насильства, небайдужості та рішучого заклику: STOP насильству!",
+              "Синя стрічка нагадує: кожна дитина має право на безпеку, повагу, захист і щасливе дитинство.",
+              "Не мовчати. Не бути байдужими. Підтримувати одне одного.",
+              "Обираємо повагу. Обираємо доброту. Обираємо життя."
+            ],
+            "image": "https://scontent.fiev16-2.fna.fbcdn.net/v/t39.30808-6/932737595_122149889570999872_2789653912759403315_n.jpg?stp=dst-jpg_tt6&cstp=mx960x1280&ctp=s960x1280&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=oEfdEIHJZzIQ7kNvwFyWaHK&_nc_oc=AdqVZ9yHfWUIcVqLZ2i1adxxaLRd2KTlpaQA4LS5JwsJIuugeo2l_YFEqu6sWGSkKJA&_nc_zt=23&_nc_ht=scontent.fiev16-2.fna&_nc_gid=PO8T083qE7zDBvR_-XcuJw&_nc_ss=7b3a8&oh=00_AQWfhf3uPGilQpZwEim3D7petRER61COlIH7VV-lATnXUA&oe=6B22D5C4",
+            "fallbackImage": "https://placehold.co/800x520/402872/FFFFFF?text=16+%D0%B4%D0%BD%D1%96%D0%B2+%D0%BF%D1%80%D0%BE%D1%82%D0%B8+%D0%BD%D0%B0%D1%81%D0%B8%D0%BB%D1%8C%D1%81%D1%82%D0%B2%D0%B0",
+            "url": "https://www.facebook.com/profile.php?id=61579996169858"
+          }
+        ]
+      }
+    },
+    "staff": {
+      "title": "Педагогічний колектив",
+      "subtitle": "Команда наставників, які поєднують академічну глибину, сучасні технології та повагу до особистості кожної дитини.",
+      "director": {
+        "id": 0,
+        "fullName": "Андрющенко Нателла Ігорівна",
+        "position": "Директор ліцею",
+        "badge": "Керівник закладу освіти",
+        "qualification": "Вища педагогічна освіта, випускниця програми неформальної освіти «Меламедія» (Ізраїль)",
+        "quote": "Школа має бути простором психологічної безпеки, поваги та живого інтересу, де кожна дитина розкриває свій потенціал без страху помилитися.",
+        "bio": "Керівник Білоцерківського корпоративного ліцею родини Шрайбер. Має багаторічний досвід управління освітніми закладами та дошкільними підрозділами у Білій Церкві. Пройшла міжнародне навчання «Child Mental Health Projects for Ukraine» від Стенфордського університету (США), спеціалізується на емоційному інтелекті та сучасних підходах до розвитку дітей.",
+        "tags": ["Управління освітою", "Емоційний інтелект", "Традиції та культура", "Stanford Child Mental Health"],
+        "attestation2026": false,
+        "photo": "https://scontent.fiev16-1.fna.fbcdn.net/v/t39.30808-6/928610920_29664498426508052_1477623567163887829_n.jpg?stp=dst-jpg_tt6&cstp=mx1024x1024&ctp=s1024x1024&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a5f93a&_nc_ohc=W1TfI1AUZmsQ7kNvwEtcokJ&_nc_oc=AdqN1kzpsqxqunQW8Wb4wPGb07RIA0GIi-lew-laMugj2pfjX3n2QGaEw_V-LdbHxEw&_nc_zt=23&_nc_ht=scontent.fiev16-1.fna&_nc_gid=48V6wNM8wPTLvdvHb6dkNw&_nc_ss=7b3a8&oh=00_AQVi29gMINLU6R80nZ1M3tEYMi_jZfhYRq3s-RNukLWoag&oe=6B21CA64"
+      },
+      "categories": [
+        { "id": "all", "label": "Усі педагоги" },
+        { "id": "languages", "label": "Мови та література" },
+        { "id": "stem", "label": "STEM та природничі науки" },
+        { "id": "primary", "label": "Дошкілля та розвиток" },
+        { "id": "sport", "label": "Спорт та здоров'я" }
+      ],
+      "members": [
         {
           "id": 1,
-          "tag": "Спорт • Пліч-о-пліч",
-          "tagClass": "bg-[#FA6B03] text-white",
-          "date": "Нещодавно у Facebook",
-          "title": "🏆 ІІ місце у Всеукраїнській шкільній лізі «Пліч-о-пліч» з регбі-5!",
-          "excerpt": "Учні Білоцерківського корпоративного ліцею родини Шрайбер вибороли ІІ місце у територіальному етапі Всеукраїнської шкільної ліги «Пліч-о-пліч» з регбі-5! Це результат командної роботи, наполегливості та спортивного характеру.",
-          "paragraphs": [
-            "🏆 Вітаємо наших спортсменів із чудовим результатом!",
-            "Учні Білоцерківського корпоративного ліцею родини Шрайбер вибороли ІІ місце у територіальному етапі Всеукраїнської шкільної ліги «Пліч-о-пліч» з регбі-5! 🏉",
-            "Це результат командної роботи, наполегливості, спортивного характеру та справжнього командного духу!",
-            "Пишаємося нашими учнями та бажаємо нових перемог, яскравих емоцій і впевненого руху вперед! 💙🧡",
-            "Разом до перемог! Пліч-о-пліч!"
-          ],
-          "image": "https://scontent.fiev16-1.fna.fbcdn.net/v/t39.30808-6/936994832_122150454626999872_2179081473735184889_n.jpg?stp=dst-jpg_tt6&cstp=mx1920x1080&ctp=s960x960&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=ysL6gkZ0BDgQ7kNvwG1Oc8v&_nc_oc=Ado2j6EfGucRw_Bei-ywzd9Fot-0zDbJ7ifAXV27VjkfQ0HnV4x6MZszEWgcEw9K3vI&_nc_zt=23&_nc_ht=scontent.fiev16-1.fna&_nc_gid=yMXri_2JlzA1nOpWPFarqA&_nc_ss=7b3a8&oh=00_AQXng0XO0wR-_ZT4pkltHZFGHPlNAtLzbnv0rcDmAlSxzQ&oe=6B22DA0B",
-          "fallbackImage": "https://placehold.co/800x520/402872/FFFFFF?text=%D0%9F%D0%BB%D1%96%D1%87-%D0%BE-%D0%BF%D0%BB%D1%96%D1%87+%E2%80%A2+%D0%A0%D0%B5%D0%B3%D0%B1%D1%96-5",
-          "url": "https://www.facebook.com/profile.php?id=61579996169858"
+          "fullName": "Цибулін Олександр Сергійович",
+          "position": "Учитель фізики та робототехніки",
+          "category": "stem",
+          "badge": "Доктор біологічних наук",
+          "qualification": "Спеціаліст вищої категорії, вчитель-методист",
+          "attestation2026": true,
+          "quote": "Справжня наука починається там, де формула з підручника перетворюється на власноруч зібраного робота.",
+          "bio": "Доктор біологічних наук, популяризатор природничих та інженерних дисциплін. На уроках поєднує класичну фізику з практичною робототехнікою та експериментами.",
+          "tags": ["Фізика", "Робототехніка", "STEM-проєкти"],
+          "photo": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=85"
         },
         {
           "id": 2,
-          "tag": "Міжнародний проєкт eTwinning",
-          "tagClass": "bg-[#00828F] text-white",
-          "date": "Нещодавно у Facebook",
-          "title": "Little Hearts, Happy Minds: A European Journey to Well-being",
-          "excerpt": "Учні 3-Б класу (класовод Людмила Бараненко) розпочали участь у новому міжнародному освітньому проєкті eTwinning (керівник Ірина Вахник), який об’єднав школярів та педагогів із різних європейських країн.",
-          "paragraphs": [
-            "Little Hearts, Happy Minds: A European Journey to Well-being — подорож до добробуту разом із європейськими друзями!",
-            "У цьому навчальному році учні 3-Б класу (класовод Людмила Бараненко) розпочали участь у новому міжнародному освітньому проєкті eTwinning «Little Hearts, Happy Minds: A European Journey to Well-being» (керівник Ірина Вахник), який об’єднав школярів та педагогів із різних європейських країн.",
-            "Головна мета проєкту — привернути увагу дітей до емоційного благополуччя, психологічного здоров’я, доброзичливості, взаємоповаги та турботи одне про одного.",
-            "Від самого початку наші учні активно долучаються до запропонованих щомісячних завдань, беруть участь у творчих, інтерактивних і пізнавальних заходах, створюють спільні роботи та обмінюються ідеями з однолітками з інших країн.",
-            "Участь у міжнародному проєкті — це чудова можливість не лише навчатися та розвиватися, а й відкривати для себе нові культури."
-          ],
-          "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=85",
-          "fallbackImage": "https://placehold.co/800x520/00828F/FFFFFF?text=eTwinning+%E2%80%A2+Little+Hearts%2C+Happy+Minds",
-          "url": "https://www.facebook.com/profile.php?id=61579996169858"
+          "fullName": "Старун Вікторія",
+          "position": "Учитель української мови та літератури",
+          "category": "languages",
+          "badge": "Старший вчитель",
+          "qualification": "Спеціаліст вищої категорії",
+          "attestation2026": true,
+          "quote": "Мова — це не набір правил у рамці, а інструмент, яким дитина вчиться сміливо висловлювати власні сенси.",
+          "bio": "Формує любов до сучасного українського слова через дискусійні клуби, творче письмо та критичне читання.",
+          "tags": ["Українська мова", "Література", "Риторика"],
+          "photo": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=85"
         },
         {
           "id": 3,
-          "tag": "Шкільна ініціатива",
-          "tagClass": "bg-[#402872] text-white",
-          "date": "Нещодавно у Facebook",
-          "title": "💙 16 днів проти насильства — акція «Синя стрічка»",
-          "excerpt": "У нашому ліцеї стартувала Всесвітня акція «16 днів проти насильства». Учні ліцею долучилися до акції «Синя стрічка» — символу пам’яті, небайдужості та рішучого заклику: STOP насильству!",
-          "paragraphs": [
-            "💙 16 днів проти насильства — розпочинаємо!",
-            "У нашому ліцеї стартувала Всесвітня акція «16 днів проти насильства». І ми не залишаємося осторонь. Учні ліцею долучилися до акції «Синя стрічка» — символу пам’яті про постраждалих від насильства, небайдужості та рішучого заклику: STOP насильству!",
-            "Синя стрічка нагадує: кожна дитина має право на безпеку, повагу, захист і щасливе дитинство.",
-            "Не мовчати. Не бути байдужими. Підтримувати одне одного.",
-            "Обираємо повагу. Обираємо доброту. Обираємо життя."
-          ],
-          "image": "https://scontent.fiev16-2.fna.fbcdn.net/v/t39.30808-6/932737595_122149889570999872_2789653912759403315_n.jpg?stp=dst-jpg_tt6&cstp=mx960x1280&ctp=s960x1280&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=oEfdEIHJZzIQ7kNvwFyWaHK&_nc_oc=AdqVZ9yHfWUIcVqLZ2i1adxxaLRd2KTlpaQA4LS5JwsJIuugeo2l_YFEqu6sWGSkKJA&_nc_zt=23&_nc_ht=scontent.fiev16-2.fna&_nc_gid=PO8T083qE7zDBvR_-XcuJw&_nc_ss=7b3a8&oh=00_AQWfhf3uPGilQpZwEim3D7petRER61COlIH7VV-lATnXUA&oe=6B22D5C4",
-          "fallbackImage": "https://placehold.co/800x520/402872/FFFFFF?text=16+%D0%B4%D0%BD%D1%96%D0%B2+%D0%BF%D1%80%D0%BE%D1%82%D0%B8+%D0%BD%D0%B0%D1%81%D0%B8%D0%BB%D1%8C%D1%81%D1%82%D0%B2%D0%B0",
-          "url": "https://www.facebook.com/profile.php?id=61579996169858"
-        }
-      ]
-    }
-  },
-  "staff": {
-    "title": "Педагогічний колектив",
-    "subtitle": "Команда наставників, які поєднують академічну глибину, сучасні технології та повагу до особистості кожної дитини.",
-    "director": {
-      "id": 0,
-      "fullName": "Андрющенко Нателла Ігорівна",
-      "position": "Директор ліцею",
-      "badge": "Керівник закладу освіти",
-      "qualification": "Вища педагогічна освіта, випускниця програми неформальної освіти «Меламедія» (Ізраїль)",
-      "quote": "Школа має бути простором психологічної безпеки, поваги та живого інтересу, де кожна дитина розкриває свій потенціал без страху помилитися.",
-      "bio": "Керівник Білоцерківського корпоративного ліцею родини Шрайбер. Має багаторічний досвід управління освітніми закладами та дошкільними підрозділами у Білій Церкві. Пройшла міжнародне навчання «Child Mental Health Projects for Ukraine» від Стенфордського університету (США), спеціалізується на емоційному інтелекті та сучасних підходах до розвитку дітей.",
-      "tags": [
-        "Управління освітою",
-        "Емоційний інтелект",
-        "Традиції та культура",
-        "Stanford Child Mental Health"
-      ],
-      "attestation2026": false,
-      "photo": "https://scontent.fiev16-1.fna.fbcdn.net/v/t39.30808-6/928610920_29664498426508052_1477623567163887829_n.jpg?stp=dst-jpg_tt6&cstp=mx1024x1024&ctp=s1024x1024&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a5f93a&_nc_ohc=W1TfI1AUZmsQ7kNvwEtcokJ&_nc_oc=AdqN1kzpsqxqunQW8Wb4wPGb07RIA0GIi-lew-laMugj2pfjX3n2QGaEw_V-LdbHxEw&_nc_zt=23&_nc_ht=scontent.fiev16-1.fna&_nc_gid=48V6wNM8wPTLvdvHb6dkNw&_nc_ss=7b3a8&oh=00_AQVi29gMINLU6R80nZ1M3tEYMi_jZfhYRq3s-RNukLWoag&oe=6B21CA64"
-    },
-    "categories": [
-      { "id": "all", "label": "Усі педагоги" },
-      { "id": "languages", "label": "Мови та література" },
-      { "id": "stem", "label": "STEM та природничі науки" },
-      { "id": "primary", "label": "Дошкілля та розвиток" },
-      { "id": "sport", "label": "Спорт та здоров'я" }
-    ],
-    "members": [
-      {
-        "id": 1,
-        "fullName": "Цибулін Олександр Сергійович",
-        "position": "Учитель фізики та робототехніки",
-        "category": "stem",
-        "badge": "Доктор біологічних наук",
-        "qualification": "Спеціаліст вищої категорії, вчитель-методист",
-        "attestation2026": true,
-        "quote": "Справжня наука починається там, де формула з підручника перетворюється на власноруч зібраного робота.",
-        "bio": "Доктор біологічних наук, популяризатор природничих та інженерних дисциплін. На уроках поєднує класичну фізику з практичною робототехнікою та експериментами.",
-        "tags": ["Фізика", "Робототехніка", "STEM-проєкти"],
-        "photo": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=85"
-      },
-      {
-        "id": 2,
-        "fullName": "Старун Вікторія",
-        "position": "Учитель української мови та літератури",
-        "category": "languages",
-        "badge": "Старший вчитель",
-        "qualification": "Спеціаліст вищої категорії",
-        "attestation2026": true,
-        "quote": "Мова — це не набір правил у рамці, а інструмент, яким дитина вчиться сміливо висловлювати власні сенси.",
-        "bio": "Формує любов до сучасного українського слова через дискусійні клуби, творче письмо та критичне читання.",
-        "tags": ["Українська мова", "Література", "Риторика"],
-        "photo": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=85"
-      },
-      {
-        "id": 3,
-        "fullName": "Александрова Ольга Михайлівна",
-        "position": "Учитель мови іврит",
-        "category": "languages",
-        "badge": "Іврит та культура",
-        "qualification": "Спеціаліст першої категорії",
-        "attestation2026": true,
-        "quote": "Вивчення мови відкриває цілий світ традицій, історії та живого спілкування без кордонів.",
-        "bio": "Викладає сучасний іврит за інтерактивними комунікативними методиками із зануренням у культурний контекст.",
-        "tags": ["Іврит", "Комунікативна методика"],
-        "photo": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=800&q=85"
-      },
-      {
-        "id": 4,
-        "fullName": "Букач Катерина Олександрівна",
-        "position": "Учитель мови іврит",
-        "category": "languages",
-        "badge": "Іврит",
-        "qualification": "Спеціаліст першої категорії",
-        "attestation2026": true,
-        "quote": "Кожен учень має свій темп — моє завдання перетворити перші невпевнені слова на вільну розмову.",
-        "bio": "Спеціалізується на ігрових та проєктних форматах вивчення івриту для учнів початкової та середньої школи.",
-        "tags": ["Іврит", "Ігрові практики"],
-        "photo": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=85"
-      },
-      {
-        "id": 5,
-        "fullName": "Розмислова Юлія Вікторівна",
-        "position": "Учитель-логопед",
-        "category": "primary",
-        "badge": "Вчитель-методист",
-        "qualification": "Спеціаліст вищої категорії",
-        "attestation2026": true,
-        "quote": "Чітке та впевнене мовлення дає дитині сміливість бути почутою у будь-якому колективі.",
-        "bio": "Супроводжує мовленнєвий розвиток учнів, допомагає легко адаптуватися до шкільного навантаження та розвивати комунікативні навички.",
-        "tags": ["Логопедія", "Розвиток мовлення"],
-        "photo": "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?auto=format&fit=crop&w=800&q=85"
-      },
-      {
-        "id": 6,
-        "fullName": "Телюк Ольга Леонідівна",
-        "position": "Учитель фізичної культури",
-        "category": "sport",
-        "badge": "Вища категорія",
-        "qualification": "Спеціаліст вищої категорії",
-        "attestation2026": true,
-        "quote": "Рух — це енергія для навчання. Здорова постава, командний дух і радість від гри важливіші за нормативи.",
-        "bio": "Впроваджує сучасні фітнес-програми, командні ігри та профілактику постави, закохуючи дітей в активний спосіб життя.",
-        "tags": ["Фізична культура", "Командні ігри"],
-        "photo": "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=800&q=85"
-      },
-      {
-        "id": 7,
-        "fullName": "Тропотяга Олена Леонідівна",
-        "position": "Вихователь дошкільного підрозділу",
-        "category": "primary",
-        "badge": "Дошкільний підрозділ",
-        "qualification": "Спеціаліст другої категорії",
-        "attestation2026": true,
-        "quote": "Дитинство має бути теплим і безпечним простором, де цікавість до світу заохочується щодня.",
-        "bio": "Створює для наймолодших вихованців ліцею атмосферу турботи, творчості та м'якої підготовки до школи.",
-        "tags": ["Дошкільна освіта", "Творчий розвиток"],
-        "photo": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=85"
-      }
-    ]
-  },
-  "certification2026": {
-    "title": "Атестація педпрацівників 2026 р.",
-    "subtitle": "Список педагогічних працівників ліцею, які підлягають черговій атестації у 2026/2027 навчальному році",
-    "teachers": [
-      {
-        "id": 1,
-        "fullName": "Александрова Ольга Михайлівна",
-        "position": "Учитель мови іврит",
-        "goals": [
-          "Відповідність займаній посаді",
-          "Встановлення кваліфікаційної категорії Спеціаліст першої категорії"
-        ]
-      },
-      {
-        "id": 2,
-        "fullName": "Букач Катерина Олександрівна",
-        "position": "Учитель мови іврит",
-        "goals": [
-          "Відповідність займаній посаді",
-          "Встановлення кваліфікаційної категорії Спеціаліст першої категорії"
-        ]
-      },
-      {
-        "id": 3,
-        "fullName": "Розмислова Юлія Вікторівна",
-        "position": "Учитель-логопед",
-        "goals": [
-          "Відповідність займаній посаді",
-          "Підтвердження вищої категорії",
-          "Встановлення кваліфікаційної категорії Вчитель-методист"
-        ]
-      },
-      {
-        "id": 4,
-        "fullName": "Старун Вікторія",
-        "position": "Учитель української мови та літератури",
-        "goals": [
-          "Відповідність займаній посаді",
-          "Підтвердження вищої категорії",
-          "Встановлення кваліфікаційної категорії Старший вчитель"
-        ]
-      },
-      {
-        "id": 5,
-        "fullName": "Телюк Ольга Леонідівна",
-        "position": "Учитель фізичної культури",
-        "goals": [
-          "Відповідність займаній посаді",
-          "Встановлення кваліфікаційної категорії Спеціаліст вищої категорії"
-        ]
-      },
-      {
-        "id": 6,
-        "fullName": "Тропотяга Олена Леонідівна",
-        "position": "Вихователь дошкільного підрозділу",
-        "goals": [
-          "Відповідність займаній посаді",
-          "Встановлення кваліфікаційної категорії Спеціаліст другої категорії"
-        ]
-      },
-      {
-        "id": 7,
-        "fullName": "Цибулін Олександр Сергійович",
-        "position": "Учитель фізики та робототехніки",
-        "goals": [
-          "Відповідність займаній посаді",
-          "Підтвердження вищої категорії",
-          "Встановлення кваліфікаційної категорії Вчитель-методист, Доктор біологічних наук"
-        ]
-      }
-    ]
-  },
-  "placeholders": {
-    "about": {
-      "title": "Про Ліцей",
-      "message": "Сторінка наповнюється. Зайдіть трохи пізніше. Вибачте за незручності.",
-      "documents": [
-        {
-          "title": "Ліцензія на провадження освітньої діяльності",
-          "url": "https://sflyceum.com/wp-content/uploads/pdf/License_SFL.pdf"
+          "fullName": "Александрова Ольга Михайлівна",
+          "position": "Учитель мови іврит",
+          "category": "languages",
+          "badge": "Іврит та культура",
+          "qualification": "Спеціаліст першої категорії",
+          "attestation2026": true,
+          "quote": "Вивчення мови відкриває цілий світ традицій, історії та живого спілкування без кордонів.",
+          "bio": "Викладає сучасний іврит за інтерактивними комунікативними методиками із зануренням у культурний контекст.",
+          "tags": ["Іврит", "Комунікативна методика"],
+          "photo": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=800&q=85"
         },
         {
-          "title": "Статут закладу освіти",
-          "url": "https://sflyceum.com/wp-content/uploads/pdf/Charter_SFL.pdf"
-        }
-      ]
-    },
-    "news": {
-      "title": "Новини",
-      "message": "Сторінка наповнюється. Зайдіть трохи пізніше. Вибачте за незручності.",
-      "items": []
-    },
-    "education": {
-      "title": "Освітній процес",
-      "message": "Сторінка наповнюється. Зайдіть трохи пізніше. Вибачте за незручності.",
-      "documents": [
+          "id": 4,
+          "fullName": "Букач Катерина Олександрівна",
+          "position": "Учитель мови іврит",
+          "category": "languages",
+          "badge": "Іврит",
+          "qualification": "Спеціаліст першої категорії",
+          "attestation2026": true,
+          "quote": "Кожен учень має свій темп — моє завдання перетворити перші невпевнені слова на вільну розмову.",
+          "bio": "Спеціалізується на ігрових та проєктних форматах вивчення івриту для учнів початкової та середньої школи.",
+          "tags": ["Іврит", "Ігрові практики"],
+          "photo": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=85"
+        },
         {
-          "title": "Наказ про зарахування до 1 класу 2026/2027 н.р.",
-          "url": "https://sflyceum.com/wp-content/uploads/pdf/1class_sflyceum.PDF"
+          "id": 5,
+          "fullName": "Розмислова Юлія Вікторівна",
+          "position": "Учитель-логопед",
+          "category": "primary",
+          "badge": "Вчитель-методист",
+          "qualification": "Спеціаліст вищої категорії",
+          "attestation2026": true,
+          "quote": "Чітке та впевнене мовлення дає дитині сміливість бути почутою у будь-якому колективі.",
+          "bio": "Супроводжує мовленнєвий розвиток учнів, допомагає легко адаптуватися до шкільного навантаження та розвивати комунікативні навички.",
+          "tags": ["Логопедія", "Розвиток мовлення"],
+          "photo": "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?auto=format&fit=crop&w=800&q=85"
+        },
+        {
+          "id": 6,
+          "fullName": "Телюк Ольга Леонідівна",
+          "position": "Учитель фізичної культури",
+          "category": "sport",
+          "badge": "Вища категорія",
+          "qualification": "Спеціаліст вищої категорії",
+          "attestation2026": true,
+          "quote": "Рух — це енергія для навчання. Здорова постава, командний дух і радість від гри важливіші за нормативи.",
+          "bio": "Впроваджує сучасні фітнес-програми, командні ігри та профілактику постави, закохуючи дітей в активний спосіб життя.",
+          "tags": ["Фізична культура", "Командні ігри"],
+          "photo": "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=800&q=85"
+        },
+        {
+          "id": 7,
+          "fullName": "Тропотяга Олена Леонідівна",
+          "position": "Вихователь дошкільного підрозділу",
+          "category": "primary",
+          "badge": "Дошкільний підрозділ",
+          "qualification": "Спеціаліст другої категорії",
+          "attestation2026": true,
+          "quote": "Дитинство має бути теплим і безпечним простором, де цікавість до світу заохочується щодня.",
+          "bio": "Створює для наймолодших вихованців ліцею атмосферу турботи, творчості та м'якої підготовки до школи.",
+          "tags": ["Дошкільна освіта", "Творчий розвиток"],
+          "photo": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=85"
         }
       ]
+    },
+    "certification2026": {
+      "title": "Атестація педпрацівників 2026 р.",
+      "subtitle": "Список педагогічних працівників ліцею, які підлягають черговій атестації у 2026/2027 навчальному році",
+      "teachers": [
+        {
+          "id": 1,
+          "fullName": "Александрова Ольга Михайлівна",
+          "position": "Учитель мови іврит",
+          "goals": ["Відповідність займаній посаді", "Встановлення кваліфікаційної категорії Спеціаліст першої категорії"]
+        },
+        {
+          "id": 2,
+          "fullName": "Букач Катерина Олександрівна",
+          "position": "Учитель мови іврит",
+          "goals": ["Відповідність займаній посаді", "Встановлення кваліфікаційної категорії Спеціаліст першої категорії"]
+        },
+        {
+          "id": 3,
+          "fullName": "Розмислова Юлія Вікторівна",
+          "position": "Учитель-логопед",
+          "goals": ["Відповідність займаній посаді", "Підтвердження вищої категорії", "Встановлення кваліфікаційної категорії Вчитель-методист"]
+        },
+        {
+          "id": 4,
+          "fullName": "Старун Вікторія",
+          "position": "Учитель української мови та літератури",
+          "goals": ["Відповідність займаній посаді", "Підтвердження вищої категорії", "Встановлення кваліфікаційної категорії Старший вчитель"]
+        },
+        {
+          "id": 5,
+          "fullName": "Телюк Ольга Леонідівна",
+          "position": "Учитель фізичної культури",
+          "goals": ["Відповідність займаній посаді", "Встановлення кваліфікаційної категорії Спеціаліст вищої категорії"]
+        },
+        {
+          "id": 6,
+          "fullName": "Тропотяга Олена Леонідівна",
+          "position": "Вихователь дошкільного підрозділу",
+          "goals": ["Відповідність займаній посаді", "Встановлення кваліфікаційної категорії Спеціаліст другої категорії"]
+        },
+        {
+          "id": 7,
+          "fullName": "Цибулін Олександр Сергійович",
+          "position": "Учитель фізики та робототехніки",
+          "goals": ["Відповідність займаній посаді", "Підтвердження вищої категорії", "Встановлення кваліфікаційної категорії Вчитель-методист, Доктор біологічних наук"]
+        }
+      ]
+    },
+    "placeholders": {
+      "about": {
+        "title": "Про Ліцей",
+        "message": "Сторінка наповнюється. Зайдіть трохи пізніше. Вибачте за незручності.",
+        "documents": [
+          { "title": "Ліцензія на провадження освітньої діяльності", "url": "https://sflyceum.com/wp-content/uploads/pdf/License_SFL.pdf" },
+          { "title": "Статут закладу освіти", "url": "https://sflyceum.com/wp-content/uploads/pdf/Charter_SFL.pdf" }
+        ]
+      },
+      "education": {
+        "title": "Освітній процес",
+        "message": "Сторінка наповнюється. Зайдіть трохи пізніше. Вибачте за незручності.",
+        "documents": [
+          { "title": "Наказ про зарахування до 1 класу 2026/2027 н.р.", "url": "https://sflyceum.com/wp-content/uploads/pdf/1class_sflyceum.PDF" }
+        ]
+      }
+    }
+  },
+
+  "en": {
+    "home": {
+      "hero": {
+        "badge": "Private General Secondary School • Bila Tserkva, Ukraine",
+        "title": "Latest News & Lyceum Events",
+        "facebookUrl": "https://www.facebook.com/profile.php?id=61579996169858",
+        "latestNews": [
+          {
+            "id": 1,
+            "tag": "Sports • Side by Side",
+            "tagClass": "bg-[#FA6B03] text-white",
+            "date": "Recently on Facebook",
+            "title": "🏆 2nd Place in the All-Ukrainian School League 'Side by Side' in Rugby-5!",
+            "excerpt": "Students of the Bila Tserkva Corporate Lyceum of the Schreiber Family won 2nd place in the territorial stage of the All-Ukrainian School League 'Side by Side' in Rugby-5! A triumph of teamwork, perseverance, and true sporting spirit.",
+            "paragraphs": [
+              "🏆 Congratulations to our student athletes on an outstanding achievement!",
+              "Students of the Bila Tserkva Corporate Lyceum of the Schreiber Family won 2nd place in the territorial stage of the All-Ukrainian School League 'Side by Side' in Rugby-5! 🏉",
+              "This victory is the result of dedicated teamwork, perseverance, athletic character, and genuine team spirit!",
+              "We are proud of our students and wish them many more victories, bright emotions, and confident progress ahead! 💙🧡"
+            ],
+            "image": "https://scontent.fiev16-1.fna.fbcdn.net/v/t39.30808-6/936994832_122150454626999872_2179081473735184889_n.jpg?stp=dst-jpg_tt6&cstp=mx1920x1080&ctp=s960x960&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=ysL6gkZ0BDgQ7kNvwG1Oc8v&_nc_oc=Ado2j6EfGucRw_Bei-ywzd9Fot-0zDbJ7ifAXV27VjkfQ0HnV4x6MZszEWgcEw9K3vI&_nc_zt=23&_nc_ht=scontent.fiev16-1.fna&_nc_gid=yMXri_2JlzA1nOpWPFarqA&_nc_ss=7b3a8&oh=00_AQXng0XO0wR-_ZT4pkltHZFGHPlNAtLzbnv0rcDmAlSxzQ&oe=6B22DA0B",
+            "fallbackImage": "https://placehold.co/800x520/402872/FFFFFF?text=Side+by+Side+%E2%80%A2+Rugby-5",
+            "url": "https://www.facebook.com/profile.php?id=61579996169858"
+          },
+          {
+            "id": 2,
+            "tag": "International eTwinning Project",
+            "tagClass": "bg-[#00828F] text-white",
+            "date": "Recently on Facebook",
+            "title": "Little Hearts, Happy Minds: A European Journey to Well-being",
+            "excerpt": "Grade 3-B students (homeroom teacher Liudmyla Baranenko) joined the new international eTwinning educational project (led by Iryna Vakhnyk), uniting schoolchildren and educators across Europe.",
+            "paragraphs": [
+              "Little Hearts, Happy Minds: A European Journey to Well-being — a journey toward well-being alongside European friends!",
+              "This academic year, Grade 3-B students (homeroom teacher Liudmyla Baranenko) began participating in the international eTwinning project 'Little Hearts, Happy Minds: A European Journey to Well-being' (supervised by Iryna Vakhnyk).",
+              "The project focuses on emotional well-being, mental health, kindness, mutual respect, and caring for one another.",
+              "From the very start, our students actively take part in creative, interactive monthly activities, create collaborative works, and exchange ideas with peers across Europe."
+            ],
+            "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=85",
+            "fallbackImage": "https://placehold.co/800x520/00828F/FFFFFF?text=eTwinning+%E2%80%A2+Little+Hearts%2C+Happy+Minds",
+            "url": "https://www.facebook.com/profile.php?id=61579996169858"
+          },
+          {
+            "id": 3,
+            "tag": "School Initiative",
+            "tagClass": "bg-[#402872] text-white",
+            "date": "Recently on Facebook",
+            "title": "💙 16 Days Against Violence — 'Blue Ribbon' Campaign",
+            "excerpt": "Our lyceum joined the global '16 Days Against Violence' campaign. Students took part in the 'Blue Ribbon' initiative — a symbol of empathy, awareness, and a firm call: STOP Violence!",
+            "paragraphs": [
+              "💙 16 Days Against Violence — Getting Started!",
+              "The global campaign '16 Days Against Violence' has kicked off at our lyceum. Students joined the 'Blue Ribbon' action — a symbol of solidarity, empathy, and a resolute call: STOP Violence!",
+              "The blue ribbon reminds us that every child has the right to safety, respect, protection, and a happy childhood.",
+              "Choose respect. Choose kindness. Choose life."
+            ],
+            "image": "https://scontent.fiev16-2.fna.fbcdn.net/v/t39.30808-6/932737595_122149889570999872_2789653912759403315_n.jpg?stp=dst-jpg_tt6&cstp=mx960x1280&ctp=s960x1280&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=oEfdEIHJZzIQ7kNvwFyWaHK&_nc_oc=AdqVZ9yHfWUIcVqLZ2i1adxxaLRd2KTlpaQA4LS5JwsJIuugeo2l_YFEqu6sWGSkKJA&_nc_zt=23&_nc_ht=scontent.fiev16-2.fna&_nc_gid=PO8T083qE7zDBvR_-XcuJw&_nc_ss=7b3a8&oh=00_AQWfhf3uPGilQpZwEim3D7petRER61COlIH7VV-lATnXUA&oe=6B22D5C4",
+            "fallbackImage": "https://placehold.co/800x520/402872/FFFFFF?text=16+Days+Against+Violence",
+            "url": "https://www.facebook.com/profile.php?id=61579996169858"
+          }
+        ]
+      }
+    },
+    "staff": {
+      "title": "Teaching Staff",
+      "subtitle": "A team of mentors combining academic depth, modern technologies, and respect for every child's individuality.",
+      "director": {
+        "id": 0,
+        "fullName": "Natella Andriushchenko",
+        "position": "Principal of the Lyceum",
+        "badge": "Head of Educational Institution",
+        "qualification": "Higher pedagogical degree, alumna of the 'Melamedia' Informal Education Program (Israel)",
+        "quote": "A school must be a space of psychological safety, respect, and genuine curiosity where every child unlocks their potential without fear of making mistakes.",
+        "bio": "Principal of the Bila Tserkva Corporate Lyceum of the Schreiber Family. Holds extensive leadership experience in schools and preschool departments in Bila Tserkva. Completed the international 'Child Mental Health Projects for Ukraine' program by Stanford University (USA), specializing in emotional intelligence and modern child development.",
+        "tags": ["Educational Leadership", "Emotional Intelligence", "Traditions & Culture", "Stanford Child Mental Health"],
+        "attestation2026": false,
+        "photo": "https://scontent.fiev16-1.fna.fbcdn.net/v/t39.30808-6/928610920_29664498426508052_1477623567163887829_n.jpg?stp=dst-jpg_tt6&cstp=mx1024x1024&ctp=s1024x1024&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a5f93a&_nc_ohc=W1TfI1AUZmsQ7kNvwEtcokJ&_nc_oc=AdqN1kzpsqxqunQW8Wb4wPGb07RIA0GIi-lew-laMugj2pfjX3n2QGaEw_V-LdbHxEw&_nc_zt=23&_nc_ht=scontent.fiev16-1.fna&_nc_gid=48V6wNM8wPTLvdvHb6dkNw&_nc_ss=7b3a8&oh=00_AQVi29gMINLU6R80nZ1M3tEYMi_jZfhYRq3s-RNukLWoag&oe=6B21CA64"
+      },
+      "categories": [
+        { "id": "all", "label": "All Educators" },
+        { "id": "languages", "label": "Languages & Literature" },
+        { "id": "stem", "label": "STEM & Sciences" },
+        { "id": "primary", "label": "Preschool & Development" },
+        { "id": "sport", "label": "Sports & Health" }
+      ],
+      "members": [
+        {
+          "id": 1,
+          "fullName": "Oleksandr Tsybulin",
+          "position": "Teacher of Physics & Robotics",
+          "category": "stem",
+          "badge": "Doctor of Biological Sciences",
+          "qualification": "Highest Qualification Category, Teacher-Methodologist",
+          "attestation2026": true,
+          "quote": "Real science begins where a textbook formula turns into a robot built with your own hands.",
+          "bio": "Doctor of Biological Sciences and advocate for natural and engineering sciences. Combines classical physics with hands-on robotics and experiments.",
+          "tags": ["Physics", "Robotics", "STEM Projects"],
+          "photo": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=85"
+        },
+        {
+          "id": 2,
+          "fullName": "Viktoriia Starun",
+          "position": "Teacher of Ukrainian Language & Literature",
+          "category": "languages",
+          "badge": "Senior Teacher",
+          "qualification": "Highest Qualification Category",
+          "attestation2026": true,
+          "quote": "Language is not a framed set of rules, but a tool through which a child learns to boldly express their own ideas.",
+          "bio": "Cultivates love for modern Ukrainian literature through debate clubs, creative writing, and critical reading.",
+          "tags": ["Ukrainian Language", "Literature", "Rhetoric"],
+          "photo": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=85"
+        },
+        {
+          "id": 3,
+          "fullName": "Olha Aleksandrova",
+          "position": "Hebrew Language Teacher",
+          "category": "languages",
+          "badge": "Hebrew & Culture",
+          "qualification": "First Qualification Category",
+          "attestation2026": true,
+          "quote": "Learning a language opens an entire world of traditions, history, and living communication without borders.",
+          "bio": "Teaches modern Hebrew using interactive communicative methodologies with deep cultural immersion.",
+          "tags": ["Hebrew", "Communicative Method"],
+          "photo": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=800&q=85"
+        },
+        {
+          "id": 4,
+          "fullName": "Kateryna Bukach",
+          "position": "Hebrew Language Teacher",
+          "category": "languages",
+          "badge": "Hebrew",
+          "qualification": "First Qualification Category",
+          "attestation2026": true,
+          "quote": "Every student has their own pace — my mission is to turn hesitant first words into fluent conversation.",
+          "bio": "Specializes in game-based and project-oriented Hebrew learning formats for elementary and middle school students.",
+          "tags": ["Hebrew", "Game-Based Learning"],
+          "photo": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=85"
+        },
+        {
+          "id": 5,
+          "fullName": "Yuliia Rozmyslova",
+          "position": "Speech Therapist",
+          "category": "primary",
+          "badge": "Teacher-Methodologist",
+          "qualification": "Highest Qualification Category",
+          "attestation2026": true,
+          "quote": "Clear and confident speech gives a child the courage to be heard in any community.",
+          "bio": "Supports students' speech development, smooth school adaptation, and strong communication skills.",
+          "tags": ["Speech Therapy", "Communication"],
+          "photo": "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?auto=format&fit=crop&w=800&q=85"
+        },
+        {
+          "id": 6,
+          "fullName": "Olha Teliuk",
+          "position": "Physical Education Teacher",
+          "category": "sport",
+          "badge": "Highest Category",
+          "qualification": "Highest Qualification Category",
+          "attestation2026": true,
+          "quote": "Movement is energy for learning. Healthy posture, team spirit, and joy in play matter more than rigid norms.",
+          "bio": "Implements modern fitness programs, team sports, and posture care, inspiring children toward an active lifestyle.",
+          "tags": ["Physical Education", "Team Sports"],
+          "photo": "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=800&q=85"
+        },
+        {
+          "id": 7,
+          "fullName": "Olena Tropotiaha",
+          "position": "Preschool Educator",
+          "category": "primary",
+          "badge": "Preschool Department",
+          "qualification": "Second Qualification Category",
+          "attestation2026": true,
+          "quote": "Childhood should be a warm and safe space where curiosity about the world is encouraged every day.",
+          "bio": "Creates an atmosphere of care, creativity, and gentle school readiness for the youngest learners of the lyceum.",
+          "tags": ["Preschool Education", "Creative Development"],
+          "photo": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=85"
+        }
+      ]
+    },
+    "certification2026": {
+      "title": "Teacher Certification 2026",
+      "subtitle": "List of pedagogical staff scheduled for regular certification in the 2026/2027 academic year",
+      "teachers": [
+        {
+          "id": 1,
+          "fullName": "Olha Aleksandrova",
+          "position": "Hebrew Language Teacher",
+          "goals": ["Compliance with the position held", "Awarding of First Qualification Category"]
+        },
+        {
+          "id": 2,
+          "fullName": "Kateryna Bukach",
+          "position": "Hebrew Language Teacher",
+          "goals": ["Compliance with the position held", "Awarding of First Qualification Category"]
+        },
+        {
+          "id": 3,
+          "fullName": "Yuliia Rozmyslova",
+          "position": "Speech Therapist",
+          "goals": ["Compliance with the position held", "Confirmation of Highest Category", "Awarding of Teacher-Methodologist title"]
+        },
+        {
+          "id": 4,
+          "fullName": "Viktoriia Starun",
+          "position": "Teacher of Ukrainian Language & Literature",
+          "goals": ["Compliance with the position held", "Confirmation of Highest Category", "Awarding of Senior Teacher title"]
+        },
+        {
+          "id": 5,
+          "fullName": "Olha Teliuk",
+          "position": "Physical Education Teacher",
+          "goals": ["Compliance with the position held", "Awarding of Highest Qualification Category"]
+        },
+        {
+          "id": 6,
+          "fullName": "Olena Tropotiaha",
+          "position": "Preschool Educator",
+          "goals": ["Compliance with the position held", "Awarding of Second Qualification Category"]
+        },
+        {
+          "id": 7,
+          "fullName": "Oleksandr Tsybulin",
+          "position": "Teacher of Physics & Robotics",
+          "goals": ["Compliance with the position held", "Confirmation of Highest Category", "Awarding of Teacher-Methodologist title, Doctor of Biological Sciences"]
+        }
+      ]
+    },
+    "placeholders": {
+      "about": {
+        "title": "About the Lyceum",
+        "message": "This page is currently being updated with relevant information. Please check back soon.",
+        "documents": [
+          { "title": "Educational Activity License", "url": "https://sflyceum.com/wp-content/uploads/pdf/License_SFL.pdf" },
+          { "title": "Charter of the Educational Institution", "url": "https://sflyceum.com/wp-content/uploads/pdf/Charter_SFL.pdf" }
+        ]
+      },
+      "education": {
+        "title": "Educational Process",
+        "message": "This page is currently being updated with relevant information. Please check back soon.",
+        "documents": [
+          { "title": "1st Grade Enrollment Order 2026/2027", "url": "https://sflyceum.com/wp-content/uploads/pdf/1class_sflyceum.PDF" }
+        ]
+      }
+    }
+  },
+
+  "he": {
+    "home": {
+      "hero": {
+        "badge": "מוסד חינוך פרטי על-יסודי ויסודי • בילה צרקווה, אוקראינה",
+        "title": "חדשות אחרונות ואירועי הליציאום",
+        "facebookUrl": "https://www.facebook.com/profile.php?id=61579996169858",
+        "latestNews": [
+          {
+            "id": 1,
+            "tag": "ספורט • כתף אל כתף",
+            "tagClass": "bg-[#FA6B03] text-white",
+            "date": "לאחרונה בפייסבוק",
+            "title": "🏆 מקום שני בליגת בתי הספר הארצית 'כתף אל כתף' ברוגבי-5!",
+            "excerpt": "תלמידי הליציאום הקורפורטיבי בילה צרקווה על שם משפחת שרייבר זכו במקום השני בשלב האזורי של ליגת בתי הספר הארצית ברוגבי-5! הישג מרשים של עבודת צוות, התמדה ורוח ספורטיבית.",
+            "paragraphs": [
+              "🏆 ברכות לספורטאים שלנו על ההישג הנפלא!",
+              "תלמידי הליציאום הקורפורטיבי בילה צרקווה על שם משפחת שרייבר זכו במקום השני בשלב האזורי של ליגת בתי הספר הארצית 'כתף אל כתף' ברוגבי-5! 🏉",
+              "זוהי תוצאה של עבודת צוות, התמדה, אופי ספורטיבי ורוח צוות אמיתית!",
+              "אנו גאים בתלמידינו ומאחלים להם ניצחונות נוספים והתקדמות בטוחה קדימה! 💙🧡"
+            ],
+            "image": "https://scontent.fiev16-1.fna.fbcdn.net/v/t39.30808-6/936994832_122150454626999872_2179081473735184889_n.jpg?stp=dst-jpg_tt6&cstp=mx1920x1080&ctp=s960x960&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=ysL6gkZ0BDgQ7kNvwG1Oc8v&_nc_oc=Ado2j6EfGucRw_Bei-ywzd9Fot-0zDbJ7ifAXV27VjkfQ0HnV4x6MZszEWgcEw9K3vI&_nc_zt=23&_nc_ht=scontent.fiev16-1.fna&_nc_gid=yMXri_2JlzA1nOpWPFarqA&_nc_ss=7b3a8&oh=00_AQXng0XO0wR-_ZT4pkltHZFGHPlNAtLzbnv0rcDmAlSxzQ&oe=6B22DA0B",
+            "fallbackImage": "https://placehold.co/800x520/402872/FFFFFF?text=Rugby-5+%E2%80%A2+Schreiber+Lyceum",
+            "url": "https://www.facebook.com/profile.php?id=61579996169858"
+          },
+          {
+            "id": 2,
+            "tag": "פרויקט בינלאומי eTwinning",
+            "tagClass": "bg-[#00828F] text-white",
+            "date": "לאחרונה בפייסבוק",
+            "title": "Little Hearts, Happy Minds: מסע אירופי לרווחה רגשית",
+            "excerpt": "תלמידי כיתה ג'-2 (מחנכת לודמילה ברננקו) החלו להשתתף בפרויקט החינוכי הבינלאומי החדש eTwinning (בהנחיית אירינה ואחניק), המאחד תלמידים ומורים מרחבי אירופה.",
+            "paragraphs": [
+              "Little Hearts, Happy Minds: A European Journey to Well-being — מסע לרווחה יחד עם חברים מאירופה!",
+              "בשנת הלימודים הנוכחית תלמידי כיתה ג'-2 (מחנכת לודמילה ברננקו) הצטרפו לפרויקט הבינלאומי החדש eTwinning בהנחיית אירינה ואחניק.",
+              "מטרת הפרויקט היא להעלות את המודעות לרווחה רגשית, בריאות נפשית, טוב לב, כבוד הדדי ודאגה זה לזה.",
+              "התלמידים משתתפים בפעילויות יצירתיות ואינטראקטיביות, יוצרים עבודות משותפות ומחליפים רעיונות עם בני גילם ממדינות אחרות."
+            ],
+            "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=85",
+            "fallbackImage": "https://placehold.co/800x520/00828F/FFFFFF?text=eTwinning+%E2%80%A2+Little+Hearts",
+            "url": "https://www.facebook.com/profile.php?id=61579996169858"
+          },
+          {
+            "id": 3,
+            "tag": "יוזמה בית ספרית",
+            "tagClass": "bg-[#402872] text-white",
+            "date": "לאחרונה בפייסבוק",
+            "title": "💙 16 ימים נגד אלימות — קמפיין 'הסרט הכחול'",
+            "excerpt": "בליציאום שלנו נפתח הקמפיין העולמי '16 ימים נגד אלימות'. התלמידים הצטרפו ליוזמת 'הסרט הכחול' — סמל לאכפתיות וקריאה נחושה: די לאלימות!",
+            "paragraphs": [
+              "💙 16 ימים נגד אלימות — מתחילים!",
+              "בליציאום שלנו נפתח הקמפיין העולמי '16 ימים נגד אלימות'. התלמידים הצטרפו לפעולת 'הסרט הכחול' — סמל להזדהות, אכפתיות וקריאה ברורה: STOP לאלימות!",
+              "הסרט הכחול מזכיר לנו שלכל ילד יש זכות לביטחון, כבוד, הגנה וילדות מאושרת.",
+              "בוחרים בכבוד. בוחרים בטוב לב. בוחרים בחיים."
+            ],
+            "image": "https://scontent.fiev16-2.fna.fbcdn.net/v/t39.30808-6/932737595_122149889570999872_2789653912759403315_n.jpg?stp=dst-jpg_tt6&cstp=mx960x1280&ctp=s960x1280&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=oEfdEIHJZzIQ7kNvwFyWaHK&_nc_oc=AdqVZ9yHfWUIcVqLZ2i1adxxaLRd2KTlpaQA4LS5JwsJIuugeo2l_YFEqu6sWGSkKJA&_nc_zt=23&_nc_ht=scontent.fiev16-2.fna&_nc_gid=PO8T083qE7zDBvR_-XcuJw&_nc_ss=7b3a8&oh=00_AQWfhf3uPGilQpZwEim3D7petRER61COlIH7VV-lATnXUA&oe=6B22D5C4",
+            "fallbackImage": "https://placehold.co/800x520/402872/FFFFFF?text=16+Days+Against+Violence",
+            "url": "https://www.facebook.com/profile.php?id=61579996169858"
+          }
+        ]
+      }
+    },
+    "staff": {
+      "title": "הצוות החינוכי",
+      "subtitle": "צוות מנטורים המשלב עומק אקדמי, טכנולוגיות מתקדמות וכבוד לאישיותו של כל תלמיד ותלמידה.",
+      "director": {
+        "id": 0,
+        "fullName": "נטלה אנדריושצ'נקו",
+        "position": "מנהלת הליציאום",
+        "badge": "ראשת המוסד החינוכי",
+        "qualification": "השכלה אקדמית בחינוך, בוגרת תוכנית החינוך הבלתי פורמלי 'מלמדיה' (ישראל)",
+        "quote": "בית הספר חייב להיות מרחב של ביטחון פסיכולוגי, כבוד וסקרנות חיה, שבו כל ילד מממש את הפוטנציאל שלו ללא פחד לטעות.",
+        "bio": "מנהלת הליציאום הקורפורטיבי בילה צרקווה על שם משפחת שרייבר. בעלת ניסיון רב שנים בניהול מוסדות חינוך וגני ילדים בבילה צרקווה. בוגרת הכשרה בינלאומית של אוניברסיטת סטנפורד (ארה\"ב) בנושא בריאות הנפש של ילדים, ומתמחה באינטליגנציה רגשית ובגישות חדשניות להתפתחות הילד.",
+        "tags": ["ניהול חינוכי", "אינטליגנציה רגשית", "מסורת ותרבות", "Stanford Child Mental Health"],
+        "attestation2026": false,
+        "photo": "https://scontent.fiev16-1.fna.fbcdn.net/v/t39.30808-6/928610920_29664498426508052_1477623567163887829_n.jpg?stp=dst-jpg_tt6&cstp=mx1024x1024&ctp=s1024x1024&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a5f93a&_nc_ohc=W1TfI1AUZmsQ7kNvwEtcokJ&_nc_oc=AdqN1kzpsqxqunQW8Wb4wPGb07RIA0GIi-lew-laMugj2pfjX3n2QGaEw_V-LdbHxEw&_nc_zt=23&_nc_ht=scontent.fiev16-1.fna&_nc_gid=48V6wNM8wPTLvdvHb6dkNw&_nc_ss=7b3a8&oh=00_AQVi29gMINLU6R80nZ1M3tEYMi_jZfhYRq3s-RNukLWoag&oe=6B21CA64"
+      },
+      "categories": [
+        { "id": "all", "label": "כל המורים" },
+        { "id": "languages", "label": "שפות וספרות" },
+        { "id": "stem", "label": "STEM ומדעים" },
+        { "id": "primary", "label": "גיל הרך והתפתחות" },
+        { "id": "sport", "label": "ספורט ובריאות" }
+      ],
+      "members": [
+        {
+          "id": 1,
+          "fullName": "ד\"ר אלכסנדר ציבולין",
+          "position": "מורה לפיזיקה ורובוטיקה",
+          "category": "stem",
+          "badge": "דוקטור למדעי הביולוגיה",
+          "qualification": "דרגת הסמכה בכירה, מורה-מתודולוג",
+          "attestation2026": true,
+          "quote": "מדע אמיתי מתחיל במקום שבו נוסחה מספר הלימוד הופכת לרובוט שבנית במו ידיך.",
+          "bio": "דוקטור למדעי הביולוגיה ומקדם מדעי הטבע וההנדסה. משלב בשיעורים פיזיקה קלאסית עם רובוטיקה מעשית וניסויים.",
+          "tags": ["פיזיקה", "רובוטיקה", "פרויקטי STEM"],
+          "photo": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=85"
+        },
+        {
+          "id": 2,
+          "fullName": "ויקטוריה סטארון",
+          "position": "מורה לשפה וספרות אוקראינית",
+          "category": "languages",
+          "badge": "מורה בכירה",
+          "qualification": "דרגת הסמכה בכירה",
+          "attestation2026": true,
+          "quote": "שפה אינה אוסף כללים במסגרת, אלא כלי שבאמצעותו הילד לומד לבטא באומץ את מחשבותיו.",
+          "bio": "מטפחת אהבה למילה האוקראינית המודרנית באמצעות מועדוני דיבייט, כתיבה יצירתית וקריאה ביקורתית.",
+          "tags": ["שפה אוקראינית", "ספרות", "רטוריקה"],
+          "photo": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=85"
+        },
+        {
+          "id": 3,
+          "fullName": "אולגה אלכסנדרובה",
+          "position": "מורה לשפה העברית",
+          "category": "languages",
+          "badge": "עברית ותרבות",
+          "qualification": "דרגת הסמכה ראשונה",
+          "attestation2026": true,
+          "quote": "לימוד שפה פותח עולם שלם של מסורת, היסטוריה ותקשורת חיה ללא גבולות.",
+          "bio": "מלמדת עברית מודרנית בשיטות תקשורתיות אינטראקטיביות תוך חיבור עמוק להקשר התרבותי.",
+          "tags": ["עברית", "שיטה תקשורתית"],
+          "photo": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=800&q=85"
+        },
+        {
+          "id": 4,
+          "fullName": "קטרינה בוקאץ'",
+          "position": "מורה לשפה העברית",
+          "category": "languages",
+          "badge": "עברית",
+          "qualification": "דרגת הסמכה ראשונה",
+          "attestation2026": true,
+          "quote": "לכל תלמיד יש קצב משלו — המשימה שלי היא להפוך מילים ראשונות ומהססות לשיחה שוטפת.",
+          "bio": "מתמחה בלמידה מבוססת משחק ופרויקטים להוראת השפה העברית לתלמידי בית הספר היסודי וחטיבת הביניים.",
+          "tags": ["עברית", "למידה חווייתית"],
+          "photo": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=85"
+        },
+        {
+          "id": 5,
+          "fullName": "יוליה רוזמיסלובה",
+          "position": "קלינאית תקשורת",
+          "category": "primary",
+          "badge": "מורה-מתודולוגית",
+          "qualification": "דרגת הסמכה בכירה",
+          "attestation2026": true,
+          "quote": "דיבור ברור ובטוח מעניק לילד את האומץ להישמע בכל קבוצה.",
+          "bio": "מלווה את ההתפתחות השפתית של התלמידים, מסייעת בהסתגלות קלה לבית הספר ובפיתוח מיומנויות תקשורת.",
+          "tags": ["קלינאות תקשורת", "פיתוח שפה"],
+          "photo": "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?auto=format&fit=crop&w=800&q=85"
+        },
+        {
+          "id": 6,
+          "fullName": "אולגה טליוק",
+          "position": "מורה לחינוך גופני",
+          "category": "sport",
+          "badge": "דרגה בכירה",
+          "qualification": "דרגת הסמכה בכירה",
+          "attestation2026": true,
+          "quote": "תנועה היא אנרגיה ללמידה. יציבה בריאה, רוח צוות ושמחת משחק חשובים יותר מנורמות נוקשות.",
+          "bio": "מיישמת תוכניות כושר מודרניות, משחקי קבוצה וטיפוח יציבה בריאה, ומחברת את הילדים לאורח חיים פעיל.",
+          "tags": ["חינוך גופני", "משחקי קבוצה"],
+          "photo": "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=800&q=85"
+        },
+        {
+          "id": 7,
+          "fullName": "אולנה טרופוטיהגה",
+          "position": "גננת בחטיבת הגיל הרך",
+          "category": "primary",
+          "badge": "חטיבת הגיל הרך",
+          "qualification": "דרגת הסמכה שנייה",
+          "attestation2026": true,
+          "quote": "הילדות צריכה להיות מרחב חם ובטוח, שבו הסקרנות כלפי העולם מקבלת עידוד מדי יום.",
+          "bio": "יוצרת עבור הילדים הצעירים ביותר בליציאום אווירה של דאגה, יצירתיות והכנה רכה לבית הספר.",
+          "tags": ["חינוך לגיל הרך", "פיתוח יצירתי"],
+          "photo": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=85"
+        }
+      ]
+    },
+    "certification2026": {
+      "title": "הסמכת עובדי הוראה 2026",
+      "subtitle": "רשימת עובדי ההוראה של הליציאום המיועדים להסמכה תקופתית בשנת הלימודים 2026/2027",
+      "teachers": [
+        {
+          "id": 1,
+          "fullName": "אולגה אלכסנדרובה",
+          "position": "מורה לשפה העברית",
+          "goals": ["התאמה לתפקיד", "הענקת דרגת הסמכה ראשונה"]
+        },
+        {
+          "id": 2,
+          "fullName": "קטרינה בוקאץ'",
+          "position": "מורה לשפה העברית",
+          "goals": ["התאמה לתפקיד", "הענקת דרגת הסמכה ראשונה"]
+        },
+        {
+          "id": 3,
+          "fullName": "יוליה רוזמיסלובה",
+          "position": "קלינאית תקשורת",
+          "goals": ["התאמה לתפקיד", "אישור דרגה בכירה", "הענקת תואר מורה-מתודולוגית"]
+        },
+        {
+          "id": 4,
+          "fullName": "ויקטוריה סטארון",
+          "position": "מורה לשפה וספרות אוקראינית",
+          "goals": ["התאמה לתפקיד", "אישור דרגה בכירה", "הענקת תואר מורה בכירה"]
+        },
+        {
+          "id": 5,
+          "fullName": "אולגה טליוק",
+          "position": "מורה לחינוך גופני",
+          "goals": ["התאמה לתפקיד", "הענקת דרגת הסמכה בכירה"]
+        },
+        {
+          "id": 6,
+          "fullName": "אולנה טרופוטיהגה",
+          "position": "גננת בחטיבת הגיל הרך",
+          "goals": ["התאמה לתפקיד", "הענקת דרגת הסמכה שנייה"]
+        },
+        {
+          "id": 7,
+          "fullName": "ד\"ר אלכסנדר ציבולין",
+          "position": "מורה לפיזיקה ורובוטיקה",
+          "goals": ["התאמה לתפקיד", "אישור דרגה בכירה", "הענקת תואר מורה-מתודולוג, דוקטור למדעי הביולוגיה"]
+        }
+      ]
+    },
+    "placeholders": {
+      "about": {
+        "title": "אודות הליציאום",
+        "message": "העמוד מתעדכן בימים אלה במידע רלוונטי. אנא בקרו שוב בקרוב.",
+        "documents": [
+          { "title": "רישיון להפעלת פעילות חינוכית", "url": "https://sflyceum.com/wp-content/uploads/pdf/License_SFL.pdf" },
+          { "title": "תקנון המוסד החינוכי", "url": "https://sflyceum.com/wp-content/uploads/pdf/Charter_SFL.pdf" }
+        ]
+      },
+      "education": {
+        "title": "תהליך החינוך",
+        "message": "העמוד מתעדכן בימים אלה במידע רלוונטי. אנא בקרו שוב בקרוב.",
+        "documents": [
+          { "title": "הוראת רישום לכיתה א' לשנת הלימודים 2026/2027", "url": "https://sflyceum.com/wp-content/uploads/pdf/1class_sflyceum.PDF" }
+        ]
+      }
     }
   }
 }
