@@ -30,13 +30,21 @@ export function HomePage({ config }) {
   }, []);
 
   if (!homeData) {
-    return <div className="min-h-screen bg-slate-800" />;
+    return <div className="min-h-screen bg-slate-900/80" />;
   }
 
   const facebookUrl =
     homeData.hero?.facebookUrl ||
     config?.social?.facebook ||
     'https://www.facebook.com/profile.php?id=61579996169858';
+
+  const posterUrl =
+    config?.assets?.heroPosterUrl ||
+    'https://sflyceum.com/wp-content/uploads/2025/04/SFL.jpg';
+
+  const videoUrl =
+    config?.assets?.heroVideoUrl ||
+    'https://sflyceum.com/wp-content/uploads/2026/08/SFL_main_bg.mp4';
 
   const handleImageFallback = (e, fallbackUrl) => {
     e.currentTarget.onerror = null;
@@ -47,36 +55,39 @@ export function HomePage({ config }) {
 
   return (
     <div className="flex-1 flex flex-col">
-      {/* 1. Повноекранний Hero-блок з видимим фоновим відео та напівпрозорими картками новин */}
-      <section className="relative w-full min-h-screen flex flex-col justify-between overflow-hidden bg-slate-800 text-white pt-28 md:pt-32 pb-10 px-4 sm:px-6 lg:px-8">
-        {/* Надійна фото-підкладка (працює миттєво навіть якщо відео ще буферизується) */}
-        <img
-          src={config.assets.heroPosterUrl}
-          onError={(e) => {
-            e.currentTarget.onerror = null;
-            e.currentTarget.src =
-              'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1920&q=80';
-          }}
-          alt="Білоцерківський корпоративний ліцей родини Шрайбер"
-          className="absolute inset-0 w-full h-full object-cover z-0"
-        />
-
-        {/* Фонове відео */}
+      {/* 1. Повноекранний Hero-блок з видимим фоновим відео та Топ-3 новин поверх напівпрозорого фону */}
+      <section
+        className="relative w-full min-h-screen flex flex-col justify-between overflow-hidden text-white pt-28 md:pt-32 pb-10 px-4 sm:px-6 lg:px-8"
+        style={{
+          backgroundImage: `url('${posterUrl}'), url('https://sflyceum.com/wp-content/uploads/2025/04/SFL.jpg')`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        {/* Фонове відео з резервним джерелом без www */}
         <video
           autoPlay
           loop
           muted
           playsInline
-          poster={config.assets.heroPosterUrl}
-          className="absolute inset-0 w-full h-full object-cover z-[1]"
+          poster={posterUrl}
+          className="absolute inset-0 w-full h-full object-cover z-0"
         >
-          <source src={config.assets.heroVideoUrl} type="video/mp4" />
+          <source src={videoUrl} type="video/mp4" />
+          <source
+            src="https://sflyceum.com/wp-content/uploads/2026/08/SFL_main_bg.mp4"
+            type="video/mp4"
+          />
+          <source
+            src="https://www.sflyceum.com/wp-content/uploads/2026/08/SFL_main_bg.mp4"
+            type="video/mp4"
+          />
         </video>
 
-        {/* Легкий напівпрозорий градієнт, щоб фонове відео залишалось чітко видимим */}
-        <div className="absolute inset-0 bg-gradient-to-b from-slate-900/45 via-slate-900/25 to-slate-900/50 z-10 pointer-events-none" />
+        {/* Легке напівпрозоре затемнення, крізь яке чітко просвічується відео */}
+        <div className="absolute inset-0 bg-slate-900/30 z-10 pointer-events-none" />
 
-        {/* Центральний контейнер: заголовок + сітка 3 напівпрозорих карток поверх відео */}
+        {/* Центральний контейнер: заголовок + сітка 3 напівпрозорих скляних карток поверх відео */}
         <div className="relative z-20 flex-1 flex flex-col justify-center w-full max-w-7xl mx-auto my-auto py-4">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8">
             <div>
@@ -104,7 +115,7 @@ export function HomePage({ config }) {
             </a>
           </div>
 
-          {/* Сітка 3 напівпрозорих скляних карток (bg-white/15 + backdrop-blur-md) поверх відео */}
+          {/* Сітка 3 напівпрозорих скляних карток поверх відео */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {posts.map((post) => (
               <article
