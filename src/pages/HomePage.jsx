@@ -91,13 +91,13 @@ export function HomePage({ config }) {
         <div className="relative z-20 flex-1 flex flex-col justify-center w-full max-w-7xl mx-auto my-auto py-4">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8">
             <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-xs font-medium text-white mb-2.5 shadow-xs">
+             {/* <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-xs font-medium text-white mb-2.5 shadow-xs">
                 <span className="w-2 h-2 rounded-full bg-[#FA6B03] animate-pulse" />
-                {/* <span>
+                 <span>
                   {homeData.hero?.badge ||
                     'Приватний заклад загальної середньої освіти • Біла Церква'}
-                </span>*/}
-              </div>
+                </span>
+              </div>*/}
               <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
                 {homeData.hero?.title || 'Останні новини та події ліцею'}
               </h1>
