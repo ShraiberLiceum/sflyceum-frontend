@@ -1,175 +1,182 @@
 import React, { useState } from 'react';
-import { MapPin, Phone, Mail, Send, CheckCircle } from 'lucide-react';
+import { MapPin, Phone, Mail, ExternalLink, Send, CheckCircle2 } from 'lucide-react';
 import { lyceumApi } from '../services/api';
 import { useLanguage } from '../context/LanguageContext';
 
 export function ContactsPage({ config }) {
-  const [formData, setFormData] = useState({ name: '', contact: '', message: '' });
-  const [status, setStatus] = useState({ loading: false, success: null, error: null });
-  const { lang, t } = useLanguage();
+  const { t } = useLanguage();
+  const [form, setForm] = useState({ name: '', contact: '', message: '' });
+  const [status, setStatus] = useState('idle');
+
+  const contacts = config?.contacts || {
+    phone: '+38 093 748 88 49',
+    email: 'sf.lyceum@gmail.com',
+    mapUrl: 'https://maps.app.goo.gl/PtxKRG75ySESwaCa6',
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setStatus({ loading: true, success: null, error: null });
+    if (!form.name.trim() || !form.message.trim()) return;
+    setStatus('sending');
     try {
-      const res = await lyceumApi.sendContactForm({ ...formData, lang });
-      setStatus({ loading: false, success: res.message, error: null });
-      setFormData({ name: '', contact: '', message: '' });
-    } catch (err) {
-      setStatus({ loading: false, success: null, error: err.message });
+      await lyceumApi.sendContactForm(form);
+      setStatus('sent');
+      setForm({ name: '', contact: '', message: '' });
+    } catch {
+      setStatus('idle');
     }
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-      <div className="mb-10">
-        <h1 className="text-3xl sm:text-4xl font-bold text-[#402872] tracking-tight mb-3">
-          {t('contacts.title')}
-        </h1>
-        <p className="text-slate-600 text-base sm:text-lg">
-          {t('contacts.subtitle')}
-        </p>
-      </div>
+    <div className="bg-white">
+      <section className="bg-[#F8F9FB] border-b border-slate-200/70 py-10 sm:py-14">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#402872]/10 text-[#402872] text-xs font-semibold uppercase tracking-wider mb-4">
+            <MapPin className="w-3.5 h-3.5" />
+            <span>{t('contacts.badge')}</span>
+          </div>
+          <h1 className="text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight">
+            {t('contacts.title')}
+          </h1>
+          <p className="mt-3 text-slate-600 text-sm sm:text-base max-w-2xl">
+            {t('contacts.subtitle')}
+          </p>
+        </div>
+      </section>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-        <div className="space-y-6">
-          <div className="bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200/70 space-y-6">
-            <div className="flex items-start gap-4">
-              <div className="w-11 h-11 rounded-xl bg-[#402872] text-white flex items-center justify-center shrink-0">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+          {/* Ліва колонка: контактні картки */}
+          <div className="lg:col-span-5 space-y-4">
+            <div className="p-5 rounded-2xl bg-[#F8F9FB] border border-slate-200/80 flex items-start gap-4">
+              <div className="w-10 h-10 rounded-xl bg-[#FA6B03]/10 text-[#FA6B03] flex items-center justify-center shrink-0">
                 <MapPin className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="font-semibold text-slate-900">{t('contacts.addressLabel')}</h3>
-                <p className="text-slate-600 mt-1">{config.contacts.address}</p>
+                <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  {t('contacts.addressLabel')}
+                </div>
+                <div className="text-sm sm:text-base font-semibold text-slate-900 mt-1">
+                  {t('contacts.addressValue')}
+                </div>
                 <a
-                  href={config.contacts.mapUrl}
+                  href={contacts.mapUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block mt-2 text-sm font-medium text-[#00828F] hover:text-[#FA6B03] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00828F] hover:text-[#402872] mt-2 transition-colors"
                 >
-                  {t('contacts.openMaps')}
+                  <span>{t('contacts.mapButton')}</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
             </div>
 
-            <div className="flex items-start gap-4">
-              <div className="w-11 h-11 rounded-xl bg-[#00828F] text-white flex items-center justify-center shrink-0">
+            <div className="p-5 rounded-2xl bg-[#F8F9FB] border border-slate-200/80 flex items-start gap-4">
+              <div className="w-10 h-10 rounded-xl bg-[#402872]/10 text-[#402872] flex items-center justify-center shrink-0">
                 <Phone className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="font-semibold text-slate-900">{t('contacts.phoneLabel')}</h3>
+                <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  {t('contacts.phoneLabel')}
+                </div>
                 <a
-                  href={`tel:${config.contacts.phone.replace(/\s+/g, '')}`}
+                  href={`tel:${contacts.phone.replace(/\s+/g, '')}`}
                   dir="ltr"
-                  className="text-slate-600 hover:text-[#402872] mt-1 inline-block font-medium"
+                  className="inline-block text-sm sm:text-base font-semibold text-slate-900 hover:text-[#402872] mt-1 transition-colors"
                 >
-                  {config.contacts.phone}
+                  {contacts.phone}
                 </a>
               </div>
             </div>
 
-            <div className="flex items-start gap-4">
-              <div className="w-11 h-11 rounded-xl bg-[#FA6B03] text-white flex items-center justify-center shrink-0">
+            <div className="p-5 rounded-2xl bg-[#F8F9FB] border border-slate-200/80 flex items-start gap-4">
+              <div className="w-10 h-10 rounded-xl bg-[#00828F]/10 text-[#00828F] flex items-center justify-center shrink-0">
                 <Mail className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="font-semibold text-slate-900">{t('contacts.emailLabel')}</h3>
+                <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  {t('contacts.emailLabel')}
+                </div>
                 <a
-                  href={`mailto:${config.contacts.email}`}
-                  className="text-slate-600 hover:text-[#402872] mt-1 inline-block font-medium"
+                  href={`mailto:${contacts.email}`}
+                  className="inline-block text-sm sm:text-base font-semibold text-slate-900 hover:text-[#00828F] mt-1 transition-colors"
                 >
-                  {config.contacts.email}
+                  {contacts.email}
                 </a>
               </div>
             </div>
           </div>
 
-          <div className="rounded-2xl overflow-hidden border border-slate-200 h-64 bg-slate-100">
-            <iframe
-              title="Bila Tserkva Corporate Lyceum of the Schreiber Family"
-              src="https://www.google.com/maps?q=вул.+Павла+Скоропадського,+4,+Біла+Церква&output=embed"
-              className="w-full h-full border-0"
-              loading="lazy"
-            />
+          {/* Права колонка: форма зворотного зв'язку */}
+          <div className="lg:col-span-7">
+            <div className="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200/80 shadow-sm">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-6">
+                {t('contacts.formTitle')}
+              </h2>
+
+              {status === 'sent' ? (
+                <div className="p-6 rounded-2xl bg-teal-50 border border-teal-200 text-teal-900 flex items-center gap-3">
+                  <CheckCircle2 className="w-6 h-6 text-[#00828F] shrink-0" />
+                  <p className="text-sm sm:text-base font-medium">{t('contacts.successMsg')}</p>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div>
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                      {t('contacts.nameLabel')}
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={form.name}
+                      onChange={(e) => setForm({ ...form, name: e.target.value })}
+                      placeholder={t('contacts.namePlaceholder')}
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#402872] focus:outline-none text-sm"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                      {t('contacts.phoneInputLabel')}
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={form.contact}
+                      onChange={(e) => setForm({ ...form, contact: e.target.value })}
+                      placeholder={t('contacts.phonePlaceholder')}
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#402872] focus:outline-none text-sm"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                      {t('contacts.messageLabel')}
+                    </label>
+                    <textarea
+                      rows={4}
+                      required
+                      value={form.message}
+                      onChange={(e) => setForm({ ...form, message: e.target.value })}
+                      placeholder={t('contacts.messagePlaceholder')}
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-[#402872] focus:outline-none text-sm"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={status === 'sending'}
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#402872] hover:bg-[#2d1b52] disabled:opacity-60 text-white text-sm font-semibold transition-colors"
+                  >
+                    <Send className="w-4 h-4" />
+                    <span>{status === 'sending' ? t('contacts.sending') : t('contacts.submitBtn')}</span>
+                  </button>
+                </form>
+              )}
+            </div>
           </div>
         </div>
-
-        <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs">
-          <h2 className="text-2xl font-bold text-slate-900 mb-6">{t('contacts.formTitle')}</h2>
-
-          {status.success ? (
-            <div className="p-6 rounded-xl bg-teal-50 border border-teal-200 text-teal-900 flex items-start gap-3">
-              <CheckCircle className="w-6 h-6 text-[#00828F] shrink-0 mt-0.5" />
-              <div>
-                <p className="font-semibold">{status.success}</p>
-                <button
-                  type="button"
-                  onClick={() => setStatus({ loading: false, success: null, error: null })}
-                  className="mt-3 text-sm font-medium text-[#00828F] underline"
-                >
-                  OK
-                </button>
-              </div>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">
-                  {t('contacts.nameLabel')}
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-[#402872] focus:ring-2 focus:ring-[#402872]/20 outline-none transition"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">
-                  {t('contacts.phoneInputLabel')}
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={formData.contact}
-                  onChange={(e) => setFormData({ ...formData, contact: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-[#402872] focus:ring-2 focus:ring-[#402872]/20 outline-none transition"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">
-                  {t('contacts.messageLabel')}
-                </label>
-                <textarea
-                  rows={4}
-                  required
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-[#402872] focus:ring-2 focus:ring-[#402872]/20 outline-none transition"
-                />
-              </div>
-
-              {status.error && (
-                <p className="text-sm text-red-600">{status.error}</p>
-              )}
-
-              <button
-                type="submit"
-                disabled={status.loading}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#402872] hover:bg-[#2d1b52] text-white font-semibold transition-colors disabled:opacity-60"
-              >
-                <Send className="w-4 h-4" />
-                <span>
-                  {status.loading ? t('contacts.sendingBtn') : t('contacts.submitBtn')}
-                </span>
-              </button>
-            </form>
-          )}
-        </div>
-      </div>
+      </section>
     </div>
   );
 }
