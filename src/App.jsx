@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { BrowserRouter, HashRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { lyceumApi } from './services/api';
+import { LanguageProvider } from './context/LanguageContext';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
@@ -50,8 +51,10 @@ export default function App() {
   const Router = import.meta.env.VITE_USE_BROWSER_ROUTER === 'true' ? BrowserRouter : HashRouter;
 
   return (
-    <Router>
-      <Layout config={config} />
-    </Router>
+    <LanguageProvider>
+      <Router>
+        <Layout config={config} />
+      </Router>
+    </LanguageProvider>
   );
 }
