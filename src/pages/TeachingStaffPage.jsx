@@ -43,7 +43,6 @@ export function TeachingStaffPage() {
 
   return (
     <div className="bg-white">
-      {/* Верхній блок: заголовок, статистика та картка директора */}
       <section className="relative overflow-hidden bg-[#F8F9FB] border-b border-slate-200/70 pt-10 pb-14 sm:pt-14 sm:pb-16">
         <div className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#402872]/5 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 left-10 w-80 h-80 rounded-full bg-[#00828F]/10 blur-3xl" />
@@ -78,7 +77,6 @@ export function TeachingStaffPage() {
             </div>
           </div>
 
-          {/* Виділений блок директора ліцею */}
           {director && (
             <div
               onClick={() => setSelectedPerson(director)}
@@ -151,7 +149,6 @@ export function TeachingStaffPage() {
             </div>
           )}
 
-          {/* Фільтри за напрямками */}
           <div className="mt-8 sm:mt-10 flex flex-wrap items-center gap-2">
             {categories.map((cat) => {
               const isActive = activeCategory === cat.id;
@@ -173,7 +170,6 @@ export function TeachingStaffPage() {
         </div>
       </section>
 
-      {/* Сітка карток педагогів */}
       <section className="py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
@@ -238,7 +234,6 @@ export function TeachingStaffPage() {
             ))}
           </div>
 
-          {/* Плашка переходу на офіційний розділ атестації 2026 */}
           <div className="mt-16 p-6 sm:p-8 rounded-2xl bg-[#F8F9FB] border border-slate-200/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div className="flex items-start gap-4">
               <div className="w-12 h-12 rounded-xl bg-[#00828F]/10 text-[#00828F] flex items-center justify-center shrink-0">
@@ -265,7 +260,6 @@ export function TeachingStaffPage() {
         </div>
       </section>
 
-      {/* Модальне вікно з детальною візиткою */}
       {selectedPerson && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 backdrop-blur-xs p-4"
