@@ -1,25 +1,23 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Award, Quote, Sparkles, X, ArrowUpRight, Users, CheckCircle2 } from 'lucide-react';
 import { lyceumApi } from '../services/api';
+import { useLanguage } from '../context/LanguageContext';
 
 export function TeachingStaffPage() {
   const [staffData, setStaffData] = useState(null);
-  const [certData, setCertData] = useState(null);
   const [activeCategory, setActiveCategory] = useState('all');
   const [selectedPerson, setSelectedPerson] = useState(null);
-  const [isCertModalOpen, setIsCertModalOpen] = useState(false);
+  const { lang, t } = useLanguage();
 
   useEffect(() => {
-    lyceumApi.getStaff().then(setStaffData);
-    lyceumApi.getCertificationList().then(setCertData);
-  }, []);
+    setActiveCategory('all');
+    lyceumApi.getStaff(lang).then(setStaffData);
+  }, [lang]);
 
   useEffect(() => {
     const handleEsc = (e) => {
-      if (e.key === 'Escape') {
-        setSelectedPerson(null);
-        setIsCertModalOpen(false);
-      }
+      if (e.key === 'Escape') setSelectedPerson(null);
     };
     window.addEventListener('keydown', handleEsc);
     return () => window.removeEventListener('keydown', handleEsc);
@@ -28,7 +26,7 @@ export function TeachingStaffPage() {
   if (!staffData || !staffData.members) {
     return (
       <div className="max-w-7xl mx-auto px-4 py-20 text-center text-slate-500">
-        Завантаження команди ліцею...
+        {t('staff.loading')}
       </div>
     );
   }
@@ -57,7 +55,7 @@ export function TeachingStaffPage() {
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#402872]/10 text-[#402872] text-xs font-semibold uppercase tracking-wider mb-4">
                 <Users className="w-3.5 h-3.5" />
-                <span>Люди, які творять ліцей</span>
+                <span>{t('staff.badge')}</span>
               </div>
 
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-tight">
@@ -71,13 +69,13 @@ export function TeachingStaffPage() {
 
             <div className="flex items-center gap-6 sm:gap-8 bg-white px-6 py-4 rounded-2xl border border-slate-200/80 shadow-xs shrink-0">
               <div>
-                <div className="text-2xl font-bold text-[#402872]">100%</div>
-                <div className="text-xs text-slate-500 font-medium">фахова вища освіта</div>
+                <div className="text-2xl font-bold text-[#402872]">{t('staff.stat1Value')}</div>
+                <div className="text-xs text-slate-500 font-medium">{t('staff.stat1Label')}</div>
               </div>
               <div className="w-px h-9 bg-slate-200" />
               <div>
-                <div className="text-2xl font-bold text-[#00828F]">STEM &amp; Мови</div>
-                <div className="text-xs text-slate-500 font-medium">сучасний профіль</div>
+                <div className="text-2xl font-bold text-[#00828F]">{t('staff.stat2Value')}</div>
+                <div className="text-xs text-slate-500 font-medium">{t('staff.stat2Label')}</div>
               </div>
             </div>
           </div>
@@ -99,7 +97,7 @@ export function TeachingStaffPage() {
                         className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out"
                       />
                       <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-slate-900/70 via-slate-900/20 to-transparent" />
-                      <div className="absolute bottom-3.5 left-3.5">
+                      <div className="absolute bottom-3.5 start-3.5">
                         <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/95 backdrop-blur-xs text-xs font-semibold text-[#402872] shadow-xs">
                           <Award className="w-3.5 h-3.5 text-[#FA6B03]" />
                           {director.badge}
@@ -123,7 +121,7 @@ export function TeachingStaffPage() {
                       {director.qualification}
                     </p>
 
-                    <blockquote className="mt-5 p-4 sm:p-5 rounded-2xl bg-[#402872]/[0.04] border-l-4 border-[#FA6B03] text-sm sm:text-base text-slate-700 italic leading-relaxed">
+                    <blockquote className="mt-5 p-4 sm:p-5 rounded-2xl bg-[#402872]/[0.04] border-s-4 border-[#FA6B03] text-sm sm:text-base text-slate-700 italic leading-relaxed">
                       «{director.quote}»
                     </blockquote>
 
@@ -145,7 +143,7 @@ export function TeachingStaffPage() {
                     </div>
 
                     <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#402872] group-hover:text-[#FA6B03] transition-colors">
-                      <span>Детальніше про керівника</span>
+                      <span>{t('staff.moreDirector')}</span>
                       <ArrowUpRight className="w-4 h-4" />
                     </span>
                   </div>
@@ -198,7 +196,7 @@ export function TeachingStaffPage() {
 
                     <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-slate-900/75 via-slate-900/25 to-transparent" />
 
-                    <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                    <div className="absolute bottom-3.5 start-3.5 end-3.5 flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/95 backdrop-blur-xs text-xs font-semibold text-[#402872] shadow-xs">
                         <Sparkles className="w-3.5 h-3.5 text-[#FA6B03]" />
                         {teacher.badge}
@@ -239,7 +237,6 @@ export function TeachingStaffPage() {
             ))}
           </div>
 
-          {/* Плашка відкриття попапу атестації 2026 */}
           <div className="mt-16 p-6 sm:p-8 rounded-2xl bg-[#F8F9FB] border border-slate-200/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div className="flex items-start gap-4">
               <div className="w-12 h-12 rounded-xl bg-[#00828F]/10 text-[#00828F] flex items-center justify-center shrink-0">
@@ -247,27 +244,25 @@ export function TeachingStaffPage() {
               </div>
               <div>
                 <h3 className="text-lg font-bold text-slate-900">
-                  Атестація педагогічних працівників 2026/2027 н.р.
+                  {t('staff.attBannerTitle')}
                 </h3>
                 <p className="text-sm text-slate-600 mt-1">
-                  Офіційний перелік педагогів ліцею, які підлягають черговій атестації, та кваліфікаційні категорії.
+                  {t('staff.attBannerDesc')}
                 </p>
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setIsCertModalOpen(true)}
+            <Link
+              to="/certification-2026"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#402872] hover:bg-[#2d1b52] text-white text-sm font-semibold transition-colors shrink-0"
             >
-              <span>Переглянути список</span>
+              <span>{t('staff.viewList')}</span>
               <ArrowUpRight className="w-4 h-4" />
-            </button>
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Попап візитки педагога / директора */}
       {selectedPerson && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 backdrop-blur-xs p-4"
@@ -279,8 +274,8 @@ export function TeachingStaffPage() {
           >
             <button
               onClick={() => setSelectedPerson(null)}
-              aria-label="Закрити"
-              className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-slate-700 flex items-center justify-center shadow-sm transition-colors"
+              aria-label={t('home.close')}
+              className="absolute top-4 end-4 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-slate-700 flex items-center justify-center shadow-sm transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -306,8 +301,8 @@ export function TeachingStaffPage() {
                   {selectedPerson.qualification}
                 </p>
 
-                <blockquote className="mt-5 p-4 rounded-xl bg-[#402872]/5 border-l-4 border-[#FA6B03] text-sm text-slate-700 italic">
-                  <Quote className="w-4 h-4 text-[#FA6B03] mb-1 inline mr-1.5" />
+                <blockquote className="mt-5 p-4 rounded-xl bg-[#402872]/5 border-s-4 border-[#FA6B03] text-sm text-slate-700 italic">
+                  <Quote className="w-4 h-4 text-[#FA6B03] mb-1 inline me-1.5" />
                   {selectedPerson.quote}
                 </blockquote>
 
@@ -329,82 +324,16 @@ export function TeachingStaffPage() {
                 </div>
 
                 {selectedPerson.attestation2026 && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSelectedPerson(null);
-                      setIsCertModalOpen(true);
-                    }}
+                  <Link
+                    to="/certification-2026"
+                    onClick={() => setSelectedPerson(null)}
                     className="inline-flex items-center gap-1 text-xs font-semibold text-[#402872] hover:text-[#FA6B03] transition-colors"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#00828F]" />
-                    <span>Атестація 2026 →</span>
-                  </button>
+                    <span>{t('staff.attBadge')}</span>
+                  </Link>
                 )}
               </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Попап офіційного списку атестації 2026 */}
-      {isCertModalOpen && certData && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 backdrop-blur-xs p-4"
-          onClick={() => setIsCertModalOpen(false)}
-        >
-          <div
-            className="relative w-full max-w-2xl max-h-[85vh] bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between gap-4">
-              <div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#00828F]">
-                  Офіційна інформація
-                </span>
-                <h3 className="text-xl font-bold text-slate-900">{certData.title}</h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setIsCertModalOpen(false)}
-                className="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-xl transition-colors"
-                aria-label="Закрити"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div className="p-6 overflow-y-auto space-y-3 text-sm">
-              <p className="text-xs sm:text-sm text-slate-500 mb-4">{certData.subtitle}</p>
-              {certData.teachers.map((t, index) => (
-                <div key={t.id} className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-                  <div className="font-bold text-slate-900">
-                    <span className="text-[#402872] mr-1.5">{index + 1}.</span>
-                    {t.fullName}
-                  </div>
-                  <div className="text-xs font-semibold text-[#00828F] mt-0.5 mb-2">
-                    {t.position}
-                  </div>
-                  <ul className="space-y-1 text-slate-700 text-xs sm:text-sm">
-                    {t.goals.map((goal, idx) => (
-                      <li key={idx} className="flex items-start gap-2">
-                        <span className="text-[#FA6B03] font-bold">•</span>
-                        <span>{goal}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-
-            <div className="px-6 py-4 border-t border-slate-100 bg-slate-50 flex justify-end">
-              <button
-                type="button"
-                onClick={() => setIsCertModalOpen(false)}
-                className="px-5 py-2 rounded-xl bg-[#402872] hover:bg-[#2d1b52] text-white text-sm font-semibold transition-colors"
-              >
-                Закрити
-              </button>
             </div>
           </div>
         </div>
