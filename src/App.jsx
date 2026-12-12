@@ -4,6 +4,7 @@ import { lyceumApi } from './services/api';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
+import { NewsPage } from './pages/NewsPage';
 import { ContactsPage } from './pages/ContactsPage';
 import { CertificationPage } from './pages/CertificationPage';
 import { TeachingStaffPage } from './pages/TeachingStaffPage';
@@ -24,7 +25,7 @@ function Layout({ config }) {
         <Routes>
           <Route path="/" element={<HomePage config={config} />} />
           <Route path="/about" element={<PlaceholderPage slug="about" />} />
-          <Route path="/news" element={<PlaceholderPage slug="news" />} />
+          <Route path="/news" element={<NewsPage config={config} />} />
           <Route path="/education" element={<PlaceholderPage slug="education" />} />
           <Route path="/teaching-staff" element={<TeachingStaffPage />} />
           <Route path="/certification-2026" element={<CertificationPage />} />
