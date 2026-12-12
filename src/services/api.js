@@ -5,6 +5,10 @@ const DATA_SOURCE = import.meta.env.VITE_DATA_SOURCE || 'mock';
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
 const FACEBOOK_FEED_URL = import.meta.env.VITE_FACEBOOK_FEED_URL || '';
 
+function getLangData(lang = 'uk') {
+  return pagesData[lang] || pagesData.uk;
+}
+
 async function request(endpoint, fallbackData) {
   if (DATA_SOURCE === 'api' && API_BASE_URL) {
     const response = await fetch(`${API_BASE_URL}${endpoint}`, {
@@ -20,15 +24,25 @@ async function request(endpoint, fallbackData) {
 
 export const lyceumApi = {
   getSiteConfig: () => request('/site-config', siteConfig),
-  getHomeData: () => request('/pages/home', pagesData.home),
-  getCertificationList: () => request('/certification/2026', pagesData.certification2026),
-  getPageContent: (slug) => request(`/pages/${slug}`, pagesData.placeholders?.[slug] || null),
-  getNews: () => request('/news', pagesData.home?.hero?.latestNews || []),
-  getStaff: () => request('/staff', pagesData.staff),
 
-  // Повертає Топ-3 новини для головної сторінки (з JSON-фіду Facebook або локальних даних)
-  getLatestFacebookPosts: async () => {
-    const fallbackPosts = pagesData.home?.hero?.latestNews || [];
+  getHomeData: (lang = 'uk') =>
+    request(`/pages/home?lang=${lang}`, getLangData(lang).home),
+
+  getCertificationList: (lang = 'uk') =>
+    request(`/certification/2026?lang=${lang}`, getLangData(lang).certification2026),
+
+  getPageContent: (slug, lang = 'uk') =>
+    request(`/pages/${slug}?lang=${lang}`, getLangData(lang).placeholders?.[slug] || null),
+
+  getNews: (lang = 'uk') =>
+    request(`/news?lang=${lang}`, getLangData(lang).home?.hero?.latestNews || []),
+
+  getStaff: (lang = 'uk') =>
+    request(`/staff?lang=${lang}`, getLangData(lang).staff),
+
+  getLatestFacebookPosts: async (lang = 'uk') => {
+    const langData = getLangData(lang);
+    const fallbackPosts = langData.home?.hero?.latestNews || [];
 
     if (FACEBOOK_FEED_URL) {
       try {
@@ -45,12 +59,14 @@ export const lyceumApi = {
                 .filter(Boolean);
               return {
                 id: item.id || idx + 1,
-                tag: 'Новини Facebook',
+                tag: 'Facebook',
                 tagClass: idx === 0 ? 'bg-[#FA6B03] text-white' : 'bg-[#00828F] text-white',
                 date: item.date_published
-                  ? new Date(item.date_published).toLocaleDateString('uk-UA')
-                  : 'Нещодавно у Facebook',
-                title: lines[0] || 'Новина ліцею',
+                  ? new Date(item.date_published).toLocaleDateString(
+                      lang === 'he' ? 'he-IL' : lang === 'en' ? 'en-US' : 'uk-UA'
+                    )
+                  : 'Facebook',
+                title: lines[0] || 'Lyceum News',
                 excerpt: lines.slice(1).join(' ') || rawText,
                 paragraphs: lines.length > 0 ? lines : [rawText],
                 image:
@@ -58,13 +74,13 @@ export const lyceumApi = {
                   'https://placehold.co/800x520/402872/FFFFFF?text=Schreiber+Family+Lyceum',
                 fallbackImage:
                   'https://placehold.co/800x520/402872/FFFFFF?text=Schreiber+Family+Lyceum',
-                url: item.url || pagesData.home?.hero?.facebookUrl,
+                url: item.url || langData.home?.hero?.facebookUrl,
               };
             });
           }
         }
       } catch (err) {
-        console.warn('[Facebook Feed] Використовуємо локальні новини:', err);
+        console.warn('[Facebook Feed] Using localized fallback news:', err);
       }
     }
 
@@ -78,42 +94,51 @@ export const lyceumApi = {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-      if (!response.ok) throw new Error('Не вдалося відправити повідомлення');
+      if (!response.ok) throw new Error('Failed to send message');
       return response.json();
     }
 
     await new Promise((r) => setTimeout(r, 600));
     console.info('[Mock API] Contact form payload:', payload);
-    return { success: true, message: 'Дякуємо! Ваше повідомлення прийнято.' };
+    return {
+      success: true,
+      message:
+        payload.lang === 'he'
+          ? 'תודה! פנייתך התקבלה בהצלחה.'
+          : payload.lang === 'en'
+          ? 'Thank you! Your message has been received.'
+          : 'Дякуємо! Ваше повідомлення прийнято.',
+    };
   },
 
-  searchSite: async (query) => {
+  searchSite: async (query, lang = 'uk') => {
     if (!query || !query.trim()) return [];
     if (DATA_SOURCE === 'api' && API_BASE_URL) {
-      const response = await fetch(`${API_BASE_URL}/search?q=${encodeURIComponent(query)}`);
+      const response = await fetch(
+        `${API_BASE_URL}/search?q=${encodeURIComponent(query)}&lang=${lang}`
+      );
       return response.json();
     }
 
     const q = query.toLowerCase().trim();
     const results = [];
+    const data = getLangData(lang);
 
-    // Пошук по останніх новинах з головної
-    pagesData.home?.hero?.latestNews?.forEach((post) => {
+    data.home?.hero?.latestNews?.forEach((post) => {
       if (
         post.title.toLowerCase().includes(q) ||
         post.excerpt.toLowerCase().includes(q)
       ) {
         results.push({
           title: post.title,
-          snippet: `${post.tag} — Новини ліцею`,
-          path: '/',
+          snippet: post.tag,
+          path: '/news',
         });
       }
     });
 
-    // Пошук по директору та педагогам
-    if (pagesData.staff) {
-      const people = [pagesData.staff.director, ...(pagesData.staff.members || [])].filter(Boolean);
+    if (data.staff) {
+      const people = [data.staff.director, ...(data.staff.members || [])].filter(Boolean);
       people.forEach((person) => {
         if (
           person.fullName.toLowerCase().includes(q) ||
@@ -122,15 +147,14 @@ export const lyceumApi = {
         ) {
           results.push({
             title: person.fullName,
-            snippet: `${person.position} — Педагогічний колектив`,
+            snippet: `${person.position} — ${data.staff.title}`,
             path: '/teaching-staff',
           });
         }
       });
     }
 
-    // Пошук по атестації
-    pagesData.certification2026?.teachers?.forEach((t) => {
+    data.certification2026?.teachers?.forEach((t) => {
       if (
         t.fullName.toLowerCase().includes(q) ||
         t.position.toLowerCase().includes(q) ||
@@ -138,23 +162,9 @@ export const lyceumApi = {
       ) {
         results.push({
           title: t.fullName,
-          snippet: `${t.position} — Атестація педпрацівників 2026 р.`,
+          snippet: `${t.position} — ${data.certification2026.title}`,
           path: '/certification-2026',
         });
-      }
-    });
-
-    const staticPages = [
-      { title: 'Про Ліцей', snippet: 'Інформація про Білоцерківський корпоративний ліцей родини Шрайбер', path: '/about' },
-      { title: 'Освітній процес', snippet: 'Організація навчання, накази та документи', path: '/education' },
-      { title: 'Педагогічний колектив', snippet: 'Директор та викладачі ліцею', path: '/teaching-staff' },
-      { title: 'Контакти', snippet: `${siteConfig.contacts.address}, ${siteConfig.contacts.phone}`, path: '/contacts' },
-      { title: 'Атестація педпрацівників 2026 р.', snippet: pagesData.certification2026.subtitle, path: '/certification-2026' },
-    ];
-
-    staticPages.forEach((p) => {
-      if (p.title.toLowerCase().includes(q) || p.snippet.toLowerCase().includes(q)) {
-        results.push(p);
       }
     });
 
