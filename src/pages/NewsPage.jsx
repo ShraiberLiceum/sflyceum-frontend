@@ -11,29 +11,36 @@ import {
 } from 'lucide-react';
 import { lyceumApi } from '../services/api';
 import { useLanguage } from '../context/LanguageContext';
+import { BASE_NEWS } from '../data/newsData';
 
 export function NewsPage({ config }) {
-  const [posts, setPosts] = useState([]);
+  const { lang, t } = useLanguage();
+  const [posts, setPosts] = useState(() => BASE_NEWS[lang] || BASE_NEWS.uk);
   const [activeTag, setActiveTag] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedPost, setSelectedPost] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const { lang, t } = useLanguage();
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    setLoading(true);
     setActiveTag('all');
     setSearchQuery('');
+    setPosts(BASE_NEWS[lang] || BASE_NEWS.uk);
+
+    let active = true;
     lyceumApi
       .getNews(lang)
       .then((data) => {
-        setPosts(Array.isArray(data) ? data : []);
+        if (active && Array.isArray(data) && data.length > 0) {
+          setPosts(data);
+        }
       })
       .catch((err) => {
         console.error('[NewsPage] Failed to load news:', err);
-        setPosts([]);
-      })
-      .finally(() => setLoading(false));
+      });
+
+    return () => {
+      active = false;
+    };
   }, [lang]);
 
   useEffect(() => {

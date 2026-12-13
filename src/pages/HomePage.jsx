@@ -18,10 +18,13 @@ import { BASE_NEWS } from '../data/newsData';
 export function HomePage({ config }) {
   const { lang, t } = useLanguage();
   const [selectedPost, setSelectedPost] = useState(null);
-  const [posts, setPosts] = useState(BASE_NEWS[lang] || BASE_NEWS.uk);
+  const [posts, setPosts] = useState(() => (BASE_NEWS[lang] || BASE_NEWS.uk).slice(0, 3));
 
   useEffect(() => {
     let active = true;
+    const initialForLang = (BASE_NEWS[lang] || BASE_NEWS.uk).slice(0, 3);
+    setPosts(initialForLang);
+
     lyceumApi.getNews(lang).then((data) => {
       if (active && Array.isArray(data) && data.length > 0) {
         setPosts(data.slice(0, 3));

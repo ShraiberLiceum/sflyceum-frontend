@@ -475,7 +475,7 @@ export const adminStore = {
   // === SETTINGS & AI ===
   getSettings: () => {
     return loadFromStorage(STORAGE_KEYS.SETTINGS, {
-      geminiApiKey: import.meta.env.VITE_GEMINI_API_KEY || 'AQ.Ab8RN6Kn_ZAsfbp2iKxUdUajQBzfun0uKyFXTc8yAaiQNDnbjg',
+      geminiApiKey: import.meta.env.VITE_GEMINI_API_KEY || '',
     });
   },
   saveSettings: (settings) => {
@@ -486,7 +486,7 @@ export const adminStore = {
   },
   getGeminiApiKey: () => {
     const settings = adminStore.getSettings();
-    return settings.geminiApiKey || import.meta.env.VITE_GEMINI_API_KEY || 'AQ.Ab8RN6Kn_ZAsfbp2iKxUdUajQBzfun0uKyFXTc8yAaiQNDnbjg';
+    return settings.geminiApiKey || import.meta.env.VITE_GEMINI_API_KEY || '';
   },
 
   // Reset to original json

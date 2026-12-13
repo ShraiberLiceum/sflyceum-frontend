@@ -32,6 +32,7 @@ import {
 } from 'lucide-react';
 import { adminStore } from '../services/adminStore';
 import { lyceumApi } from '../services/api';
+import { BASE_NEWS } from '../data/newsData';
 import { 
   autoTranslateNews, 
   autoTranslateTeacherProfile, 
@@ -413,6 +414,13 @@ export function AdminPage() {
   };
 
   const handleEditNews = (n) => {
+    const baseEn = Array.isArray(BASE_NEWS?.en)
+      ? BASE_NEWS.en.find((b) => String(b.id) === String(n.id))
+      : null;
+    const baseHe = Array.isArray(BASE_NEWS?.he)
+      ? BASE_NEWS.he.find((b) => String(b.id) === String(n.id))
+      : null;
+
     setNewsForm({
       id: n.id,
       title: n.title || '',
@@ -426,21 +434,25 @@ export function AdminPage() {
       url: n.url || '',
       translations: {
         en: {
-          title: n.translations?.en?.title || '',
-          tag: n.translations?.en?.tag || '',
-          date: n.translations?.en?.date || 'Recently on Facebook',
-          excerpt: n.translations?.en?.excerpt || '',
+          title: n.translations?.en?.title || baseEn?.title || '',
+          tag: n.translations?.en?.tag || baseEn?.tag || '',
+          date: n.translations?.en?.date || baseEn?.date || 'Recently on Facebook',
+          excerpt: n.translations?.en?.excerpt || baseEn?.excerpt || '',
           paragraphsText: Array.isArray(n.translations?.en?.paragraphs)
             ? n.translations.en.paragraphs.join('\n\n')
+            : baseEn?.paragraphs
+            ? baseEn.paragraphs.join('\n\n')
             : (n.translations?.en?.excerpt || ''),
         },
         he: {
-          title: n.translations?.he?.title || '',
-          tag: n.translations?.he?.tag || '',
-          date: n.translations?.he?.date || 'לאחרונה בפייסבוק',
-          excerpt: n.translations?.he?.excerpt || '',
+          title: n.translations?.he?.title || baseHe?.title || '',
+          tag: n.translations?.he?.tag || baseHe?.tag || '',
+          date: n.translations?.he?.date || baseHe?.date || 'לאחרונה בפייסבוק',
+          excerpt: n.translations?.he?.excerpt || baseHe?.excerpt || '',
           paragraphsText: Array.isArray(n.translations?.he?.paragraphs)
             ? n.translations.he.paragraphs.join('\n\n')
+            : baseHe?.paragraphs
+            ? baseHe.paragraphs.join('\n\n')
             : (n.translations?.he?.excerpt || ''),
         },
       },
