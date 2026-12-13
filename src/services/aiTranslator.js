@@ -364,3 +364,86 @@ export async function autoTranslateTeacherProfile(sourceFields, targetLangs = ['
 
   return results;
 }
+
+export async function autoTranslateEducationSection(section, targetLangs = ['en', 'he']) {
+  const results = {};
+  const geminiKey = adminStore?.getGeminiApiKey?.() || '';
+
+  for (const lang of targetLangs) {
+    const langNames = { en: 'English', he: 'Hebrew (עברית)' };
+    const targetLangName = langNames[lang] || lang;
+    let translated = null;
+
+    if (geminiKey) {
+      try {
+        const prompt = `You are an expert translator for an international academic lyceum website.
+Translate this curriculum / study materials section into ${targetLangName}:
+- Title: ${section.title || ''}
+- Description: ${section.description || ''}
+
+Output ONLY valid JSON:
+{
+  "title": "Translated section title",
+  "description": "Translated section description"
+}`;
+        for (const model of GEMINI_MODELS) {
+          try {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(geminiKey.trim())}`;
+            const res = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: prompt }] }],
+                generationConfig: { temperature: 0.2, responseMimeType: 'application/json' }
+              })
+            });
+            if (res.ok) {
+              const data = await res.json();
+              const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+              if (rawText) {
+                const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+                const parsed = JSON.parse(cleaned);
+                translated = {
+                  title: parsed.title || '',
+                  description: parsed.description || '',
+                };
+                break;
+              }
+            }
+          } catch (mErr) {
+            console.warn(`[aiTranslator] Education section translation model ${model} error:`, mErr);
+          }
+        }
+      } catch (err) {
+        console.warn(`[aiTranslator] Education section Gemini translation error:`, err);
+      }
+    }
+
+    if (!translated || !translated.title) {
+      const [title, description] = await Promise.all([
+        translateText(section.title, 'uk', lang),
+        translateText(section.description, 'uk', lang),
+      ]);
+      translated = {
+        title: title || section.title || '',
+        description: description || section.description || '',
+      };
+    }
+
+    results[lang] = translated;
+  }
+
+  return results;
+}
+
+export async function autoTranslateAttachment(attachment, targetLangs = ['en', 'he']) {
+  const results = {};
+  for (const lang of targetLangs) {
+    const title = await translateText(attachment.title, 'uk', lang);
+    results[lang] = {
+      title: title || attachment.title || '',
+      size: attachment.size || '',
+    };
+  }
+  return results;
+}

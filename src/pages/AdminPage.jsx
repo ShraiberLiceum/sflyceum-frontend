@@ -31,7 +31,13 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { adminStore } from '../services/adminStore';
-import { autoTranslateNews } from '../services/aiTranslator';
+import { lyceumApi } from '../services/api';
+import { 
+  autoTranslateNews, 
+  autoTranslateTeacherProfile, 
+  autoTranslateEducationSection, 
+  autoTranslateAttachment 
+} from '../services/aiTranslator';
 
 const CATEGORIES = [
   { id: 'languages', label: 'Мови та література' },
@@ -140,7 +146,7 @@ export function AdminPage() {
   const handleSaveAiSettings = (e) => {
     if (e) e.preventDefault();
     adminStore.saveSettings({ geminiApiKey: geminiApiKeyInput.trim() });
-    showToast('Налаштування Google Gemini AI успішно збережено!');
+    showToast('Налаштування AI успішно збережено!');
     setShowAiSettingsModal(false);
   };
 
@@ -311,24 +317,52 @@ export function AdminPage() {
     };
   };
 
-  const handleSaveNews = (e) => {
+  const handleSaveNews = async (e) => {
     e.preventDefault();
     if (!newsForm.title.trim()) {
       alert('Вкажіть заголовок новини (українською мовою)');
       return;
     }
 
+    let enTitle = newsForm.translations?.en?.title?.trim() || '';
+    let enExcerpt = newsForm.translations?.en?.excerpt?.trim() || '';
+    let heTitle = newsForm.translations?.he?.title?.trim() || '';
+    let heExcerpt = newsForm.translations?.he?.excerpt?.trim() || '';
+
+    let activeTranslations = { ...(newsForm.translations || {}) };
+
+    const missingLangs = [];
+    if (!enTitle && !enExcerpt) missingLangs.push('en');
+    if (!heTitle && !heExcerpt) missingLangs.push('he');
+
+    if (missingLangs.length > 0) {
+      setIsTranslating(true);
+      try {
+        const autoTrans = await autoTranslateNews(newsForm, missingLangs);
+        if (autoTrans.en && missingLangs.includes('en')) {
+          activeTranslations.en = { ...activeTranslations.en, ...autoTrans.en };
+        }
+        if (autoTrans.he && missingLangs.includes('he')) {
+          activeTranslations.he = { ...activeTranslations.he, ...autoTrans.he };
+        }
+      } catch (err) {
+        console.warn('[AdminPage] Auto-translation on submit fallback:', err);
+      } finally {
+        setIsTranslating(false);
+      }
+    }
+
     const paragraphs = newsForm.paragraphsText
       ? newsForm.paragraphsText.split('\n').map((p) => p.trim()).filter(Boolean)
       : [newsForm.excerpt || newsForm.title];
 
-    const enParagraphs = newsForm.translations?.en?.paragraphsText
-      ? newsForm.translations.en.paragraphsText.split('\n').map((p) => p.trim()).filter(Boolean)
-      : (newsForm.translations?.en?.excerpt ? [newsForm.translations.en.excerpt] : []);
+    const enParagraphs = activeTranslations?.en?.paragraphsText
+      ? activeTranslations.en.paragraphsText.split('\n').map((p) => p.trim()).filter(Boolean)
+      : (activeTranslations?.en?.excerpt ? [activeTranslations.en.excerpt] : []);
 
-    const heParagraphs = newsForm.translations?.he?.paragraphsText
-      ? newsForm.translations.he.paragraphsText.split('\n').map((p) => p.trim()).filter(Boolean)
-      : (newsForm.translations?.he?.excerpt ? [newsForm.translations.he.excerpt] : []);
+    const heParagraphs = activeTranslations?.he?.paragraphsText
+      ? activeTranslations.he.paragraphsText.split('\n').map((p) => p.trim()).filter(Boolean)
+      : (activeTranslations?.he?.excerpt ? [activeTranslations.he.excerpt] : []);
 
     const item = {
       ...newsForm,
@@ -339,23 +373,23 @@ export function AdminPage() {
         'https://placehold.co/800x520/402872/FFFFFF?text=%D0%9D%D0%BE%D0%B2%D0%B8%D0%BD%D0%B0+%D0%9B%D1%96%D1%86%D0%B5%D1%8E',
       translations: {
         en: {
-          title: newsForm.translations?.en?.title || '',
-          tag: newsForm.translations?.en?.tag || '',
-          date: newsForm.translations?.en?.date || 'Recently on Facebook',
-          excerpt: newsForm.translations?.en?.excerpt || enParagraphs[0] || '',
-          paragraphs: enParagraphs,
+          title: activeTranslations?.en?.title || newsForm.title,
+          tag: activeTranslations?.en?.tag || newsForm.tag,
+          date: activeTranslations?.en?.date || 'Recently on Facebook',
+          excerpt: activeTranslations?.en?.excerpt || enParagraphs[0] || newsForm.excerpt,
+          paragraphs: enParagraphs.length > 0 ? enParagraphs : paragraphs,
         },
         he: {
-          title: newsForm.translations?.he?.title || '',
-          tag: newsForm.translations?.he?.tag || '',
-          date: newsForm.translations?.he?.date || 'לאחרונה בפייסבוק',
-          excerpt: newsForm.translations?.he?.excerpt || heParagraphs[0] || '',
-          paragraphs: heParagraphs,
+          title: activeTranslations?.he?.title || newsForm.title,
+          tag: activeTranslations?.he?.tag || newsForm.tag,
+          date: activeTranslations?.he?.date || 'לאחרונה בפייסבוק',
+          excerpt: activeTranslations?.he?.excerpt || heParagraphs[0] || newsForm.excerpt,
+          paragraphs: heParagraphs.length > 0 ? heParagraphs : paragraphs,
         },
       },
     };
 
-    adminStore.saveNewsItem(item);
+    await lyceumApi.saveNewsItem(item);
     refreshAll();
     setIsEditingNews(false);
     setNewsForm({
@@ -375,7 +409,7 @@ export function AdminPage() {
       },
     });
     setNewsLangTab('uk');
-    showToast('Новину успішно збережено!');
+    showToast('Новину успішно збережено з перекладами!');
   };
 
   const handleEditNews = (n) => {
@@ -416,50 +450,78 @@ export function AdminPage() {
     window.scrollTo({ top: 300, behavior: 'smooth' });
   };
 
-  const handleDeleteNews = (id) => {
+  const handleDeleteNews = async (id) => {
     if (confirm('Видалити цю новину?')) {
-      adminStore.deleteNewsItem(id);
+      await lyceumApi.deleteNewsItem(id);
       refreshAll();
       showToast('Новину видалено.');
     }
   };
 
   // --- TEACHER / INVITE HANDLERS ---
-  const handleSendInvite = (e) => {
+  const handleSendInvite = async (e) => {
     e.preventDefault();
     if (!inviteEmail.trim()) {
       alert('Вкажіть email вчителя');
       return;
     }
-    const inv = adminStore.createInvite(inviteEmail, inviteTeacherName);
+    const res = await lyceumApi.createInvite(inviteEmail, inviteTeacherName);
+    const token = res?.invite?.token || 'token';
     setInviteEmail('');
     setInviteTeacherName('');
     refreshAll();
-    handleCopyInviteLink(inv.token);
+    handleCopyInviteLink(token);
   };
 
-  const handleDeleteInvite = (id) => {
+  const handleDeleteInvite = async (id) => {
     if (confirm('Видалити це запрошення?')) {
-      adminStore.deleteInvite(id);
+      await lyceumApi.deleteInvite(id);
       refreshAll();
       showToast('Запрошення видалено.');
     }
   };
 
-  const handleSaveManualTeacher = (e) => {
+  const handleSaveManualTeacher = async (e) => {
     e.preventDefault();
     if (!teacherForm.fullName.trim() || !teacherForm.position.trim()) {
       alert('Заповніть ПІБ та посаду');
       return;
     }
 
+    let activeTranslations = { ...(teacherForm.translations || {}) };
+    const missingLangs = [];
+    if (!activeTranslations.en?.fullName && !activeTranslations.en?.position) missingLangs.push('en');
+    if (!activeTranslations.he?.fullName && !activeTranslations.he?.position) missingLangs.push('he');
+
+    if (missingLangs.length > 0) {
+      try {
+        const autoTrans = await autoTranslateTeacherProfile(teacherForm, missingLangs);
+        if (autoTrans.en && missingLangs.includes('en')) {
+          activeTranslations.en = { ...activeTranslations.en, ...autoTrans.en };
+        }
+        if (autoTrans.he && missingLangs.includes('he')) {
+          activeTranslations.he = { ...activeTranslations.he, ...autoTrans.he };
+        }
+      } catch (err) {
+        console.warn('[AdminPage] Auto-translate teacher on submit fallback:', err);
+      }
+    }
+
     const tags = teacherForm.tagsString
       ? teacherForm.tagsString.split(',').map(t => t.trim()).filter(Boolean)
       : [teacherForm.position.trim()];
 
+    const enTags = activeTranslations.en?.tagsString
+      ? activeTranslations.en.tagsString.split(',').map(t => t.trim()).filter(Boolean)
+      : (activeTranslations.en?.tags || tags);
+
+    const heTags = activeTranslations.he?.tagsString
+      ? activeTranslations.he.tagsString.split(',').map(t => t.trim()).filter(Boolean)
+      : (activeTranslations.he?.tags || tags);
+
     const isEdit = !!teacherForm.id;
 
-    adminStore.saveTeacher({
+    await lyceumApi.saveTeacher({
       ...teacherForm,
       fullName: teacherForm.fullName.trim(),
       email: teacherForm.email?.trim() || '',
@@ -471,12 +533,34 @@ export function AdminPage() {
       bio: teacherForm.bio?.trim() || '',
       tags,
       attestation2026: !!teacherForm.attestation2026,
-      photo: teacherForm.photo?.trim() || `https://placehold.co/600x750/402872/FFFFFF?text=${encodeURIComponent(teacherForm.fullName.split(' ')[0] || 'Teacher')}`
+      photo: teacherForm.photo?.trim() || `https://placehold.co/600x750/402872/FFFFFF?text=${encodeURIComponent(teacherForm.fullName.split(' ')[0] || 'Teacher')}`,
+      translations: {
+        en: {
+          fullName: activeTranslations.en?.fullName || teacherForm.fullName.trim(),
+          position: activeTranslations.en?.position || teacherForm.position.trim(),
+          badge: activeTranslations.en?.badge || teacherForm.badge?.trim() || 'Lyceum Educator',
+          qualification: activeTranslations.en?.qualification || teacherForm.qualification?.trim() || '',
+          quote: activeTranslations.en?.quote || teacherForm.quote?.trim() || '',
+          bio: activeTranslations.en?.bio || teacherForm.bio?.trim() || '',
+          tags: enTags,
+          tagsString: activeTranslations.en?.tagsString || teacherForm.tagsString,
+        },
+        he: {
+          fullName: activeTranslations.he?.fullName || teacherForm.fullName.trim(),
+          position: activeTranslations.he?.position || teacherForm.position.trim(),
+          badge: activeTranslations.he?.badge || teacherForm.badge?.trim() || 'מחנך בליציאום',
+          qualification: activeTranslations.he?.qualification || teacherForm.qualification?.trim() || '',
+          quote: activeTranslations.he?.quote || teacherForm.quote?.trim() || '',
+          bio: activeTranslations.he?.bio || teacherForm.bio?.trim() || '',
+          tags: heTags,
+          tagsString: activeTranslations.he?.tagsString || teacherForm.tagsString,
+        }
+      }
     });
 
     refreshAll();
     handleCancelTeacherForm();
-    showToast(isEdit ? 'Дані викладача успішно оновлено!' : 'Викладача додано до колективу!');
+    showToast(isEdit ? 'Дані викладача успішно оновлено!' : 'Викладача додано до колективу (з автоперекладом EN/HE)!');
   };
 
   const handleEditTeacher = (teacher) => {
@@ -492,7 +576,8 @@ export function AdminPage() {
       bio: teacher.bio || '',
       tagsString: Array.isArray(teacher.tags) ? teacher.tags.join(', ') : (teacher.tags || ''),
       photo: teacher.photo || '',
-      attestation2026: !!teacher.attestation2026
+      attestation2026: !!teacher.attestation2026,
+      translations: teacher.translations || { en: {}, he: {} }
     });
     setShowManualTeacherForm(true);
     setTimeout(() => {
@@ -517,54 +602,76 @@ export function AdminPage() {
       bio: '',
       tagsString: '',
       photo: '',
-      attestation2026: false
+      attestation2026: false,
+      translations: { en: {}, he: {} }
     });
   };
 
-  const handleDeleteTeacher = (id) => {
+  const handleDeleteTeacher = async (id) => {
     if (confirm('Видалити цього вчителя з колективу?')) {
       if (teacherForm.id === id) {
         handleCancelTeacherForm();
       }
-      adminStore.deleteTeacher(id);
+      await lyceumApi.deleteTeacher(id);
       refreshAll();
       showToast('Вчителя видалено.');
     }
   };
 
   // --- EDUCATION HANDLERS ---
-  const handleAddSection = (e) => {
+  const handleAddSection = async (e) => {
     e.preventDefault();
     if (!sectionForm.title.trim()) return;
-    adminStore.saveEducationSection(sectionForm);
+
+    let translations = { en: { title: '', description: '' }, he: { title: '', description: '' } };
+    try {
+      translations = await autoTranslateEducationSection(sectionForm, ['en', 'he']);
+    } catch (err) {
+      console.warn('[AdminPage] Auto-translate section error:', err);
+    }
+
+    await lyceumApi.saveEducationSection({
+      ...sectionForm,
+      translations,
+    });
     setSectionForm({ title: '', description: '' });
     setShowAddSection(false);
     refreshAll();
-    showToast('Розділ освітнього процесу додано!');
+    showToast('Розділ освітнього процесу додано (з автоперекладом EN & HE)!');
   };
 
-  const handleDeleteSection = (secId) => {
+  const handleDeleteSection = async (secId) => {
     if (confirm('Видалити цей розділ і всі його вкладення?')) {
-      adminStore.deleteEducationSection(secId);
+      await lyceumApi.deleteEducationSection(secId);
       refreshAll();
       showToast('Розділ видалено.');
     }
   };
 
-  const handleAddAttachment = (e) => {
+  const handleAddAttachment = async (e) => {
     e.preventDefault();
     if (!attachmentForm.title.trim() || !selectedSectionForAttachment) return;
 
-    adminStore.addAttachmentToSection(selectedSectionForAttachment, attachmentForm);
+    let translations = { en: { title: '' }, he: { title: '' } };
+    try {
+      translations = await autoTranslateAttachment(attachmentForm, ['en', 'he']);
+    } catch (err) {
+      console.warn('[AdminPage] Auto-translate attachment error:', err);
+    }
+
+    await lyceumApi.addEducationAttachment(selectedSectionForAttachment, {
+      ...attachmentForm,
+      translations,
+    });
     setAttachmentForm({ title: '', type: 'pdf', size: '1.2 MB', url: '' });
     setSelectedSectionForAttachment(null);
     refreshAll();
-    showToast('Матеріал/документ додано до розділу!');
+    showToast('Матеріал/документ додано до розділу (з автоперекладом EN & HE)!');
   };
 
-  const handleDeleteAttachment = (secId, attId) => {
+  const handleDeleteAttachment = async (secId, attId) => {
     if (confirm('Видалити цей файл/посилання?')) {
-      adminStore.deleteAttachment(secId, attId);
+      await lyceumApi.deleteEducationAttachment(secId, attId);
       refreshAll();
       showToast('Вкладення видалено.');
     }
@@ -609,10 +716,10 @@ export function AdminPage() {
             <button
               onClick={() => setShowAiSettingsModal(true)}
               className="btn-outline text-xs flex items-center gap-1.5 border-purple-200 hover:border-purple-300 text-purple-900 bg-purple-50/50"
-              title="Налаштування API ключа Google Gemini AI"
+              title="Налаштування API ключа AI-перекладача"
             >
               <Sparkles className="w-3.5 h-3.5 text-[#FA6B03]" />
-              <span>Gemini AI {geminiApiKeyInput ? '(Підключено)' : '(Налаштувати)'}</span>
+              <span>AI-перекладач {geminiApiKeyInput ? '(Підключено)' : '(Налаштувати)'}</span>
             </button>
 
             <button
@@ -2201,7 +2308,7 @@ export function AdminPage() {
         </div>
       )}
 
-      {/* GEMINI AI SETTINGS MODAL */}
+      {/* AI SETTINGS MODAL */}
       {showAiSettingsModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-in fade-in">
           <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 relative">
@@ -2211,7 +2318,7 @@ export function AdminPage() {
                   <Sparkles className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-slate-900">Налаштування Google Gemini AI</h3>
+                  <h3 className="font-bold text-slate-900">Налаштування AI-перекладача</h3>
                   <p className="text-xs text-slate-500">Автоматичний мультиязичний переклад публікацій</p>
                 </div>
               </div>
@@ -2226,7 +2333,7 @@ export function AdminPage() {
             <form onSubmit={handleSaveAiSettings} className="space-y-4 mt-4">
               <div>
                 <label className="form-label flex items-center justify-between">
-                  <span>Google Gemini API Key</span>
+                  <span>AI API Key / Токен</span>
                   <a
                     href="https://aistudio.google.com/app/apikey"
                     target="_blank"
@@ -2240,7 +2347,7 @@ export function AdminPage() {
                 <div className="relative">
                   <input
                     type="password"
-                    placeholder="Введіть або вставте ваш Gemini API Key (напр. AIzaSy... або AQ....)"
+                    placeholder="Введіть або вставте ваш API Key (напр. AIzaSy... або AQ....)"
                     value={geminiApiKeyInput}
                     onChange={(e) => setGeminiApiKeyInput(e.target.value)}
                     className="form-input font-mono text-xs pr-10"
@@ -2250,7 +2357,7 @@ export function AdminPage() {
                   </div>
                 </div>
                 <p className="text-[11px] text-slate-500 mt-1.5 leading-relaxed">
-                  Ключ використовується моделлю <strong>Gemini 1.5/2.0 Flash</strong> для контекстного перекладу на англійську (EN) та іврит (HE). Якщо ключ не вказано або вичерпано ліміт, система автоматично перемикається на швидкий резервний переклад Google Translate.
+                  Ключ використовується мовною моделлю для автоматичного контекстного перекладу на англійську (EN) та іврит (HE). Якщо ключ не вказано або вичерпано ліміт, система автоматично перемикається на швидкий резервний переклад.
                 </p>
               </div>
 
@@ -2260,8 +2367,8 @@ export function AdminPage() {
                   <div className="font-semibold text-slate-900">Статус інтеграції</div>
                   <div className="text-slate-600 text-[11px]">
                     {geminiApiKeyInput
-                      ? 'Ключ збережено в системі. Запити надсилаються до Google Gemini API з контекстом ліцею.'
-                      : 'Працює резервний режим (Google Translate).'}
+                      ? 'Ключ збережено в системі. Запити надсилаються до AI-моделі з контекстом ліцею.'
+                      : 'Працює резервний режим швидкого перекладу.'}
                   </div>
                 </div>
               </div>

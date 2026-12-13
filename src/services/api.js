@@ -11,15 +11,23 @@ function getLangData(lang = 'uk') {
   return pagesData[lang] || pagesData.uk;
 }
 
-async function request(endpoint, fallbackData) {
+async function request(endpoint, fallbackData, options = {}) {
   if (DATA_SOURCE === 'api' && API_BASE_URL) {
-    const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-      headers: { 'Content-Type': 'application/json' },
-    });
-    if (!response.ok) {
-      throw new Error(`API Error: ${response.status}`);
+    try {
+      const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+        headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+        ...options,
+      });
+      if (!response.ok) {
+        throw new Error(`API Error: ${response.status}`);
+      }
+      return response.json();
+    } catch (err) {
+      console.warn(`[lyceumApi] Request to ${endpoint} failed, using local fallback stub:`, err);
     }
-    return response.json();
+  }
+  if (options.method && options.method !== 'GET') {
+    await new Promise((r) => setTimeout(r, 200));
   }
   return Promise.resolve(fallbackData);
 }
@@ -47,12 +55,13 @@ export const lyceumApi = {
 
   getPageContent: (slug, lang = 'uk') => {
     if (slug === 'education') {
-      const edu = adminStore.getEducationData();
-      return Promise.resolve(edu);
+      const edu = adminStore.getEducationData(lang);
+      return request(`/pages/education?lang=${lang}`, edu);
     }
     return request(`/pages/${slug}?lang=${lang}`, getLangData(lang).placeholders?.[slug] || null);
   },
 
+  // === ARTICLES / NEWS STUBS ===
   getNews: (lang = 'uk') => {
     const defaultNews = BASE_NEWS[lang] || BASE_NEWS.uk;
     const storedNews = adminStore.getStoredNews();
@@ -62,6 +71,22 @@ export const lyceumApi = {
     return request(`/news?lang=${lang}`, defaultNews);
   },
 
+  saveNewsItem: async (newsItem) => {
+    const updatedList = adminStore.saveNewsItem(newsItem);
+    return request('/news', { success: true, item: newsItem, list: updatedList }, {
+      method: 'POST',
+      body: JSON.stringify(newsItem),
+    });
+  },
+
+  deleteNewsItem: async (id) => {
+    const updatedList = adminStore.deleteNewsItem(id);
+    return request(`/news/${id}`, { success: true, id, list: updatedList }, {
+      method: 'DELETE',
+    });
+  },
+
+  // === STAFF / TEACHERS STUBS ===
   getStaff: (lang = 'uk') => {
     const baseStaff = getLangData(lang).staff;
     const storedStaff = adminStore.getStaffData();
@@ -82,6 +107,102 @@ export const lyceumApi = {
     }
 
     return request(`/staff?lang=${lang}`, baseStaff);
+  },
+
+  saveTeacher: async (teacherData) => {
+    const updatedStaff = adminStore.saveTeacher(teacherData);
+    return request('/staff', { success: true, teacher: teacherData, staff: updatedStaff }, {
+      method: 'POST',
+      body: JSON.stringify(teacherData),
+    });
+  },
+
+  deleteTeacher: async (id) => {
+    const updatedStaff = adminStore.deleteTeacher(id);
+    return request(`/staff/${id}`, { success: true, id, staff: updatedStaff }, {
+      method: 'DELETE',
+    });
+  },
+
+  // === ONBOARDING & INVITES STUBS ===
+  getInvites: async () => {
+    return request('/invites', adminStore.getInvites());
+  },
+
+  createInvite: async (email, fullName = '') => {
+    const invite = adminStore.createInvite(email, fullName);
+    return request('/invites', { success: true, invite }, {
+      method: 'POST',
+      body: JSON.stringify({ email, fullName }),
+    });
+  },
+
+  getInviteByToken: async (token) => {
+    const invite = adminStore.getInviteByToken(token);
+    return request(`/invites/${token}`, invite);
+  },
+
+  completeTeacherOnboarding: async (token, teacherData) => {
+    const result = adminStore.completeInvite(token, teacherData);
+    return request('/onboarding/complete', { success: true, ...result }, {
+      method: 'POST',
+      body: JSON.stringify({ token, teacherData }),
+    });
+  },
+
+  deleteInvite: async (id) => {
+    const list = adminStore.deleteInvite(id);
+    return request(`/invites/${id}`, { success: true, list }, {
+      method: 'DELETE',
+    });
+  },
+
+  // === EDUCATION / STUDY MATERIALS STUBS ===
+  getEducationData: async (lang = 'uk') => {
+    const edu = adminStore.getEducationData(lang);
+    return request(`/education?lang=${lang}`, edu);
+  },
+
+  saveEducationSection: async (section) => {
+    const updatedData = adminStore.saveEducationSection(section);
+    return request('/education/sections', { success: true, section, data: updatedData }, {
+      method: 'POST',
+      body: JSON.stringify(section),
+    });
+  },
+
+  deleteEducationSection: async (sectionId) => {
+    const updatedData = adminStore.deleteEducationSection(sectionId);
+    return request(`/education/sections/${sectionId}`, { success: true, sectionId, data: updatedData }, {
+      method: 'DELETE',
+    });
+  },
+
+  addEducationAttachment: async (sectionId, attachment) => {
+    const updatedData = adminStore.addAttachmentToSection(sectionId, attachment);
+    return request(`/education/sections/${sectionId}/attachments`, { success: true, attachment, data: updatedData }, {
+      method: 'POST',
+      body: JSON.stringify(attachment),
+    });
+  },
+
+  deleteEducationAttachment: async (sectionId, attachmentId) => {
+    const updatedData = adminStore.deleteAttachment(sectionId, attachmentId);
+    return request(`/education/sections/${sectionId}/attachments/${attachmentId}`, { success: true, attachmentId, data: updatedData }, {
+      method: 'DELETE',
+    });
+  },
+
+  // === FILE UPLOAD STUB ===
+  uploadFile: async (file) => {
+    await new Promise((r) => setTimeout(r, 400));
+    console.info('[Mock API] File uploaded:', file.name, file.size);
+    return {
+      success: true,
+      url: URL.createObjectURL(file),
+      name: file.name,
+      size: `${(file.size / (1024 * 1024)).toFixed(1)} MB`,
+    };
   },
 
   getLatestFacebookPosts: async (lang = 'uk') => {

@@ -44,11 +44,31 @@ function getInitialEducation() {
   return {
     title: 'Освітній процес',
     subtitle: 'Організація навчального простору, навчальні плани, розклад та освітні матеріали ліцею.',
+    translations: {
+      en: {
+        title: 'Educational Process',
+        subtitle: 'Organization of the learning environment, curricula, schedules, and lyceum educational resources.'
+      },
+      he: {
+        title: 'תהליך הלימודים',
+        subtitle: 'ארגון המרחב הלימודי, תוכניות לימודים, מערכת שעות וחומרי למידה של הליציאום.'
+      }
+    },
     sections: [
       {
         id: 'sec-1',
         title: 'Нормативні документи та регламент',
         description: 'Офіційні накази, положення про внутрішню систему забезпечення якості освіти та правила зарахування.',
+        translations: {
+          en: {
+            title: 'Regulatory Documents and Policies',
+            description: 'Official orders, internal educational quality assurance regulations, and enrollment rules.'
+          },
+          he: {
+            title: 'מסמכים רגולטוריים ותקנון',
+            description: 'צווים רשמיים, תקנות אבטחת איכות חינוכית פנימית וכללי הרשמה.'
+          }
+        },
         attachments: [
           {
             id: 'att-1',
@@ -56,7 +76,11 @@ function getInitialEducation() {
             type: 'pdf',
             size: '1.2 MB',
             date: '2026-05-15',
-            url: 'https://sflyceum.com/wp-content/uploads/pdf/1class_sflyceum.PDF'
+            url: 'https://sflyceum.com/wp-content/uploads/pdf/1class_sflyceum.PDF',
+            translations: {
+              en: { title: '1st Grade Enrollment Order 2026/2027' },
+              he: { title: 'צו הרשמה לכיתה א׳ 2026/2027' }
+            }
           },
           {
             id: 'att-2',
@@ -64,7 +88,11 @@ function getInitialEducation() {
             type: 'pdf',
             size: '850 KB',
             date: '2026-09-01',
-            url: 'https://sflyceum.com/wp-content/uploads/pdf/Charter_SFL.pdf'
+            url: 'https://sflyceum.com/wp-content/uploads/pdf/Charter_SFL.pdf',
+            translations: {
+              en: { title: 'Academic Integrity Policy' },
+              he: { title: 'תקנון טוהר המידות האקדמי' }
+            }
           }
         ]
       },
@@ -72,6 +100,16 @@ function getInitialEducation() {
         id: 'sec-2',
         title: 'Навчальні програми та розклад',
         description: 'Розклад дзвінків, навчальні плани за галузями та графік консультацій викладачів.',
+        translations: {
+          en: {
+            title: 'Curricula and Schedules',
+            description: 'Bell schedule, subject curricula, and teacher consultation hours.'
+          },
+          he: {
+            title: 'תוכניות לימודים ומערכת שעות',
+            description: 'לוח צלצולים, תוכניות לימודים ומערך ייעוץ פדגוגי.'
+          }
+        },
         attachments: [
           {
             id: 'att-3',
@@ -79,7 +117,11 @@ function getInitialEducation() {
             type: 'doc',
             size: '540 KB',
             date: '2026-09-02',
-            url: '#'
+            url: '#',
+            translations: {
+              en: { title: 'Semester I Class Schedule 2026/2027' },
+              he: { title: 'מערכת שעות לסמסטר א׳ 2026/2027' }
+            }
           },
           {
             id: 'att-4',
@@ -87,7 +129,11 @@ function getInitialEducation() {
             type: 'link',
             size: 'Веб-посилання',
             date: '2026-09-10',
-            url: 'https://e-twinning.com'
+            url: 'https://e-twinning.com',
+            translations: {
+              en: { title: 'Extracurricular STEM Workshops & Clubs Plan' },
+              he: { title: 'תוכנית סדנאות STEM וחוגי העשרה' }
+            }
           }
         ]
       }
@@ -168,6 +214,42 @@ export function localizeStaffMember(member, lang = 'uk') {
     };
   }
   return member;
+}
+
+export function localizeEducationData(eduData, lang = 'uk') {
+  if (!eduData || lang === 'uk') return eduData;
+  const trans = eduData.translations?.[lang];
+  const localizedTitle = trans?.title || eduData.title;
+  const localizedSubtitle = trans?.subtitle || eduData.subtitle;
+
+  const localizedSections = (eduData.sections || []).map((section) => {
+    const secTrans = section.translations?.[lang];
+    const localizedSecTitle = secTrans?.title || section.title;
+    const localizedSecDesc = secTrans?.description || section.description;
+
+    const localizedAttachments = (section.attachments || []).map((att) => {
+      const attTrans = att.translations?.[lang];
+      return {
+        ...att,
+        title: attTrans?.title || att.title,
+        size: attTrans?.size || att.size,
+      };
+    });
+
+    return {
+      ...section,
+      title: localizedSecTitle,
+      description: localizedSecDesc,
+      attachments: localizedAttachments,
+    };
+  });
+
+  return {
+    ...eduData,
+    title: localizedTitle,
+    subtitle: localizedSubtitle,
+    sections: localizedSections,
+  };
 }
 
 export const adminStore = {
@@ -306,11 +388,15 @@ export const adminStore = {
   },
 
   // === EDUCATION ===
-  getEducationData: () => {
+  getEducationData: (lang = 'uk') => {
+    const data = loadFromStorage(STORAGE_KEYS.EDUCATION, getInitialEducation());
+    return localizeEducationData(data, lang);
+  },
+  getStoredEducationRaw: () => {
     return loadFromStorage(STORAGE_KEYS.EDUCATION, getInitialEducation());
   },
   saveEducationSection: (section) => {
-    const data = adminStore.getEducationData();
+    const data = adminStore.getStoredEducationRaw();
     const sections = [...(data.sections || [])];
     if (section.id) {
       const idx = sections.findIndex(s => s.id === section.id);
@@ -323,7 +409,8 @@ export const adminStore = {
       sections.push({
         ...section,
         id: 'sec-' + Date.now(),
-        attachments: section.attachments || []
+        attachments: section.attachments || [],
+        translations: section.translations || { en: { title: '', description: '' }, he: { title: '', description: '' } }
       });
     }
     data.sections = sections;
@@ -331,27 +418,28 @@ export const adminStore = {
     return data;
   },
   deleteEducationSection: (sectionId) => {
-    const data = adminStore.getEducationData();
+    const data = adminStore.getStoredEducationRaw();
     data.sections = (data.sections || []).filter(s => s.id !== sectionId);
     saveToStorage(STORAGE_KEYS.EDUCATION, data);
     return data;
   },
   addAttachmentToSection: (sectionId, attachment) => {
-    const data = adminStore.getEducationData();
+    const data = adminStore.getStoredEducationRaw();
     const section = (data.sections || []).find(s => s.id === sectionId);
     if (section) {
       if (!section.attachments) section.attachments = [];
       section.attachments.push({
         ...attachment,
         id: 'att-' + Date.now(),
-        date: attachment.date || new Date().toISOString().slice(0, 10)
+        date: attachment.date || new Date().toISOString().slice(0, 10),
+        translations: attachment.translations || { en: { title: '' }, he: { title: '' } }
       });
       saveToStorage(STORAGE_KEYS.EDUCATION, data);
     }
     return data;
   },
   deleteAttachment: (sectionId, attachmentId) => {
-    const data = adminStore.getEducationData();
+    const data = adminStore.getStoredEducationRaw();
     const section = (data.sections || []).find(s => s.id === sectionId);
     if (section && section.attachments) {
       section.attachments = section.attachments.filter(a => a.id !== attachmentId);

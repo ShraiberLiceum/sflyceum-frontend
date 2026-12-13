@@ -25,7 +25,8 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { adminStore } from '../services/adminStore';
-import { autoTranslateTeacherProfile, isGeminiConfigured } from '../services/aiTranslator';
+import { autoTranslateTeacherProfile } from '../services/aiTranslator';
+import { lyceumApi } from '../services/api';
 
 const CATEGORIES = [
   { id: 'languages', label: 'Мови та література' },
@@ -209,23 +210,54 @@ export function TeacherOnboardingPage() {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.fullName.trim() || !formData.position.trim()) {
       alert('Будь ласка, заповніть ваше ім’я та посаду.');
       return;
     }
 
+    let activeTranslations = { ...translations };
+    const missingLangs = [];
+    if (!activeTranslations.en?.fullName && !activeTranslations.en?.position) missingLangs.push('en');
+    if (!activeTranslations.he?.fullName && !activeTranslations.he?.position) missingLangs.push('he');
+
+    if (missingLangs.length > 0) {
+      setIsTranslating(true);
+      try {
+        const autoTrans = await autoTranslateTeacherProfile({
+          fullName: formData.fullName,
+          position: formData.position,
+          badge: formData.badge,
+          qualification: formData.qualification,
+          quote: formData.quote,
+          bio: formData.bio,
+          tagsString: formData.tagsString,
+        }, missingLangs);
+
+        if (autoTrans.en && missingLangs.includes('en')) {
+          activeTranslations.en = { ...activeTranslations.en, ...autoTrans.en };
+        }
+        if (autoTrans.he && missingLangs.includes('he')) {
+          activeTranslations.he = { ...activeTranslations.he, ...autoTrans.he };
+        }
+      } catch (err) {
+        console.warn('[TeacherOnboarding] Auto-translation on submit fallback:', err);
+      } finally {
+        setIsTranslating(false);
+      }
+    }
+
     const tags = formData.tagsString
       ? formData.tagsString.split(',').map(t => t.trim()).filter(Boolean)
       : [formData.position];
 
-    const enTags = translations.en.tagsString
-      ? translations.en.tagsString.split(',').map(t => t.trim()).filter(Boolean)
+    const enTags = activeTranslations.en.tagsString
+      ? activeTranslations.en.tagsString.split(',').map(t => t.trim()).filter(Boolean)
       : tags;
 
-    const heTags = translations.he.tagsString
-      ? translations.he.tagsString.split(',').map(t => t.trim()).filter(Boolean)
+    const heTags = activeTranslations.he.tagsString
+      ? activeTranslations.he.tagsString.split(',').map(t => t.trim()).filter(Boolean)
       : tags;
 
     const teacherData = {
@@ -242,32 +274,32 @@ export function TeacherOnboardingPage() {
       photo: formData.photo || `https://placehold.co/600x750/402872/FFFFFF?text=${encodeURIComponent(formData.fullName.split(' ')[0] || 'Teacher')}`,
       translations: {
         en: {
-          fullName: translations.en.fullName.trim() || formData.fullName.trim(),
-          position: translations.en.position.trim() || formData.position.trim(),
-          badge: translations.en.badge.trim() || formData.badge.trim(),
-          qualification: translations.en.qualification.trim() || formData.qualification.trim(),
-          quote: translations.en.quote.trim() || formData.quote.trim(),
-          bio: translations.en.bio.trim() || formData.bio.trim(),
+          fullName: activeTranslations.en.fullName.trim() || formData.fullName.trim(),
+          position: activeTranslations.en.position.trim() || formData.position.trim(),
+          badge: activeTranslations.en.badge.trim() || formData.badge.trim() || 'Lyceum Educator',
+          qualification: activeTranslations.en.qualification.trim() || formData.qualification.trim(),
+          quote: activeTranslations.en.quote.trim() || formData.quote.trim(),
+          bio: activeTranslations.en.bio.trim() || formData.bio.trim(),
           tags: enTags,
-          tagsString: translations.en.tagsString || formData.tagsString
+          tagsString: activeTranslations.en.tagsString || formData.tagsString
         },
         he: {
-          fullName: translations.he.fullName.trim() || formData.fullName.trim(),
-          position: translations.he.position.trim() || formData.position.trim(),
-          badge: translations.he.badge.trim() || formData.badge.trim(),
-          qualification: translations.he.qualification.trim() || formData.qualification.trim(),
-          quote: translations.he.quote.trim() || formData.quote.trim(),
-          bio: translations.he.bio.trim() || formData.bio.trim(),
+          fullName: activeTranslations.he.fullName.trim() || formData.fullName.trim(),
+          position: activeTranslations.he.position.trim() || formData.position.trim(),
+          badge: activeTranslations.he.badge.trim() || formData.badge.trim() || 'מחנך בליציאום',
+          qualification: activeTranslations.he.qualification.trim() || formData.qualification.trim(),
+          quote: activeTranslations.he.quote.trim() || formData.quote.trim(),
+          bio: activeTranslations.he.bio.trim() || formData.bio.trim(),
           tags: heTags,
-          tagsString: translations.he.tagsString || formData.tagsString
+          tagsString: activeTranslations.he.tagsString || formData.tagsString
         }
       }
     };
 
     if (token) {
-      adminStore.completeInvite(token, teacherData);
+      await lyceumApi.completeTeacherOnboarding(token, teacherData);
     } else {
-      adminStore.saveTeacher(teacherData);
+      await lyceumApi.saveTeacher(teacherData);
     }
 
     setIsSuccess(true);
@@ -395,7 +427,7 @@ export function TeacherOnboardingPage() {
                 )}
               </div>
               <p className="text-xs text-slate-500 mt-0.5">
-                {isGeminiConfigured() ? 'Підключено Google Gemini AI' : 'Швидкий перекладач'} для міжнародної аудиторії сайту ліцею
+                Автоматичний переклад профілю для міжнародної версії сайту ліцею (EN & HE)
               </p>
             </div>
           </div>
