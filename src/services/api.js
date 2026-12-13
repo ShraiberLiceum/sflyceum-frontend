@@ -47,7 +47,16 @@ export const lyceumApi = {
         },
       });
     }
-    return request(`/pages/home?lang=${lang}`, base);
+    const defaultNews = (BASE_NEWS[lang] || base?.hero?.latestNews || BASE_NEWS.uk).map((n) =>
+      localizeNewsItem(n, lang)
+    );
+    return request(`/pages/home?lang=${lang}`, {
+      ...base,
+      hero: {
+        ...(base?.hero || {}),
+        latestNews: defaultNews,
+      },
+    });
   },
 
   getCertificationList: (lang = 'uk') =>
@@ -63,7 +72,9 @@ export const lyceumApi = {
 
   // === ARTICLES / NEWS STUBS ===
   getNews: (lang = 'uk') => {
-    const defaultNews = BASE_NEWS[lang] || BASE_NEWS.uk;
+    const defaultNews = (BASE_NEWS[lang] || BASE_NEWS.uk).map((item) =>
+      localizeNewsItem(item, lang)
+    );
     const storedNews = adminStore.getStoredNews();
     if (storedNews && storedNews.length > 0) {
       return request(`/news?lang=${lang}`, storedNews.map((n) => localizeNewsItem(n, lang)));

@@ -21,6 +21,34 @@ export const BASE_NEWS = {
       fallbackImage:
         'https://placehold.co/800x520/402872/FFFFFF?text=%D0%9F%D0%BB%D1%96%D1%87-%D0%BE-%D0%BF%D0%BB%D1%96%D1%87+%E2%80%A2+%D0%A0%D0%B5%D0%B3%D0%B1%D1%96-5',
       url: 'https://www.facebook.com/profile.php?id=61579996169858',
+      translations: {
+        en: {
+          title: '🏆 2nd Place in the All-Ukrainian School League "Side by Side" in Rugby-5!',
+          tag: 'Sports • Side by Side',
+          date: 'Recently on Facebook',
+          excerpt:
+            'Students of the Bila Tserkva Corporate Lyceum of the Schreiber Family won 2nd place in the regional stage of the All-Ukrainian School League "Side by Side" in Rugby-5! An inspiring result of teamwork and determination.',
+          paragraphs: [
+            '🏆 Congratulations to our athletes on an outstanding achievement!',
+            'Students of the Bila Tserkva Corporate Lyceum of the Schreiber Family won 2nd place in the regional stage of the All-Ukrainian School League "Side by Side" in Rugby-5! 🏉',
+            'This achievement is the result of teamwork, perseverance, athletic character, and genuine team spirit!',
+            'We are proud of our students and wish them new victories, bright emotions, and confident steps forward! 💙🧡',
+          ],
+        },
+        he: {
+          title: '🏆 מקום שני בליגת בתי הספר של אוקראינה ברוגבי-5!',
+          tag: 'ספורט • שכם אל שכם',
+          date: 'לאחרונה בפייסבוק',
+          excerpt:
+            'תלמידי התיכון התאגידי בילה צרקווה על שם משפחת שרייבר זכו במקום השני בשלב המחוזי של ליגת בתי הספר הכלל-אוקראינית ברוגבי-5! תוצאה מעוררת השראה של עבודת צוות ונחישות.',
+          paragraphs: [
+            '🏆 ברכות חמות לספורטאים המצטיינים שלנו!',
+            'תלמידי התיכון התאגידי בילה צרקווה על שם משפחת שרייבר זכו במקום השני בשלב המחוזי של ליגת בתי הספר הכלל-אוקראינית ברוגבי-5! 🏉',
+            'הישג זה הוא פרי של עבודת צוות, התמדה, אופי ספורטיבי ורוח צוות אמיתית!',
+            'אנו גאים בתלמידים שלנו ומאחלים להם ניצחונות נוספים וצעידה בטוחה קדימה! 💙🧡',
+          ],
+        },
+      },
     },
     {
       id: 2,
@@ -43,6 +71,31 @@ export const BASE_NEWS = {
       fallbackImage:
         'https://placehold.co/800x520/00828F/FFFFFF?text=eTwinning+%E2%80%A2+Little+Hearts%2C+Happy+Minds',
       url: 'https://www.facebook.com/profile.php?id=61579996169858',
+      translations: {
+        en: {
+          title: 'Little Hearts, Happy Minds: A European Journey to Well-being',
+          tag: 'eTwinning International Project',
+          date: 'Recently on Facebook',
+          excerpt:
+            'Grade 3-B students (homeroom teacher Liudmyla Baranenko) joined a new international eTwinning educational project (led by Iryna Vakhnyk), uniting students and teachers across Europe.',
+          paragraphs: [
+            'Little Hearts, Happy Minds: A European Journey to Well-being — a journey toward well-being together with European friends!',
+            'This academic year, Grade 3-B students (homeroom teacher Liudmyla Baranenko) began participating in the new international eTwinning project "Little Hearts, Happy Minds: A European Journey to Well-being" (led by Iryna Vakhnyk).',
+            'The main goal of the project is to draw children’s attention to emotional well-being, mental health, kindness, mutual respect, and care for one another.',
+          ],
+        },
+        he: {
+          title: 'Little Hearts, Happy Minds: A European Journey to Well-being',
+          tag: 'פרויקט בינלאומי eTwinning',
+          date: 'לאחרונה בפייסבוק',
+          excerpt:
+            'תלמידי כיתה ג׳2 (מחנכת לודמילה ברננקו) החלו לקחת חלק בפרויקט החינוכי הבינלאומי eTwinning (בהובלת אירינה וכניק), המאחד תלמידים ומורים ממדינות אירופה.',
+          paragraphs: [
+            'Little Hearts, Happy Minds: A European Journey to Well-being — מסע לרווחה אישית יחד עם חברים מאירופה!',
+            'בשנת לימודים זו, תלמידי כיתה ג׳2 הצטרפו לפרויקט eTwinning הבינלאומי שמטרתו להעלות את המודעות לרווחה רגשית, בריאות נפשית, אכפתיות וכבוד הדדי.',
+          ],
+        },
+      },
     },
     {
       id: 3,
@@ -65,6 +118,32 @@ export const BASE_NEWS = {
       fallbackImage:
         'https://placehold.co/800x520/402872/FFFFFF?text=16+%D0%B4%D0%BD%D1%96%D0%B2+%D0%BF%D1%80%D0%BE%D1%82%D0%B8+%D0%BD%D0%B0%D1%81%D0%B8%D0%BB%D1%8C%D1%81%D1%82%D0%B2%D0%B0',
       url: 'https://www.facebook.com/profile.php?id=61579996169858',
+      translations: {
+        en: {
+          title: '💙 16 Days Against Violence — "Blue Ribbon" Campaign',
+          tag: 'School Initiative',
+          date: 'Recently on Facebook',
+          excerpt:
+            'Our lyceum launched the global "16 Days Against Violence" campaign. Lyceum students joined the "Blue Ribbon" initiative — a symbol of empathy and a decisive call: STOP violence!',
+          paragraphs: [
+            '💙 16 Days Against Violence — We begin!',
+            'Our lyceum joined the global campaign "16 Days Against Violence". Students took part in the "Blue Ribbon" action to support safety, respect, and kindness.',
+            'The Blue Ribbon reminds us that every child deserves safety, respect, protection, and a happy childhood.',
+          ],
+        },
+        he: {
+          title: '💙 16 ימים נגד אלימות — קמפיין "הסרט הכחול"',
+          tag: 'יוזמה בית-ספרית',
+          date: 'לאחרונה בפייסבוק',
+          excerpt:
+            'בתיכון שלנו נפתח הקמפיין העולמי "16 ימים נגד אלימות". התלמידים הצטרפו ליוזמת "הסרט הכחול" — סמל לאכפתיות וקריאה נחושה: די לאלימות!',
+          paragraphs: [
+            '💙 16 ימים נגד אלימות — יוצאים לדרך!',
+            'בתיכון שלנו נפתח הקמפיין העולמי "16 ימים נגד אלימות". התלמידים הצטרפו ליוזמת "הסרט הכחול" — סמל להזדהות, אכפתיות וקריאה נחושה: די לאלימות!',
+            'הסרט הכחול מזכיר לנו שלכל ילד וילדה מגיעה הזכות לביטחון, כבוד, הגנה וילדות מאושרת.',
+          ],
+        },
+      },
     },
   ],
   en: [

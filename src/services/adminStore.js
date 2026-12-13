@@ -23,7 +23,8 @@ export const DEFAULT_STAFF_CATEGORIES = [
 
 // Default initial data helpers
 function getInitialNews(lang = 'uk') {
-  return BASE_NEWS[lang] || BASE_NEWS.uk || pagesData[lang]?.home?.hero?.latestNews || [];
+  const base = BASE_NEWS[lang] || BASE_NEWS.uk || pagesData[lang]?.home?.hero?.latestNews || [];
+  return base.map((item) => localizeNewsItem(item, lang));
 }
 
 function getInitialStaff() {
@@ -163,7 +164,43 @@ function saveToStorage(key, data) {
 export function localizeNewsItem(item, lang = 'uk') {
   if (!item) return item;
   if (lang === 'uk') return item;
+
+  const baseLang = BASE_NEWS[lang];
+  const baseItem = Array.isArray(baseLang)
+    ? baseLang.find((b) => String(b.id) === String(item.id))
+    : null;
+
   const trans = item.translations?.[lang];
+  const hasDistinctTitle =
+    trans?.title && trans.title.trim() && trans.title.trim() !== item.title?.trim();
+  const hasDistinctExcerpt =
+    trans?.excerpt && trans.excerpt.trim() && trans.excerpt.trim() !== item.excerpt?.trim();
+
+  if (trans && (hasDistinctTitle || hasDistinctExcerpt)) {
+    return {
+      ...item,
+      title: trans.title || baseItem?.title || item.title,
+      tag: trans.tag || baseItem?.tag || item.tag,
+      date: trans.date || baseItem?.date || item.date,
+      excerpt: trans.excerpt || baseItem?.excerpt || item.excerpt,
+      paragraphs:
+        Array.isArray(trans.paragraphs) && trans.paragraphs.length > 0
+          ? trans.paragraphs
+          : baseItem?.paragraphs || item.paragraphs,
+    };
+  }
+
+  if (baseItem) {
+    return {
+      ...item,
+      title: baseItem.title,
+      tag: baseItem.tag,
+      date: baseItem.date,
+      excerpt: baseItem.excerpt,
+      paragraphs: baseItem.paragraphs,
+    };
+  }
+
   if (trans && (trans.title || trans.excerpt)) {
     return {
       ...item,
@@ -177,20 +214,7 @@ export function localizeNewsItem(item, lang = 'uk') {
           : item.paragraphs,
     };
   }
-  const baseLang = BASE_NEWS[lang];
-  if (Array.isArray(baseLang)) {
-    const baseItem = baseLang.find((b) => b.id === item.id);
-    if (baseItem) {
-      return {
-        ...item,
-        title: baseItem.title,
-        tag: baseItem.tag,
-        date: baseItem.date,
-        excerpt: baseItem.excerpt,
-        paragraphs: baseItem.paragraphs,
-      };
-    }
-  }
+
   return item;
 }
 
