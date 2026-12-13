@@ -1,6 +1,6 @@
 import siteConfig from '../data/siteConfig.json';
 import pagesData from '../data/pagesData.json';
-import { adminStore } from './adminStore';
+import { adminStore, localizeNewsItem, localizeStaffMember } from './adminStore';
 import { BASE_NEWS } from '../data/newsData';
 
 const DATA_SOURCE = import.meta.env.VITE_DATA_SOURCE || 'mock';
@@ -29,14 +29,14 @@ export const lyceumApi = {
 
   getHomeData: (lang = 'uk') => {
     const base = getLangData(lang).home;
-    const adminNews = adminStore.getNews();
-    if (adminNews && adminNews.length > 0) {
+    const storedNews = adminStore.getStoredNews();
+    if (storedNews && storedNews.length > 0) {
       return Promise.resolve({
         ...base,
         hero: {
           ...(base?.hero || {}),
-          latestNews: adminNews
-        }
+          latestNews: storedNews.map((n) => localizeNewsItem(n, lang)),
+        },
       });
     }
     return request(`/pages/home?lang=${lang}`, base);
@@ -55,13 +55,11 @@ export const lyceumApi = {
 
   getNews: (lang = 'uk') => {
     const defaultNews = BASE_NEWS[lang] || BASE_NEWS.uk;
-    const storedNews = adminStore.getNews();
-    const newsToReturn = (storedNews && storedNews.length > 0 && lang === 'uk')
-      ? storedNews
-      : (storedNews && storedNews.length > 0 && lang !== 'uk')
-      ? storedNews
-      : defaultNews;
-    return request(`/news?lang=${lang}`, newsToReturn);
+    const storedNews = adminStore.getStoredNews();
+    if (storedNews && storedNews.length > 0) {
+      return request(`/news?lang=${lang}`, storedNews.map((n) => localizeNewsItem(n, lang)));
+    }
+    return request(`/news?lang=${lang}`, defaultNews);
   },
 
   getStaff: (lang = 'uk') => {
@@ -75,9 +73,10 @@ export const lyceumApi = {
     if (storedStaff && Array.isArray(storedStaff.members)) {
       const baseMemberIds = new Set((baseStaff?.members || []).map((m) => m.id));
       const customMembers = storedStaff.members.filter((m) => !baseMemberIds.has(m.id));
+      const localizedCustomMembers = customMembers.map((m) => localizeStaffMember(m, lang));
       const combined = {
         ...baseStaff,
-        members: [...(baseStaff?.members || []), ...customMembers],
+        members: [...(baseStaff?.members || []), ...localizedCustomMembers],
       };
       return request(`/staff?lang=${lang}`, combined);
     }
@@ -86,9 +85,9 @@ export const lyceumApi = {
   },
 
   getLatestFacebookPosts: async (lang = 'uk') => {
-    const storedNews = adminStore.getNews();
+    const storedNews = adminStore.getStoredNews();
     if (storedNews && storedNews.length > 0) {
-      return storedNews;
+      return storedNews.map((n) => localizeNewsItem(n, lang));
     }
     const defaultPosts = BASE_NEWS[lang] || BASE_NEWS.uk;
 
@@ -172,11 +171,15 @@ export const lyceumApi = {
     const q = query.toLowerCase().trim();
     const results = [];
     const data = getLangData(lang);
-    const customNews = adminStore.getNews();
+    const storedNews = adminStore.getStoredNews();
+    const newsForLang =
+      storedNews && storedNews.length > 0
+        ? storedNews.map((n) => localizeNewsItem(n, lang))
+        : BASE_NEWS[lang] || data.home?.hero?.latestNews || [];
 
-    (customNews.length > 0 ? customNews : data.home?.hero?.latestNews || []).forEach((post) => {
+    newsForLang.forEach((post) => {
       if (
-        post.title.toLowerCase().includes(q) ||
+        post.title?.toLowerCase().includes(q) ||
         post.excerpt?.toLowerCase().includes(q)
       ) {
         results.push({

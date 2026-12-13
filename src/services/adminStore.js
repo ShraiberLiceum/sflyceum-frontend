@@ -7,6 +7,7 @@ const STORAGE_KEYS = {
   STAFF: 'sflyceum_admin_staff',
   INVITES: 'sflyceum_admin_teacher_invites',
   EDUCATION: 'sflyceum_admin_education',
+  SETTINGS: 'sflyceum_admin_settings',
 };
 
 export const DEFAULT_STAFF_CATEGORIES = [
@@ -21,8 +22,8 @@ export const DEFAULT_STAFF_CATEGORIES = [
 ];
 
 // Default initial data helpers
-function getInitialNews() {
-  return BASE_NEWS.uk || pagesData.uk?.home?.hero?.latestNews || [];
+function getInitialNews(lang = 'uk') {
+  return BASE_NEWS[lang] || BASE_NEWS.uk || pagesData[lang]?.home?.hero?.latestNews || [];
 }
 
 function getInitialStaff() {
@@ -113,13 +114,76 @@ function saveToStorage(key, data) {
   }
 }
 
+export function localizeNewsItem(item, lang = 'uk') {
+  if (!item) return item;
+  if (lang === 'uk') return item;
+  const trans = item.translations?.[lang];
+  if (trans && (trans.title || trans.excerpt)) {
+    return {
+      ...item,
+      title: trans.title || item.title,
+      tag: trans.tag || item.tag,
+      date: trans.date || item.date,
+      excerpt: trans.excerpt || item.excerpt,
+      paragraphs:
+        Array.isArray(trans.paragraphs) && trans.paragraphs.length > 0
+          ? trans.paragraphs
+          : item.paragraphs,
+    };
+  }
+  const baseLang = BASE_NEWS[lang];
+  if (Array.isArray(baseLang)) {
+    const baseItem = baseLang.find((b) => b.id === item.id);
+    if (baseItem) {
+      return {
+        ...item,
+        title: baseItem.title,
+        tag: baseItem.tag,
+        date: baseItem.date,
+        excerpt: baseItem.excerpt,
+        paragraphs: baseItem.paragraphs,
+      };
+    }
+  }
+  return item;
+}
+
+export function localizeStaffMember(member, lang = 'uk') {
+  if (!member || lang === 'uk') return member;
+  const trans = member.translations?.[lang];
+  if (trans && (trans.fullName || trans.position)) {
+    const tags = Array.isArray(trans.tags) && trans.tags.length > 0
+      ? trans.tags
+      : (trans.tagsString ? trans.tagsString.split(',').map((t) => t.trim()).filter(Boolean) : member.tags);
+
+    return {
+      ...member,
+      fullName: trans.fullName || member.fullName,
+      position: trans.position || member.position,
+      badge: trans.badge || member.badge,
+      qualification: trans.qualification || member.qualification,
+      quote: trans.quote || member.quote,
+      bio: trans.bio || member.bio,
+      tags: tags || member.tags,
+    };
+  }
+  return member;
+}
+
 export const adminStore = {
   // === NEWS ===
-  getNews: () => {
-    return loadFromStorage(STORAGE_KEYS.NEWS, getInitialNews());
+  getNews: (lang = 'uk') => {
+    const stored = loadFromStorage(STORAGE_KEYS.NEWS, null);
+    if (stored && Array.isArray(stored) && stored.length > 0) {
+      return stored.map((item) => localizeNewsItem(item, lang));
+    }
+    return getInitialNews(lang);
+  },
+  getStoredNews: () => {
+    return loadFromStorage(STORAGE_KEYS.NEWS, null);
   },
   saveNewsItem: (newsItem) => {
-    const list = adminStore.getNews();
+    const list = [...(adminStore.getStoredNews() || BASE_NEWS.uk || [])];
     if (newsItem.id) {
       const idx = list.findIndex(n => n.id === newsItem.id);
       if (idx !== -1) {
@@ -139,7 +203,7 @@ export const adminStore = {
     return list;
   },
   deleteNewsItem: (id) => {
-    const list = adminStore.getNews().filter(n => n.id !== id);
+    const list = (adminStore.getStoredNews() || BASE_NEWS.uk || []).filter(n => n.id !== id);
     saveToStorage(STORAGE_KEYS.NEWS, list);
     return list;
   },
@@ -296,11 +360,29 @@ export const adminStore = {
     return data;
   },
 
+  // === SETTINGS & AI ===
+  getSettings: () => {
+    return loadFromStorage(STORAGE_KEYS.SETTINGS, {
+      geminiApiKey: import.meta.env.VITE_GEMINI_API_KEY || 'AQ.Ab8RN6Kn_ZAsfbp2iKxUdUajQBzfun0uKyFXTc8yAaiQNDnbjg',
+    });
+  },
+  saveSettings: (settings) => {
+    const current = adminStore.getSettings();
+    const updated = { ...current, ...settings };
+    saveToStorage(STORAGE_KEYS.SETTINGS, updated);
+    return updated;
+  },
+  getGeminiApiKey: () => {
+    const settings = adminStore.getSettings();
+    return settings.geminiApiKey || import.meta.env.VITE_GEMINI_API_KEY || 'AQ.Ab8RN6Kn_ZAsfbp2iKxUdUajQBzfun0uKyFXTc8yAaiQNDnbjg';
+  },
+
   // Reset to original json
   resetAllToDefaults: () => {
     localStorage.removeItem(STORAGE_KEYS.NEWS);
     localStorage.removeItem(STORAGE_KEYS.STAFF);
     localStorage.removeItem(STORAGE_KEYS.INVITES);
     localStorage.removeItem(STORAGE_KEYS.EDUCATION);
+    localStorage.removeItem(STORAGE_KEYS.SETTINGS);
   }
 };

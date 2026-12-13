@@ -20,9 +20,18 @@ import {
   ShieldCheck,
   CheckCircle2,
   Calendar,
-  AlertCircle
+  AlertCircle,
+  Globe,
+  Languages,
+  Loader2,
+  Wand2,
+  Key,
+  Settings,
+  X,
+  ArrowRight
 } from 'lucide-react';
 import { adminStore } from '../services/adminStore';
+import { autoTranslateNews } from '../services/aiTranslator';
 
 const CATEGORIES = [
   { id: 'languages', label: 'Мови та література' },
@@ -48,6 +57,12 @@ export function AdminPage() {
 
   // Form states
   // 1. News Form
+  const [newsLangTab, setNewsLangTab] = useState('uk'); // 'uk' | 'en' | 'he'
+  const [isTranslating, setIsTranslating] = useState(false);
+  const [showAiSettingsModal, setShowAiSettingsModal] = useState(false);
+  const [showNewsPreviewModal, setShowNewsPreviewModal] = useState(false);
+  const [newsModalLang, setNewsModalLang] = useState('en'); // 'en' | 'he' | 'uk'
+  const [geminiApiKeyInput, setGeminiApiKeyInput] = useState('');
   const [newsForm, setNewsForm] = useState({
     id: null,
     title: '',
@@ -58,7 +73,23 @@ export function AdminPage() {
     date: 'Нещодавно',
     excerpt: '',
     paragraphsText: '',
-    url: 'https://www.facebook.com/profile.php?id=61579996169858'
+    url: 'https://www.facebook.com/profile.php?id=61579996169858',
+    translations: {
+      en: {
+        title: '',
+        tag: '',
+        date: 'Recently on Facebook',
+        excerpt: '',
+        paragraphsText: ''
+      },
+      he: {
+        title: '',
+        tag: '',
+        date: 'לאחרונה בפייסבוק',
+        excerpt: '',
+        paragraphsText: ''
+      }
+    }
   });
   const [isEditingNews, setIsEditingNews] = useState(false);
 
@@ -103,6 +134,14 @@ export function AdminPage() {
     setStaffData(adminStore.getStaffData());
     setInvites(adminStore.getInvites());
     setEducationData(adminStore.getEducationData());
+    setGeminiApiKeyInput(adminStore.getGeminiApiKey());
+  };
+
+  const handleSaveAiSettings = (e) => {
+    if (e) e.preventDefault();
+    adminStore.saveSettings({ geminiApiKey: geminiApiKeyInput.trim() });
+    showToast('Налаштування Google Gemini AI успішно збережено!');
+    setShowAiSettingsModal(false);
   };
 
   useEffect(() => {
@@ -167,22 +206,153 @@ export function AdminPage() {
   };
 
   // --- NEWS HANDLERS ---
+  const handleAutoTranslate = async (targetLangOnly = null, openModal = true) => {
+    if (!newsForm.title.trim() && !newsForm.excerpt.trim()) {
+      alert('Будь ласка, спочатку заповніть заголовок або текст новини українською мовою');
+      return;
+    }
+
+    setIsTranslating(true);
+    try {
+      const targets = targetLangOnly ? [targetLangOnly] : ['en', 'he'];
+      const source = {
+        title: newsForm.title,
+        tag: newsForm.tag,
+        excerpt: newsForm.excerpt,
+        paragraphsText: newsForm.paragraphsText,
+      };
+
+      const translated = await autoTranslateNews(source, targets);
+
+      setNewsForm((prev) => ({
+        ...prev,
+        translations: {
+          ...prev.translations,
+          ...translated,
+        },
+      }));
+
+      if (openModal) {
+        setNewsModalLang(targetLangOnly || 'en');
+        setShowNewsPreviewModal(true);
+      }
+
+      showToast(
+        targets.length === 1
+          ? `Переклад для ${targetLangOnly === 'en' ? 'English (EN)' : 'עברית (HE)'} успішно виконано!`
+          : 'Переклад для англійської (EN) та івриту (HE) успішно виконано!'
+      );
+    } catch (err) {
+      console.error('Translation error:', err);
+      showToast('Не вдалося виконати переклад. Спробуйте ще раз або введіть переклад вручну.');
+    } finally {
+      setIsTranslating(false);
+    }
+  };
+
+  const handleNewsTranslationChange = (lang, field, value) => {
+    setNewsForm((prev) => ({
+      ...prev,
+      translations: {
+        ...prev.translations,
+        [lang]: {
+          ...prev.translations?.[lang],
+          [field]: value,
+        },
+      },
+    }));
+  };
+
+  const getNewsPreviewData = (targetLang) => {
+    if (targetLang === 'uk') {
+      const paragraphs = newsForm.paragraphsText
+        ? newsForm.paragraphsText.split('\n').map((p) => p.trim()).filter(Boolean)
+        : [newsForm.excerpt || newsForm.title || 'Текст новини...'];
+      return {
+        title: newsForm.title || 'Заголовок новини',
+        tag: newsForm.tag || 'Подія ліцею',
+        date: newsForm.date || 'Нещодавно',
+        excerpt: newsForm.excerpt || paragraphs[0] || 'Короткий анонс публікації...',
+        paragraphs,
+        image:
+          newsForm.image ||
+          newsForm.fallbackImage ||
+          'https://placehold.co/800x520/402872/FFFFFF?text=%D0%9D%D0%BE%D0%B2%D0%B8%D0%BD%D0%B0+%D0%9B%D1%96%D1%86%D0%B5%D1%8E',
+        tagClass: newsForm.tagClass || 'bg-[#402872] text-white',
+      };
+    }
+
+    const trans = newsForm.translations?.[targetLang] || {};
+    const enHeParagraphs = trans.paragraphsText
+      ? trans.paragraphsText.split('\n').map((p) => p.trim()).filter(Boolean)
+      : trans.excerpt
+      ? [trans.excerpt]
+      : newsForm.paragraphsText
+      ? newsForm.paragraphsText.split('\n').map((p) => p.trim()).filter(Boolean)
+      : [];
+
+    return {
+      title:
+        trans.title ||
+        (newsForm.title ? `${newsForm.title} (${targetLang.toUpperCase()})` : targetLang === 'he' ? 'כותרת החדשות' : 'News Title'),
+      tag: trans.tag || newsForm.tag || (targetLang === 'he' ? 'אירוע' : 'Event'),
+      date: trans.date || (targetLang === 'he' ? 'לאחרונה בפייסבוק' : 'Recently on Facebook'),
+      excerpt:
+        trans.excerpt ||
+        enHeParagraphs[0] ||
+        newsForm.excerpt ||
+        (targetLang === 'he' ? 'תקציר הידיעה...' : 'Brief news summary...'),
+      paragraphs: enHeParagraphs.length > 0 ? enHeParagraphs : [trans.excerpt || 'Full text...'],
+      image:
+        newsForm.image ||
+        newsForm.fallbackImage ||
+        'https://placehold.co/800x520/402872/FFFFFF?text=%D0%9D%D0%BE%D0%B2%D0%B8%D0%BD%D0%B0+%D0%9B%D1%96%D1%86%D0%B5%D1%8E',
+      tagClass: newsForm.tagClass || 'bg-[#402872] text-white',
+    };
+  };
+
   const handleSaveNews = (e) => {
     e.preventDefault();
     if (!newsForm.title.trim()) {
-      alert('Вкажіть заголовок новини');
+      alert('Вкажіть заголовок новини (українською мовою)');
       return;
     }
 
     const paragraphs = newsForm.paragraphsText
-      ? newsForm.paragraphsText.split('\n').map(p => p.trim()).filter(Boolean)
+      ? newsForm.paragraphsText.split('\n').map((p) => p.trim()).filter(Boolean)
       : [newsForm.excerpt || newsForm.title];
+
+    const enParagraphs = newsForm.translations?.en?.paragraphsText
+      ? newsForm.translations.en.paragraphsText.split('\n').map((p) => p.trim()).filter(Boolean)
+      : (newsForm.translations?.en?.excerpt ? [newsForm.translations.en.excerpt] : []);
+
+    const heParagraphs = newsForm.translations?.he?.paragraphsText
+      ? newsForm.translations.he.paragraphsText.split('\n').map((p) => p.trim()).filter(Boolean)
+      : (newsForm.translations?.he?.excerpt ? [newsForm.translations.he.excerpt] : []);
 
     const item = {
       ...newsForm,
       excerpt: newsForm.excerpt || paragraphs[0] || '',
       paragraphs,
-      image: newsForm.image || 'https://placehold.co/800x520/402872/FFFFFF?text=%D0%9D%D0%BE%D0%B2%D0%B8%D0%BD%D0%B0+%D0%9B%D1%96%D1%86%D0%B5%D1%8E'
+      image:
+        newsForm.image ||
+        'https://placehold.co/800x520/402872/FFFFFF?text=%D0%9D%D0%BE%D0%B2%D0%B8%D0%BD%D0%B0+%D0%9B%D1%96%D1%86%D0%B5%D1%8E',
+      translations: {
+        en: {
+          title: newsForm.translations?.en?.title || '',
+          tag: newsForm.translations?.en?.tag || '',
+          date: newsForm.translations?.en?.date || 'Recently on Facebook',
+          excerpt: newsForm.translations?.en?.excerpt || enParagraphs[0] || '',
+          paragraphs: enParagraphs,
+        },
+        he: {
+          title: newsForm.translations?.he?.title || '',
+          tag: newsForm.translations?.he?.tag || '',
+          date: newsForm.translations?.he?.date || 'לאחרונה בפייסבוק',
+          excerpt: newsForm.translations?.he?.excerpt || heParagraphs[0] || '',
+          paragraphs: heParagraphs,
+        },
+      },
     };
 
     adminStore.saveNewsItem(item);
@@ -198,8 +368,13 @@ export function AdminPage() {
       date: 'Нещодавно',
       excerpt: '',
       paragraphsText: '',
-      url: 'https://www.facebook.com/profile.php?id=61579996169858'
+      url: 'https://www.facebook.com/profile.php?id=61579996169858',
+      translations: {
+        en: { title: '', tag: '', date: 'Recently on Facebook', excerpt: '', paragraphsText: '' },
+        he: { title: '', tag: '', date: 'לאחרונה בפייסבוק', excerpt: '', paragraphsText: '' },
+      },
     });
+    setNewsLangTab('uk');
     showToast('Новину успішно збережено!');
   };
 
@@ -214,8 +389,29 @@ export function AdminPage() {
       date: n.date || 'Нещодавно',
       excerpt: n.excerpt || '',
       paragraphsText: Array.isArray(n.paragraphs) ? n.paragraphs.join('\n\n') : (n.excerpt || ''),
-      url: n.url || ''
+      url: n.url || '',
+      translations: {
+        en: {
+          title: n.translations?.en?.title || '',
+          tag: n.translations?.en?.tag || '',
+          date: n.translations?.en?.date || 'Recently on Facebook',
+          excerpt: n.translations?.en?.excerpt || '',
+          paragraphsText: Array.isArray(n.translations?.en?.paragraphs)
+            ? n.translations.en.paragraphs.join('\n\n')
+            : (n.translations?.en?.excerpt || ''),
+        },
+        he: {
+          title: n.translations?.he?.title || '',
+          tag: n.translations?.he?.tag || '',
+          date: n.translations?.he?.date || 'לאחרונה בפייסבוק',
+          excerpt: n.translations?.he?.excerpt || '',
+          paragraphsText: Array.isArray(n.translations?.he?.paragraphs)
+            ? n.translations.he.paragraphs.join('\n\n')
+            : (n.translations?.he?.excerpt || ''),
+        },
+      },
     });
+    setNewsLangTab('uk');
     setIsEditingNews(true);
     window.scrollTo({ top: 300, behavior: 'smooth' });
   };
@@ -411,6 +607,15 @@ export function AdminPage() {
 
           <div className="flex items-center gap-3 shrink-0">
             <button
+              onClick={() => setShowAiSettingsModal(true)}
+              className="btn-outline text-xs flex items-center gap-1.5 border-purple-200 hover:border-purple-300 text-purple-900 bg-purple-50/50"
+              title="Налаштування API ключа Google Gemini AI"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-[#FA6B03]" />
+              <span>Gemini AI {geminiApiKeyInput ? '(Підключено)' : '(Налаштувати)'}</span>
+            </button>
+
+            <button
               onClick={handleResetDefaults}
               className="btn-outline text-xs"
               title="Відновити початкові демонстраційні дані"
@@ -500,35 +705,6 @@ export function AdminPage() {
               </div>
 
               <form onSubmit={handleSaveNews} className="space-y-5">
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
-                  <div className="md:col-span-8">
-                    <label className="form-label">
-                      Заголовок новини <span className="text-[#FA6B03]">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="напр. Відкриття нового STEM-простору ліцею..."
-                      value={newsForm.title}
-                      onChange={(e) => setNewsForm({ ...newsForm, title: e.target.value })}
-                      className="form-input"
-                    />
-                  </div>
-
-                  <div className="md:col-span-4">
-                    <label className="form-label">
-                      Тег / Рубрика
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="Спорт, eTwinning, Події..."
-                      value={newsForm.tag}
-                      onChange={(e) => setNewsForm({ ...newsForm, tag: e.target.value })}
-                      className="form-input"
-                    />
-                  </div>
-                </div>
-
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <div>
                     <label className="form-label">
@@ -557,31 +733,396 @@ export function AdminPage() {
                   </div>
                 </div>
 
-                <div>
-                  <label className="form-label">
-                    Короткий опис (для картки на головній)
-                  </label>
-                  <textarea
-                    rows={2}
-                    placeholder="1-2 речення для попереднього перегляду..."
-                    value={newsForm.excerpt}
-                    onChange={(e) => setNewsForm({ ...newsForm, excerpt: e.target.value })}
-                    className="form-textarea resize-none"
-                  />
+                {/* Multilingual tabs & AI translation bar */}
+                <div className="border border-slate-200 rounded-xl p-2 bg-slate-50/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="flex items-center gap-1.5 overflow-x-auto p-0.5">
+                    <button
+                      type="button"
+                      onClick={() => setNewsLangTab('uk')}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
+                        newsLangTab === 'uk'
+                          ? 'bg-white text-[#402872] shadow-sm border border-slate-200/80'
+                          : 'text-slate-600 hover:text-slate-900'
+                      }`}
+                    >
+                      <span>🇺🇦</span>
+                      <span>Українська (UK)</span>
+                      <span className="w-2 h-2 rounded-full bg-emerald-500" title="Основна мова" />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setNewsLangTab('en')}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
+                        newsLangTab === 'en'
+                          ? 'bg-white text-[#402872] shadow-sm border border-slate-200/80'
+                          : 'text-slate-600 hover:text-slate-900'
+                      }`}
+                    >
+                      <span>🇬🇧</span>
+                      <span>English (EN)</span>
+                      {newsForm.translations?.en?.title ? (
+                        <span className="px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-700 text-[10px] font-bold">
+                          ✓
+                        </span>
+                      ) : (
+                        <span className="w-2 h-2 rounded-full bg-slate-300" title="Не заповнено" />
+                      )}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setNewsLangTab('he')}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
+                        newsLangTab === 'he'
+                          ? 'bg-white text-[#402872] shadow-sm border border-slate-200/80'
+                          : 'text-slate-600 hover:text-slate-900'
+                      }`}
+                    >
+                      <span>🇮🇱</span>
+                      <span>עברית (HE)</span>
+                      {newsForm.translations?.he?.title ? (
+                        <span className="px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-700 text-[10px] font-bold">
+                          ✓
+                        </span>
+                      ) : (
+                        <span className="w-2 h-2 rounded-full bg-slate-300" title="Не заповнено" />
+                      )}
+                    </button>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 px-1">
+                    <button
+                      type="button"
+                      disabled={isTranslating}
+                      onClick={() => handleAutoTranslate(null, true)}
+                      className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-gradient-to-r from-[#402872] to-[#00828F] text-white hover:opacity-95 disabled:opacity-50 transition-all flex items-center gap-1.5 shadow-sm"
+                      title="Перекласти заголовок, опис та текст на англійську та іврит і переглянути результат"
+                    >
+                      {isTranslating ? (
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      ) : (
+                        <Sparkles className="w-3.5 h-3.5 text-[#FA6B03]" />
+                      )}
+                      <span>{isTranslating ? 'Перекладаємо...' : 'Перекласти'}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setNewsModalLang(newsLangTab === 'he' ? 'he' : 'en');
+                        setShowNewsPreviewModal(true);
+                      }}
+                      className="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white text-slate-700 hover:text-[#402872] hover:bg-slate-50 border border-slate-200 shadow-sm transition-all flex items-center gap-1.5"
+                      title="Попередній перегляд результатів перекладу у модальному вікні"
+                    >
+                      <Eye className="w-3.5 h-3.5 text-[#00828F]" />
+                      <span>Попередній перегляд</span>
+                    </button>
+                  </div>
                 </div>
 
-                <div>
-                  <label className="form-label">
-                    Повний текст публікації (кожен абзац з нового рядка)
-                  </label>
-                  <textarea
-                    rows={4}
-                    placeholder="Повний зміст новини для модального вікна..."
-                    value={newsForm.paragraphsText}
-                    onChange={(e) => setNewsForm({ ...newsForm, paragraphsText: e.target.value })}
-                    className="form-textarea"
-                  />
-                </div>
+                {/* UKRAINIAN TAB */}
+                {newsLangTab === 'uk' && (
+                  <div className="space-y-5 animate-in fade-in duration-200">
+                    <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
+                      <div className="md:col-span-8">
+                        <label className="form-label">
+                          Заголовок новини (UK) <span className="text-[#FA6B03]">*</span>
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          placeholder="напр. Відкриття нового STEM-простору ліцею..."
+                          value={newsForm.title}
+                          onChange={(e) => setNewsForm({ ...newsForm, title: e.target.value })}
+                          className="form-input"
+                        />
+                      </div>
+
+                      <div className="md:col-span-4">
+                        <label className="form-label">
+                          Тег / Рубрика (UK)
+                        </label>
+                        <input
+                          type="text"
+                          placeholder="Спорт, eTwinning, Події..."
+                          value={newsForm.tag}
+                          onChange={(e) => setNewsForm({ ...newsForm, tag: e.target.value })}
+                          className="form-input"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="form-label">
+                        Короткий опис (UK) (для картки на головній)
+                      </label>
+                      <textarea
+                        rows={2}
+                        placeholder="1-2 речення для попереднього перегляду..."
+                        value={newsForm.excerpt}
+                        onChange={(e) => setNewsForm({ ...newsForm, excerpt: e.target.value })}
+                        className="form-textarea resize-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="form-label">
+                        Повний текст публікації (UK) (кожен абзац з нового рядка)
+                      </label>
+                      <textarea
+                        rows={4}
+                        placeholder="Повний зміст новини для модального вікна..."
+                        value={newsForm.paragraphsText}
+                        onChange={(e) => setNewsForm({ ...newsForm, paragraphsText: e.target.value })}
+                        className="form-textarea"
+                      />
+                    </div>
+                  </div>
+                )}
+
+                {/* ENGLISH TAB */}
+                {newsLangTab === 'en' && (
+                  <div className="space-y-5 animate-in fade-in duration-200">
+                    <div className="p-3 bg-sky-50 border border-sky-100 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-sky-800">
+                      <div className="flex items-center gap-2">
+                        <Globe className="w-4 h-4 text-sky-600 flex-shrink-0" />
+                        <span>Тексти для англійської версії (EN). Якщо залишити порожніми, відображатиметься українська версія.</span>
+                      </div>
+                      <button
+                        type="button"
+                        disabled={isTranslating}
+                        onClick={() => handleAutoTranslate('en', true)}
+                        className="px-2.5 py-1 rounded bg-sky-600 hover:bg-sky-700 text-white font-medium flex items-center gap-1 text-[11px] self-start sm:self-auto"
+                      >
+                        <Wand2 className="w-3 h-3" />
+                        <span>{isTranslating ? 'Перекладаємо...' : 'Перекласти (EN)'}</span>
+                      </button>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
+                      <div className="md:col-span-8">
+                        <label className="form-label">
+                          News Title (EN)
+                        </label>
+                        <input
+                          type="text"
+                          placeholder="e.g. Opening of the new STEM space..."
+                          value={newsForm.translations?.en?.title || ''}
+                          onChange={(e) =>
+                            setNewsForm({
+                              ...newsForm,
+                              translations: {
+                                ...newsForm.translations,
+                                en: {
+                                  ...(newsForm.translations?.en || {}),
+                                  title: e.target.value,
+                                },
+                              },
+                            })
+                          }
+                          className="form-input"
+                        />
+                      </div>
+
+                      <div className="md:col-span-4">
+                        <label className="form-label">
+                          Tag / Category (EN)
+                        </label>
+                        <input
+                          type="text"
+                          placeholder="Sports, eTwinning, Events..."
+                          value={newsForm.translations?.en?.tag || ''}
+                          onChange={(e) =>
+                            setNewsForm({
+                              ...newsForm,
+                              translations: {
+                                ...newsForm.translations,
+                                en: {
+                                  ...(newsForm.translations?.en || {}),
+                                  tag: e.target.value,
+                                },
+                              },
+                            })
+                          }
+                          className="form-input"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="form-label">
+                        Short Excerpt (EN)
+                      </label>
+                      <textarea
+                        rows={2}
+                        placeholder="1-2 sentences for preview card..."
+                        value={newsForm.translations?.en?.excerpt || ''}
+                        onChange={(e) =>
+                          setNewsForm({
+                            ...newsForm,
+                            translations: {
+                              ...newsForm.translations,
+                              en: {
+                                ...(newsForm.translations?.en || {}),
+                                excerpt: e.target.value,
+                              },
+                            },
+                          })
+                        }
+                        className="form-textarea resize-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="form-label">
+                        Full Article Text (EN) (each paragraph on a new line)
+                      </label>
+                      <textarea
+                        rows={4}
+                        placeholder="Full news text for modal window..."
+                        value={newsForm.translations?.en?.paragraphsText || ''}
+                        onChange={(e) =>
+                          setNewsForm({
+                            ...newsForm,
+                            translations: {
+                              ...newsForm.translations,
+                              en: {
+                                ...(newsForm.translations?.en || {}),
+                                paragraphsText: e.target.value,
+                              },
+                            },
+                          })
+                        }
+                        className="form-textarea"
+                      />
+                    </div>
+                  </div>
+                )}
+
+                {/* HEBREW TAB */}
+                {newsLangTab === 'he' && (
+                  <div className="space-y-5 animate-in fade-in duration-200">
+                    <div className="p-3 bg-amber-50 border border-amber-100 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-amber-900">
+                      <div className="flex items-center gap-2">
+                        <Globe className="w-4 h-4 text-amber-600 flex-shrink-0" />
+                        <span>טקסטים לגרסה בעברית (HE, RTL). אם שדות אלו יישארו ריקים, יוצג הטקסט באוקראינית.</span>
+                      </div>
+                      <button
+                        type="button"
+                        disabled={isTranslating}
+                        onClick={() => handleAutoTranslate('he', true)}
+                        className="px-2.5 py-1 rounded bg-amber-600 hover:bg-amber-700 text-white font-medium flex items-center gap-1 text-[11px] self-start sm:self-auto"
+                      >
+                        <Wand2 className="w-3 h-3" />
+                        <span>{isTranslating ? 'Перекладаємо...' : 'Перекласти (HE)'}</span>
+                      </button>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
+                      <div className="md:col-span-8">
+                        <label className="form-label">
+                          כותרת הידיעה (HE)
+                        </label>
+                        <input
+                          type="text"
+                          dir="rtl"
+                          placeholder="כותרת הידיעה בעברית..."
+                          value={newsForm.translations?.he?.title || ''}
+                          onChange={(e) =>
+                            setNewsForm({
+                              ...newsForm,
+                              translations: {
+                                ...newsForm.translations,
+                                he: {
+                                  ...(newsForm.translations?.he || {}),
+                                  title: e.target.value,
+                                },
+                              },
+                            })
+                          }
+                          className="form-input text-right"
+                        />
+                      </div>
+
+                      <div className="md:col-span-4">
+                        <label className="form-label">
+                          תגית / קטגוריה (HE)
+                        </label>
+                        <input
+                          type="text"
+                          dir="rtl"
+                          placeholder="ספורט, אירועים..."
+                          value={newsForm.translations?.he?.tag || ''}
+                          onChange={(e) =>
+                            setNewsForm({
+                              ...newsForm,
+                              translations: {
+                                ...newsForm.translations,
+                                he: {
+                                  ...(newsForm.translations?.he || {}),
+                                  tag: e.target.value,
+                                },
+                              },
+                            })
+                          }
+                          className="form-input text-right"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="form-label">
+                        תקציר קצר (HE)
+                      </label>
+                      <textarea
+                        rows={2}
+                        dir="rtl"
+                        placeholder="תקציר להצגה בכרטיסייה..."
+                        value={newsForm.translations?.he?.excerpt || ''}
+                        onChange={(e) =>
+                          setNewsForm({
+                            ...newsForm,
+                            translations: {
+                              ...newsForm.translations,
+                              he: {
+                                ...(newsForm.translations?.he || {}),
+                                excerpt: e.target.value,
+                              },
+                            },
+                          })
+                        }
+                        className="form-textarea resize-none text-right"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="form-label">
+                        תוכן הידיעה המלא (HE) (כל פסקה בשורה חדשה)
+                      </label>
+                      <textarea
+                        rows={4}
+                        dir="rtl"
+                        placeholder="הטקסט המלא עבור חלון המודל..."
+                        value={newsForm.translations?.he?.paragraphsText || ''}
+                        onChange={(e) =>
+                          setNewsForm({
+                            ...newsForm,
+                            translations: {
+                              ...newsForm.translations,
+                              he: {
+                                ...(newsForm.translations?.he || {}),
+                                paragraphsText: e.target.value,
+                              },
+                            },
+                          })
+                        }
+                        className="form-textarea text-right"
+                      />
+                    </div>
+                  </div>
+                )}
 
                 <div className="flex justify-end gap-3 pt-2">
                   <button
@@ -623,7 +1164,34 @@ export function AdminPage() {
                       </div>
 
                       <div className="p-4">
-                        <div className="text-xs text-slate-400 mb-1">{item.date}</div>
+                        <div className="flex items-center justify-between gap-2 mb-1">
+                          <span className="text-xs text-slate-400">{item.date}</span>
+                          <div className="flex items-center gap-1">
+                            <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800" title="Українська версія (за замовчуванням)">
+                              UA
+                            </span>
+                            <span
+                              className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                                item.translations?.en?.title || item.translations?.en?.excerpt
+                                  ? 'bg-sky-100 text-sky-800'
+                                  : 'bg-slate-100 text-slate-400'
+                              }`}
+                              title={item.translations?.en?.title ? 'English translation available' : 'No English translation'}
+                            >
+                              EN
+                            </span>
+                            <span
+                              className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                                item.translations?.he?.title || item.translations?.he?.excerpt
+                                  ? 'bg-amber-100 text-amber-800'
+                                  : 'bg-slate-100 text-slate-400'
+                              }`}
+                              title={item.translations?.he?.title ? 'Hebrew translation available' : 'No Hebrew translation'}
+                            >
+                              HE
+                            </span>
+                          </div>
+                        </div>
                         <h3 className="font-bold text-slate-900 text-sm line-clamp-2 leading-snug">
                           {item.title}
                         </h3>
@@ -1330,6 +1898,393 @@ export function AdminPage() {
         )}
 
       </div>
+
+      {/* NEWS TRANSLATION PREVIEW POPUP MODAL */}
+      {showNewsPreviewModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in overflow-y-auto">
+          <div className="bg-white rounded-2xl max-w-5xl w-full p-5 sm:p-6 shadow-2xl border border-slate-100 relative my-auto max-h-[92vh] flex flex-col">
+            
+            {/* Modal Header */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-3 shrink-0">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#402872] to-[#00828F] text-white flex items-center justify-center shrink-0 shadow-sm">
+                  <Languages className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-slate-900 text-base sm:text-lg">
+                    Попередній перегляд результатів перекладу
+                  </h3>
+                  <p className="text-xs text-slate-500">
+                    Перевірте вигляд новини на сайті різними мовами
+                  </p>
+                </div>
+              </div>
+
+              {/* Language Switcher Tabs */}
+              <div className="flex items-center gap-2">
+                <div className="flex bg-slate-100 p-1 rounded-xl">
+                  <button
+                    type="button"
+                    onClick={() => setNewsModalLang('en')}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
+                      newsModalLang === 'en'
+                        ? 'bg-white text-[#402872] shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    <span>🇬🇧</span>
+                    <span>English (EN)</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setNewsModalLang('he')}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
+                      newsModalLang === 'he'
+                        ? 'bg-white text-[#402872] shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    <span>🇮🇱</span>
+                    <span>עברית (HE)</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setNewsModalLang('uk')}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
+                      newsModalLang === 'uk'
+                        ? 'bg-white text-[#402872] shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    <span>🇺🇦</span>
+                    <span>Українська (UK)</span>
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setShowNewsPreviewModal(false)}
+                  className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+                  title="Закрити"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+
+            {/* Modal Body: Two Columns (Form editor + Live Card & Article preview) */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start overflow-y-auto py-4 pr-1 my-2">
+              
+              {/* Left Column: Editable Translation Fields */}
+              <div className="lg:col-span-6 space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
+                    <Edit3 className="w-3.5 h-3.5 text-[#00828F]" />
+                    <span>
+                      {newsModalLang === 'en'
+                        ? 'Редагування перекладу (English)'
+                        : newsModalLang === 'he'
+                        ? 'Редагування перекладу (עברית)'
+                        : 'Оригінальний текст (Українська)'}
+                    </span>
+                  </span>
+
+                  {newsModalLang !== 'uk' && (
+                    <button
+                      type="button"
+                      disabled={isTranslating}
+                      onClick={() => handleAutoTranslate(newsModalLang, false)}
+                      className="inline-flex items-center gap-1 text-xs text-[#00828F] hover:text-[#00606B] font-semibold underline disabled:opacity-50"
+                    >
+                      <RotateCcw className={`w-3 h-3 ${isTranslating ? 'animate-spin' : ''}`} />
+                      <span>{isTranslating ? 'Перекладаємо...' : 'Перекласти знову'}</span>
+                    </button>
+                  )}
+                </div>
+
+                {newsModalLang === 'uk' ? (
+                  <div className="space-y-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">
+                        Заголовок новини (UK)
+                      </label>
+                      <input
+                        type="text"
+                        value={newsForm.title}
+                        onChange={(e) => setNewsForm({ ...newsForm, title: e.target.value })}
+                        className="form-input text-sm bg-white"
+                        placeholder="Заголовок..."
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">
+                        Тег / Рубрика (UK)
+                      </label>
+                      <input
+                        type="text"
+                        value={newsForm.tag}
+                        onChange={(e) => setNewsForm({ ...newsForm, tag: e.target.value })}
+                        className="form-input text-sm bg-white"
+                        placeholder="Подія ліцею..."
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">
+                        Короткий опис (UK)
+                      </label>
+                      <textarea
+                        rows={2}
+                        value={newsForm.excerpt}
+                        onChange={(e) => setNewsForm({ ...newsForm, excerpt: e.target.value })}
+                        className="form-textarea text-sm bg-white resize-none"
+                        placeholder="Короткий анонс..."
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">
+                        Повний текст новини (UK)
+                      </label>
+                      <textarea
+                        rows={4}
+                        value={newsForm.paragraphsText}
+                        onChange={(e) => setNewsForm({ ...newsForm, paragraphsText: e.target.value })}
+                        className="form-textarea text-sm bg-white"
+                        placeholder="Текст статті..."
+                      />
+                    </div>
+                  </div>
+                ) : (
+                  <div
+                    className="space-y-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-200/80"
+                    dir={newsModalLang === 'he' ? 'rtl' : 'ltr'}
+                  >
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">
+                        {newsModalLang === 'en' ? 'News Title (EN)' : 'כותרת החדשות (HE)'}
+                      </label>
+                      <input
+                        type="text"
+                        value={newsForm.translations?.[newsModalLang]?.title || ''}
+                        onChange={(e) => handleNewsTranslationChange(newsModalLang, 'title', e.target.value)}
+                        className="form-input text-sm bg-white"
+                        placeholder={newsModalLang === 'en' ? 'Title in English...' : 'כותרת בעברית...'}
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">
+                        {newsModalLang === 'en' ? 'Tag / Category (EN)' : 'תגית / קטגוריה (HE)'}
+                      </label>
+                      <input
+                        type="text"
+                        value={newsForm.translations?.[newsModalLang]?.tag || ''}
+                        onChange={(e) => handleNewsTranslationChange(newsModalLang, 'tag', e.target.value)}
+                        className="form-input text-sm bg-white"
+                        placeholder={newsModalLang === 'en' ? 'e.g. Lyceum Event, STEM...' : 'אירוע, STEM...'}
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">
+                        {newsModalLang === 'en' ? 'Brief Excerpt (EN)' : 'תקציר קצר (HE)'}
+                      </label>
+                      <textarea
+                        rows={2}
+                        value={newsForm.translations?.[newsModalLang]?.excerpt || ''}
+                        onChange={(e) => handleNewsTranslationChange(newsModalLang, 'excerpt', e.target.value)}
+                        className="form-textarea text-sm bg-white resize-none"
+                        placeholder={newsModalLang === 'en' ? 'Short summary for card...' : 'תקציר לכרטיס...'}
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">
+                        {newsModalLang === 'en' ? 'Full Publication Text (EN)' : 'תוכן הידיעה המלא (HE)'}
+                      </label>
+                      <textarea
+                        rows={4}
+                        value={newsForm.translations?.[newsModalLang]?.paragraphsText || ''}
+                        onChange={(e) => handleNewsTranslationChange(newsModalLang, 'paragraphsText', e.target.value)}
+                        className="form-textarea text-sm bg-white"
+                        placeholder={newsModalLang === 'en' ? 'Full content with paragraphs...' : 'תוכן הכתבה עם פסקאות...'}
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Right Column: Live Card & Article Modal Preview */}
+              <div className="lg:col-span-6 space-y-4">
+                <span className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center justify-between">
+                  <span>Живий вигляд на сайті ({newsModalLang.toUpperCase()})</span>
+                  {newsModalLang === 'he' && (
+                    <span className="text-[11px] font-normal text-slate-400">RTL (справа наліво)</span>
+                  )}
+                </span>
+
+                {(() => {
+                  const card = getNewsPreviewData(newsModalLang);
+                  const isRtl = newsModalLang === 'he';
+                  return (
+                    <div
+                      className="rounded-2xl border border-slate-200/80 p-4 bg-[#F8F9FB] shadow-xs space-y-3"
+                      dir={isRtl ? 'rtl' : 'ltr'}
+                    >
+                      {/* Realistic News Card */}
+                      <div className="bg-white rounded-xl border border-slate-200/70 overflow-hidden shadow-sm">
+                        <div className="relative aspect-[16/9] w-full bg-slate-100 overflow-hidden">
+                          <img
+                            src={card.image}
+                            alt={card.title}
+                            className="w-full h-full object-cover"
+                          />
+                          <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2">
+                            <span className={`px-2.5 py-1 rounded-md text-[11px] font-bold shadow-xs ${card.tagClass}`}>
+                              {card.tag}
+                            </span>
+                            <span className="px-2 py-0.5 rounded-md bg-slate-900/60 backdrop-blur-xs text-white text-[10px] font-medium">
+                              {card.date}
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className={`p-4 ${isRtl ? 'text-right' : 'text-left'}`}>
+                          <h4 className="font-bold text-slate-900 text-sm sm:text-base leading-snug line-clamp-2">
+                            {card.title}
+                          </h4>
+                          <p className="mt-2 text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                            {card.excerpt}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Modal Text Preview */}
+                      <div className={`p-3 bg-white rounded-xl border border-slate-100 text-xs space-y-2 text-slate-700 ${isRtl ? 'text-right' : 'text-left'}`}>
+                        <div className="font-semibold text-slate-900 text-[11px] uppercase tracking-wider text-[#00828F]">
+                          {isRtl ? 'תצוגה מקדימה של תוכן הכתבה' : 'Повний текст статті у вікні:'}
+                        </div>
+                        {card.paragraphs.slice(0, 3).map((p, idx) => (
+                          <p key={idx} className="leading-relaxed">
+                            {p}
+                          </p>
+                        ))}
+                      </div>
+
+                      <div className="text-[11px] text-slate-500 text-center pt-1">
+                        Так ця новина відображатиметься для відвідувачів сайту при виборі мови <strong>{newsModalLang.toUpperCase()}</strong>.
+                      </div>
+                    </div>
+                  );
+                })()}
+              </div>
+
+            </div>
+
+            {/* Modal Footer with "Застосувати" button */}
+            <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
+              <div className="text-xs text-slate-500">
+                Переклади автоматично застосовані до форми публікації.
+              </div>
+
+              <div className="flex items-center gap-2.5 w-full sm:w-auto">
+                <button
+                  type="button"
+                  onClick={() => setShowNewsPreviewModal(false)}
+                  className="btn-primary py-2.5 px-6 text-xs sm:text-sm font-semibold w-full sm:w-auto justify-center shadow-sm"
+                >
+                  <Check className="w-4 h-4" />
+                  <span>Застосувати</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      )}
+
+      {/* GEMINI AI SETTINGS MODAL */}
+      {showAiSettingsModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-in fade-in">
+          <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 relative">
+            <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#402872] to-[#00828F] text-white flex items-center justify-center">
+                  <Sparkles className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-slate-900">Налаштування Google Gemini AI</h3>
+                  <p className="text-xs text-slate-500">Автоматичний мультиязичний переклад публікацій</p>
+                </div>
+              </div>
+              <button
+                onClick={() => setShowAiSettingsModal(false)}
+                className="text-slate-400 hover:text-slate-700 text-sm font-semibold p-1"
+              >
+                ✕
+              </button>
+            </div>
+
+            <form onSubmit={handleSaveAiSettings} className="space-y-4 mt-4">
+              <div>
+                <label className="form-label flex items-center justify-between">
+                  <span>Google Gemini API Key</span>
+                  <a
+                    href="https://aistudio.google.com/app/apikey"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-xs text-[#00828F] hover:underline flex items-center gap-1"
+                  >
+                    <span>Отримати ключ</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </label>
+                <div className="relative">
+                  <input
+                    type="password"
+                    placeholder="Введіть або вставте ваш Gemini API Key (напр. AIzaSy... або AQ....)"
+                    value={geminiApiKeyInput}
+                    onChange={(e) => setGeminiApiKeyInput(e.target.value)}
+                    className="form-input font-mono text-xs pr-10"
+                  />
+                  <div className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400">
+                    <Key className="w-4 h-4" />
+                  </div>
+                </div>
+                <p className="text-[11px] text-slate-500 mt-1.5 leading-relaxed">
+                  Ключ використовується моделлю <strong>Gemini 1.5/2.0 Flash</strong> для контекстного перекладу на англійську (EN) та іврит (HE). Якщо ключ не вказано або вичерпано ліміт, система автоматично перемикається на швидкий резервний переклад Google Translate.
+                </p>
+              </div>
+
+              <div className="p-3 bg-purple-50/70 border border-purple-100 rounded-xl flex items-start gap-2.5 text-xs text-purple-900">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <div className="space-y-0.5">
+                  <div className="font-semibold text-slate-900">Статус інтеграції</div>
+                  <div className="text-slate-600 text-[11px]">
+                    {geminiApiKeyInput
+                      ? 'Ключ збережено в системі. Запити надсилаються до Google Gemini API з контекстом ліцею.'
+                      : 'Працює резервний режим (Google Translate).'}
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-end gap-2.5 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowAiSettingsModal(false)}
+                  className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900"
+                >
+                  Скасувати
+                </button>
+                <button
+                  type="submit"
+                  className="btn-primary text-xs"
+                >
+                  Зберегти налаштування
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
