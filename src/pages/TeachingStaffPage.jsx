@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Award, Quote, Sparkles, X, ArrowUpRight, Users, CheckCircle2, Mail } from 'lucide-react';
 import { lyceumApi } from '../services/api';
 import { useLanguage } from '../context/LanguageContext';
+import directorPhoto from '../img/director.jpg';
 
 export function TeachingStaffPage() {
   const { lang, t } = useLanguage();
@@ -31,6 +32,7 @@ export function TeachingStaffPage() {
   }
 
   const { director, categories, members } = staffData;
+  const selectedPersonPhoto = selectedPerson?.id === director?.id ? directorPhoto : selectedPerson?.photo;
 
   const filteredMembers =
     activeCategory === 'all'
@@ -88,7 +90,7 @@ export function TeachingStaffPage() {
                     <div className="absolute inset-0 rounded-2xl bg-gradient-to-tr from-[#402872] to-[#00828F] translate-x-2 translate-y-2 group-hover:translate-x-3 group-hover:translate-y-3 transition-transform duration-300 opacity-90" />
                     <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-slate-100 shadow-sm">
                       <img
-                        src={director.photo}
+                        src={directorPhoto}
                         alt={director.fullName}
                         onError={(e) => handleImageFallback(e, director.fullName)}
                         className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out"
@@ -279,7 +281,7 @@ export function TeachingStaffPage() {
 
             <div className="md:col-span-2 aspect-[4/3] sm:aspect-[16/10] md:aspect-auto bg-slate-100 min-h-[220px] sm:min-h-[280px] md:min-h-0 relative">
               <img
-                src={selectedPerson.photo}
+                src={selectedPersonPhoto}
                 alt={selectedPerson.fullName}
                 onError={(e) => handleImageFallback(e, selectedPerson.fullName)}
                 className="w-full h-full object-cover object-top"

@@ -14,10 +14,13 @@ import {
 import { useLanguage } from '../context/LanguageContext';
 import { lyceumApi } from '../services/api';
 import { BASE_NEWS } from '../data/newsData';
+import bullyingQrCode from '../img/img.png';
+import bullyingStopSign from '../img/bullying-stop-sign.svg';
 
 export function HomePage({ config }) {
   const { lang, t } = useLanguage();
   const [selectedPost, setSelectedPost] = useState(null);
+  const [bullyingModalOpen, setBullyingModalOpen] = useState(false);
   const [posts, setPosts] = useState(() => (BASE_NEWS[lang] || BASE_NEWS.uk).slice(0, 3));
 
   useEffect(() => {
@@ -42,7 +45,10 @@ export function HomePage({ config }) {
 
   useEffect(() => {
     const handleEsc = (e) => {
-      if (e.key === 'Escape') setSelectedPost(null);
+      if (e.key === 'Escape') {
+        setSelectedPost(null);
+        setBullyingModalOpen(false);
+      }
     };
     window.addEventListener('keydown', handleEsc);
     return () => window.removeEventListener('keydown', handleEsc);
@@ -147,7 +153,7 @@ export function HomePage({ config }) {
 
         {/* 2. Швидкі навігаційні блоки */}
         <div className="relative z-20 w-full max-w-7xl mx-auto pt-6 border-t border-white/20">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
             <Link
               to="/education"
               className="group p-4 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 hover:border-white/45 transition-all flex items-center justify-between shadow-xs"
@@ -207,6 +213,27 @@ export function HomePage({ config }) {
               </div>
               <ArrowUpRight className="w-4 h-4 text-white/70 group-hover:text-amber-300 shrink-0" />
             </Link>
+
+            <button
+              type="button"
+              onClick={() => setBullyingModalOpen(true)}
+              className="group p-4 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 hover:border-white/45 transition-all flex items-center justify-between text-left shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-lg bg-white text-white flex items-center justify-center shrink-0 shadow-xs">
+                  <img src={bullyingStopSign} alt="" className="w-8 h-8" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-sm text-white group-hover:text-[#00828F] transition-colors">
+                    Стоп булінг
+                  </h3>
+                  <p className="text-xs text-white/80 line-clamp-1">
+                    Повідомити про булінг
+                  </p>
+                </div>
+              </div>
+              <ArrowUpRight className="w-4 h-4 text-white/70 group-hover:text-[#00828F] shrink-0" />
+            </button>
           </div>
         </div>
       </section>
@@ -300,6 +327,43 @@ export function HomePage({ config }) {
                   </button>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {bullyingModalOpen && (
+        <div
+          className="modal-backdrop"
+          onClick={() => setBullyingModalOpen(false)}
+        >
+          <div
+            className="modal-container max-w-xl"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="bullying-modal-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setBullyingModalOpen(false)}
+              aria-label="Закрити вікно"
+              className="modal-close-btn"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <div className="overflow-y-auto p-6 sm:p-8 text-center">
+              <img
+                src={bullyingQrCode}
+                alt="QR-код для подання скарги на булінг"
+                className="mx-auto max-h-[60vh] max-w-full object-contain rounded-xl"
+              />
+              <h2
+                id="bullying-modal-title"
+                className="mt-5 text-lg sm:text-xl font-bold text-slate-900"
+              >
+                Відскануйте, щоб подати скаргу
+              </h2>
             </div>
           </div>
         </div>
